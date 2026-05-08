@@ -194,6 +194,12 @@ namespace eos
             static const constexpr double                               mR2_1m                   = 2.007 * 2.007; // D^*0
             static const constexpr double                               mR2_0p                   = 2.300 * 2.300; // D^*0 scalar
             static const constexpr bool                                 uses_tensor_form_factors = true;
+            // Isospin-degeneracy factor
+            static constexpr double                                     eta                      = 1.5;
+            // OPE results for the unitarity bounds, cf. c->d::chiOPE parameters
+            static constexpr double                                     chi_0p_v                 = 1.94e-2;
+            static constexpr double                                     chi_1m_v                 = 8.65e-3;
+            static constexpr double                                     chi_1m_t                 = 6.41e-3;
     };
 
     struct DToK
@@ -231,6 +237,12 @@ namespace eos
             static const constexpr double                               mR2_1m                   = 2.007 * 2.007; // D^*0
             static const constexpr double                               mR2_0p                   = 2.300 * 2.300; // D^*0 scalar
             static const constexpr bool                                 uses_tensor_form_factors = true;
+            // Isospin-degeneracy factor
+            static constexpr double                                     eta                      = 1.0;
+            // OPE results for the unitarity bounds, cf. c->d::chiOPE parameters
+            static constexpr double                                     chi_0p_v                 = 1.94e-2;
+            static constexpr double                                     chi_1m_v                 = 8.65e-3;
+            static constexpr double                                     chi_1m_t                 = 6.41e-3;
     };
 
     struct DToEta
