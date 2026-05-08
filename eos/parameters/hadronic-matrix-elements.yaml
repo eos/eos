@@ -6010,6 +6010,29 @@ groups:
   - title: 'Parameters in D\to P Form Factor Parametrizations'
     description: ''
     parameters:
+      # form factor parameters for D->pi for [BFW:2010A] parametrization
+      'D->pi::a^%1%_%2%@SE' :
+          central:  0.
+          min:     -1.0
+          max:     +1.0
+          unit:     '1'
+          latex:    'a_%2%^{%1%,D \to \pi,\mathrm{SE}}'
+          matrix:
+            - ["f+", "f0", "fT"]
+            - [0, 1, 2, 3, 4]
+      'D->pi::tp@SE' :
+          central:  4.02002
+          min:      4.02002
+          max:      4.02002
+          latex:    't_+^{D\to \pi^*}'
+          comment:  '(mD + mPi)^2'
+          unit:     'GeV^2'
+      'D->pi::t0@SE' :
+          central:  2.01
+          min:      2.01
+          max:      2.01
+          latex:   't_0^{D\to \pi}'
+          unit:     'GeV^2'
       # form factor parameters for D->pi inspired by [BSZ:2015A]
       'D->pi::alpha^%1%_%2%@BSZ2015' :
           central:  0.0
@@ -6037,6 +6060,29 @@ groups:
           unit:     '1'
           matrix:
             - ["1", "2"]
+      # form factor parameters for D_s->K for [BFW:2010A] parametrization
+      'D_s->K::a^%1%_%2%@SE' :
+          central:  0.
+          min:     -1.0
+          max:     +1.0
+          unit:     '1'
+          latex:    'a_%2%^{%1%,D_s \to K,\mathrm{SE}}'
+          matrix:
+            - ["f+", "f0", "fT"]
+            - [0, 1, 2, 3, 4]
+      'D_s->K::tp@SE' :
+          central:  4.02002
+          min:      4.02002
+          max:      4.02002
+          latex:    't_+^{D_s\to K^*}'
+          comment:  'lowest c -> d threshold (mD + mPi)^2, as for D->pi'
+          unit:     'GeV^2'
+      'D_s->K::t0@SE' :
+          central:  1.30
+          min:      1.30
+          max:      1.30
+          latex:   't_0^{D_s\to K}'
+          unit:     'GeV^2'
       # form factor parameters for D_s->K inspired by [BSZ:2015A]
       'D_s->K::alpha^%1%_%2%@BSZ2015' :
           central:  0.0
