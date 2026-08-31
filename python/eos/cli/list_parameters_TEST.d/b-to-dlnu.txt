@@ -134,6 +134,10 @@ Dispersive bounds in the OPE for c -> s currents
 ------------------------------------------------
 
 
+Dispersive bounds in the OPE for c -> d currents
+------------------------------------------------
+
+
 Parameters in D\to P Form Factor Parametrizations
 -------------------------------------------------
 
