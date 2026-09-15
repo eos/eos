@@ -91,6 +91,26 @@ namespace eos
         complex<double> d_wave(const complex<double> & s, const double & m, const double & q0);
         complex<double> d_wave(const complex<double> & s, const double & m1, const double & m2, const double & q0);
 
+        /*!
+         * The F-wave Chew-Mandelstam function for a two-body channel of two
+         * particles with masses m1 and m2, evaluated at the Mandelstam
+         * variable s.
+         *
+         * This is the F-wave (l_orbital = 3) analytic continuation of
+         * i * rho(s) * n_3(s)^2, where n_3(s)^2 = z^3 / (z^3 + 6 z^2 + 45 z + 225)
+         * is the squared Blatt-Weisskopf form factor for l = 3 (cf. the PDG's
+         * resonance review, eq. (50.26)), with z as for the P-wave. The form
+         * factor's poles cancel in the partial-fraction decomposition
+         * (cf. [DGHHKvT:2025A] for l = 1), so the function stays regular there.
+         *
+         * @param s     Mandelstam variable at which to evaluate the function.
+         * @param m     Mass of both particles in the equal-mass two-body channel.
+         * @param m1    Mass of the first particle in the two-body channel.
+         * @param m2    Mass of the second particle in the two-body channel.
+         * @param q0    Effective momentum scale entering the Blatt-Weisskopf form factor.
+         */
+        complex<double> f_wave(const complex<double> & s, const double & m, const double & q0);
+        complex<double> f_wave(const complex<double> & s, const double & m1, const double & m2, const double & q0);
     } // namespace chew_mandelstam
 } // namespace eos
 
