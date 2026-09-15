@@ -58,18 +58,18 @@ namespace eos
          * i * rho(s) * n_1(s)^2, where n_1(s)^2 = z / (1 + z) is the squared
          * Blatt-Weisskopf form factor for l = 1 (cf. the PDG's resonance review,
          * eq. (50.26)) and z = q(s)^2 / q0^2 = lambda(s, m1^2, m2^2) / (4 s q0^2).
-         * It includes the loop-correction term that keeps the amplitude finite
-         * at the pseudo-threshold s = mp^2 - 4 q0^2.
-         *
-         * Only equal masses (m1 == m2) are currently supported, and an
-         * InternalError is raised otherwise.
+         * The form factor's poles cancel in the partial-fraction decomposition
+         * (cf. [DGHHKvT:2025A] for l = 1), so the function stays regular there.
          *
          * @param s     Mandelstam variable at which to evaluate the function.
+         * @param m     Mass of both particles in the equal-mass two-body channel.
          * @param m1    Mass of the first particle in the two-body channel.
          * @param m2    Mass of the second particle in the two-body channel.
          * @param q0    Effective momentum scale entering the Blatt-Weisskopf form factor.
          */
+        complex<double> p_wave(const complex<double> & s, const double & m, const double & q0);
         complex<double> p_wave(const complex<double> & s, const double & m1, const double & m2, const double & q0);
+
     } // namespace chew_mandelstam
 } // namespace eos
 
