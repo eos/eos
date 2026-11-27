@@ -908,6 +908,46 @@ class ChewMandelstamCoincidentPolesTest : public TestCase
         }
 } chew_mandelstam_coincident_poles_test;
 
+class ChewMandelstamSmallSTest : public TestCase
+{
+    public:
+        ChewMandelstamSmallSTest() :
+            TestCase("chew_mandelstam_small_s_test")
+        {
+        }
+
+        virtual void
+        run() const
+        {
+            constexpr double eps = 1e-8;
+
+            static constexpr double m1 = 1.86;
+            static constexpr double m2 = 2.01;
+
+            // reference values from the dispersion integral of rho(s) n_l(s)^2, subtracted at threshold
+            for (const double s : { 0.0, 1e-12, 1e-10 })
+            {
+                const complex<double> s_wave = chew_mandelstam::s_wave(s, m1, m2);
+                TEST_CHECK_RELATIVE_ERROR(real(s_wave), -0.0126588037072441, eps);
+                TEST_CHECK_NEARLY_EQUAL(imag(s_wave), 0.0, 1e-15);
+
+                const complex<double> p_wave = chew_mandelstam::p_wave(s, m1, m2, 0.5);
+                TEST_CHECK_RELATIVE_ERROR(real(p_wave), -0.00881247977787001, eps);
+                TEST_CHECK_NEARLY_EQUAL(imag(p_wave), 0.0, 1e-15);
+
+                // for q0 = m, the pole of the Blatt-Weisskopf form factor lies at s = 0
+                const complex<double> p_wave_pole = chew_mandelstam::p_wave(s, m1, m1);
+                TEST_CHECK_RELATIVE_ERROR(real(p_wave_pole), -1.0 / (24.0 * M_PI * M_PI), eps);
+                TEST_CHECK_NEARLY_EQUAL(imag(p_wave_pole), 0.0, 1e-15);
+
+                // massless limit
+                const complex<double> s_wave_massless = chew_mandelstam::s_wave(s, m1, 0.0);
+                TEST_CHECK_RELATIVE_ERROR(real(s_wave_massless), -1.0 / (16.0 * M_PI * M_PI), eps);
+                TEST_CHECK_NEARLY_EQUAL(imag(s_wave_massless), 0.0, 1e-15);
+            }
+        }
+} chew_mandelstam_small_s_test;
+
 class ChewMandelstamDiscontinuityTest : public TestCase
 {
     public:
