@@ -7,6 +7,9 @@
 - Let ``eos-data check`` report an absent output of ``create-mask``, ``model-comparison``, or ``predict-observables`` as a warning, since it can be regenerated from the remaining data, and report an existing output that lacks one of its required files as an error (D. van Dyk)
 - Implement ``f_plus_T`` for the P->P form factors, and ``f_perp``, ``f_para``, ``f_long``, ``f_perp_T``, ``f_para_T``, and ``f_long_T`` for the P->V form factors in the G2026 parametrisation, which previously returned zero #1315 (M. Verzeletti)
 - Add the journal reference of [G:2026A], JHEP 10 (2026) 067 #1315 (M. Verzeletti)
+- **Breaking:** Replace the option ``assume-isospin`` of the ``e^+e^- -> ccbar`` observables by ``assume-symmetry``, which takes the values ``none`` (default), ``isospin``, or ``su3f``; ``assume-isospin=true`` corresponds to ``assume-symmetry=isospin``. The option ``assume-isospin`` is ignored, and its use triggers a one-time warning (S. Mutke)
+- **Breaking:** Correct the spin factor of the ``e^+e^- -> ccbar`` cross sections to ``3/4``, i.e., the three polarisations of the intermediate ``1^--`` state over the four spin states of the unpolarised ``e^+e^-`` pair, in lieu of ``2l+1``. All P-wave cross sections, and therefore the resonant part of ``e^+e^-->ccbar::R(E)``, decrease by a factor of four, and ``e^+e^-->e^+e^-::sigma(E)`` by a factor of ``3/4``; since the ``e^+e^-`` couplings of the resonances are small, values fitted with a previous version must be multiplied by a factor of about two (S. Mutke)
+- Update the default masses of the ``D^0``, ``D^+``, ``D_s``, ``D^{*0}``, and ``D^{*+}`` mesons and of the ``psi(2S)``, ``psi(3770)``, ``psi(4040)``, and ``psi(4415)`` charmonia to the PDG's live values as of October 2026 (S. Mutke)
 
 ### Added
 
@@ -19,6 +22,7 @@
 
 ### Fixed
 
+- Let ``Jpsi->eff::decay_width`` return the partial width of the ``J/psi`` into its own effective channel, rather than into the effective channel of the ``psi(2S)`` (D. van Dyk)
 - Declare the importance samples written by ``sample-nested`` and ``sample-pmc`` as outputs of these tasks, so that ``eos-data check`` no longer reports them as unclaimed (D. van Dyk)
 
 ## [v1.1.1] - 2026-11-10
