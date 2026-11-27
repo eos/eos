@@ -43,6 +43,25 @@ namespace eos
                 return std::atan(complex<double>(std::abs(z.real()), z.imag()));
             }
 
+            // Mean of f over the circle of radius r around s. For f analytic in the disc of radius R > r around s,
+            // the trapezoidal rule on n points converges as (r / R)^n. The unequal-mass Chew-Mandelstam function is
+            // analytic in the disc |s| < (m1 + m2)^2, but its closed form cancels catastrophically near s = 0.
+            // Evaluating it on a circle with r = 1e-2 (m1 + m2)^2 instead avoids this cancellation.
+            template <typename F_>
+            complex<double>
+            circle_mean(const F_ & f, const complex<double> & s, const double & r)
+            {
+                static constexpr unsigned n = 16;
+
+                complex<double> result = 0.0;
+                for (unsigned k = 0; k < n; ++k)
+                {
+                    result += f(s + std::polar(r, 2.0 * M_PI * (k + 0.5) / n));
+                }
+
+                return result / double(n);
+            }
+
             // Limit of s_wave(s, m1, m2) for m2 -> 0. The logarithms of the general expression diverge
             // individually as log(m2), and only their sum remains finite.
             complex<double>
@@ -75,6 +94,26 @@ namespace eos
             {
                 static const double pi = M_PI;
 
+                // Near s = 0 the closed form cancels catastrophically. There, expand the dispersion relation
+                // s_wave'(s) = 1/pi int ds' rho(s') / (s' - s)^2 in s / s_th with s_th = 4 m^2, which yields
+                // s_wave'(s) = 1 / (16 pi^2 s_th) sum_k (k + 1) B(k + 1, 3/2) (s / s_th)^k.
+                const double s_th = 4.0 * m * m;
+                if (std::abs(S) < 1e-3 * s_th)
+                {
+                    const complex<double> z      = S / s_th;
+                    complex<double>       zk     = 1.0;
+                    complex<double>       result = 0.0;
+                    double                beta   = 2.0 / 3.0;
+                    for (unsigned k = 0; k < 8; ++k)
+                    {
+                        result += (k + 1.0) * beta * zk;
+                        beta   *= (k + 1.0) / (k + 2.5);
+                        zk     *= z;
+                    }
+
+                    return result / 16.0 / pi / pi / s_th;
+                }
+
                 // Adapt s to match Mathematica's behaviour on the branch cut
                 const complex<double> s = S + complex<double>(0.0, 1e-15);
 
@@ -89,6 +128,14 @@ namespace eos
                 if (m1 == m2)
                 {
                     return s_wave_prime(S, m1);
+                }
+
+                const double s_th = (m1 + m2) * (m1 + m2);
+                // Below |s| = 1e-3 s_th the closed form loses more than six digits to cancellation. A radius of 1e-2 s_th keeps the
+                // circle outside that disc, and far enough from the cut at s_th that the 16-point rule converges as (1e-2)^16.
+                if (std::abs(S) < 1e-3 * s_th)
+                {
+                    return circle_mean([&](const complex<double> & z) { return s_wave_prime(z, m1, m2); }, S, 1e-2 * s_th);
                 }
 
                 if ((m1 == 0.0) || (m2 == 0.0))
@@ -196,6 +243,14 @@ namespace eos
             if (m1 == m2)
             {
                 return s_wave(S, m1);
+            }
+
+            const double s_th = (m1 + m2) * (m1 + m2);
+            // Below |s| = 1e-3 s_th the closed form loses more than three digits to cancellation. A radius of 1e-2 s_th keeps the
+            // circle outside that disc, and far enough from the cut at s_th that the 16-point rule converges as (1e-2)^16.
+            if (std::abs(S) < 1e-3 * s_th)
+            {
+                return impl::circle_mean([&](const complex<double> & z) { return s_wave(z, m1, m2); }, S, 1e-2 * s_th);
             }
 
             if ((m1 == 0.0) || (m2 == 0.0))
