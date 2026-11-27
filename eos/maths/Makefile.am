@@ -47,17 +47,19 @@ EXTRA_DIST = \
 	polylog_TEST_trilog.bin \
 	polylog_TEST_z.bin
 
-include_eos_utilsdir = $(includedir)/eos/utils
-include_eos_utils_HEADERS = \
-    angular-integrals.hh \
+include_eos_mathsdir = $(includedir)/eos/maths
+include_eos_maths_HEADERS = \
+	angular-integrals.hh \
 	cauchy-transform.hh \
 	complex.hh \
 	derivative.hh \
-	dft-container.hh \
-	dft-plan.hh \
+	dft-container.hh dft-container-impl.hh \
+	dft-plan.hh dft-plan-impl.hh \
+	faddeeva.hh \
+	faddeeva-const.hh \
 	gegenbauer-polynomial.hh \
 	gsl-interface.hh \
-	integrate.hh \
+	integrate.hh integrate-impl.hh \
 	integrate-cubature.hh \
 	interpolation.hh \
 	lagrange-polynomial.hh \
@@ -69,7 +71,7 @@ include_eos_utils_HEADERS = \
 	outer-function.hh \
 	polylog.hh \
 	power-of.hh \
-	resolution-convolution.hh \
+	resolution-convolution.hh resolution-convolution-impl.hh \
 	szego-polynomial.hh
 
 AM_TESTS_ENVIRONMENT = \
