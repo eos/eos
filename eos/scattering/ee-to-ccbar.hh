@@ -43,30 +43,17 @@ namespace eos
     5   D+   D-       PP (P)       3       4 (isospin)
     */
 
-    // std::atan has branch points at +-i. Channel::chew_mandelstam evaluates
-    // it at z = s / sqrt(s * (mp^2 - s)), which tends to exactly +i as
-    // mp -> 0 (physically negligible channel masses, e.g. the e^+e^-
-    // channel) whenever the Mandelstam variable s is (numerically) real.
-    // Right at that limit, z's real part -- mathematically zero -- is
-    // instead the result of several chained sqrt/division roundings, so its
-    // sign (and hence which side of atan's branch cut is selected) is not
-    // portable across standard library implementations. Pin it to zero, but
-    // only when s itself is real: when the caller supplies a genuinely
-    // complex s (e.g. to move onto a different Riemann sheet), z's small
-    // real part is physically meaningful, not noise, and must not be
-    // touched -- clipping it here previously reintroduced exactly the kind
-    // of platform-dependent branch error this function exists to avoid, in
-    // the opposite direction, for eos/scattering/ee-to-ccbar_TEST.cc's
-    // prepare_complex(3.78, -0.001) case.
+    // std::atan has branch points at +-i. The Chew-Mandelstam functions evaluate it at
+    // z = s / sqrt(s * (mp^2 - s)), for which Re z >= 0 in the entire complex s plane,
+    // with Re z = 0 only on the real axis. As mp -> 0 (physically negligible channel masses,
+    // e.g. the e^+e^- channel), z approaches +-i on the cut s > mp^2, and Re z falls far
+    // below the rounding error of std::sqrt; in libc++, which computes std::sqrt via
+    // std::polar, even its sign is lost. Since the sign of Re z selects the side of atan's
+    // branch cut, restore it.
     inline complex<double>
-    atan_near_branch_point(const complex<double> & z, const complex<double> & s)
+    atan_near_branch_point(const complex<double> & z)
     {
-        if ((std::abs(s.imag()) < 1.0e-10) && (std::abs(z.real()) < 1.0e-9 * std::abs(z.imag())))
-        {
-            return std::atan(complex<double>(0.0, z.imag()));
-        }
-
-        return std::atan(z);
+        return std::atan(complex<double>(std::abs(z.real()), z.imag()));
     }
 
     // e^+e^- channel
@@ -108,7 +95,7 @@ namespace eos
                 // Adapt s to match Mathematica's behaviour on the branch cut
                 const complex<double> s  = S + complex<double>(0.0, 1e-15);
 
-                return -1.0 / 8.0 / pi / pi * std::sqrt(mp * mp - s) * atan_near_branch_point(s / std::sqrt(s * (mp * mp - s)), s) / std::sqrt(s);
+                return -1.0 / 8.0 / pi / pi * std::sqrt(mp * mp - s) * atan_near_branch_point(s / std::sqrt(s * (mp * mp - s))) / std::sqrt(s);
             }
     };
 
@@ -164,7 +151,7 @@ namespace eos
                 }
                 else
                 {
-                    leading_term = Fsq * power_of<3>(std::sqrt(mp * mp - s)) * atan_near_branch_point(s / std::sqrt(s * (mp * mp - s)), s) / 8.0 / pi / pi / std::sqrt(s);
+                    leading_term = Fsq * power_of<3>(std::sqrt(mp * mp - s)) * atan_near_branch_point(s / std::sqrt(s * (mp * mp - s))) / 8.0 / pi / pi / std::sqrt(s);
                 }
 
                 const complex<double> loop_correction = -power_of<3>(q0) * (mp * mp - s) * std::atan(std::sqrt(delta) / 2.0 / q0) / pi / pi / std::sqrt(delta) / (s - delta);
@@ -221,7 +208,7 @@ namespace eos
                 }
                 else
                 {
-                    leading_term = Fsq * power_of<3>(std::sqrt(mp * mp - s)) * atan_near_branch_point(s / std::sqrt(s * (mp * mp - s)), s) / 8.0 / pi / pi / std::sqrt(s);
+                    leading_term = Fsq * power_of<3>(std::sqrt(mp * mp - s)) * atan_near_branch_point(s / std::sqrt(s * (mp * mp - s))) / 8.0 / pi / pi / std::sqrt(s);
                 }
 
                 const complex<double> loop_correction = -power_of<3>(q0) * (mp * mp - s) * std::atan(std::sqrt(delta) / 2.0 / q0) / pi / pi / std::sqrt(delta) / (s - delta);
