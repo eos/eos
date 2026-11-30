@@ -1874,6 +1874,13 @@ HFLAV:2024A:
     id: oai:arXiv.org:2411.18639
   inspire-id: HeavyFlavorAveragingGroupHFLAV:2024ctg
   title: Averages of $b$-hadron, $c$-hadron, and $\tau$-lepton properties as of 2023
+HKRvD:2023A:
+  authors: Hanhart, Christoph and K{\"u}rten, Stephan and Reboud, M{\'e}ril and van Dyk, Danny
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2312.00619
+  inspire-id: Hanhart:2023fud
+  title: Analysis of the ${\psi (3770)}$ resonance in line with unitarity and analyticity constraints
 HKvT:2025A:
   authors: Herren, F. and Kubis, B. and van Tonder, R.
   eprint:
