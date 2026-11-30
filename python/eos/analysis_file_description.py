@@ -151,10 +151,10 @@ class PriorDescription:
 
     This is a dispatcher rather than a concrete description: :meth:`from_dict` selects the concrete type
     from the ``type`` key. The recognized types are ``constraint`` (:class:`ConstraintPriorDescription`),
-    ``uniform``/``flat`` (:class:`UniformPriorDescription`), ``scale`` (:class:`ScalePriorDescription`),
-    ``gauss``/``gaussian`` (:class:`GaussianPriorDescription`, or :class:`CurtailedGaussianDescription`
-    if ``min``/``max`` are given), ``poisson`` (:class:`PoissonPriorDescription`), and ``transform``
-    (:class:`TransformPriorDescription`).
+    ``uniform``/``flat`` (:class:`UniformPriorDescription`), ``periodic`` (:class:`PeriodicPriorDescription`),
+    ``scale`` (:class:`ScalePriorDescription`), ``gauss``/``gaussian`` (:class:`GaussianPriorDescription`,
+    or :class:`CurtailedGaussianDescription` if ``min``/``max`` are given), ``poisson`` (:class:`PoissonPriorDescription`),
+    and ``transform`` (:class:`TransformPriorDescription`).
 
     For backwards compatibility, a description that omits the ``type`` key but provides a ``constraint``
     key is still interpreted as a :class:`ConstraintPriorDescription`; this form is deprecated.
@@ -173,6 +173,8 @@ class PriorDescription:
                 return Deserializable.make_with_diagnostics(ConstraintPriorDescription, **_kwargs)
             elif kwargs['type'] in ("uniform", "flat"):
                 return Deserializable.make_with_diagnostics(UniformPriorDescription, **_kwargs)
+            elif kwargs['type'] in ("periodic",):
+                return Deserializable.make_with_diagnostics(PeriodicPriorDescription, **_kwargs)
             elif kwargs['type'] in ("scale",):
                 return Deserializable.make_with_diagnostics(ScalePriorDescription, **_kwargs)
             elif kwargs['type'] in ("gauss", "gaussian"):
@@ -303,6 +305,22 @@ class UniformPriorDescription(_AnalysisFileDeserializable):
     type:str=field(repr=False, init=False, default="uniform")
 
 @dataclass
+class PeriodicPriorDescription(_AnalysisFileDeserializable):
+    r"""Describes a periodic uniform prior on a single parameter.
+
+    :param parameter: The qualified name of the parameter.
+    :type parameter: str
+    :param min: The lower bound of the prior's support.
+    :type min: float
+    :param max: The upper bound of the prior's support.
+    :type max: float
+    """
+    parameter:str
+    min:float
+    max:float
+    type:str=field(repr=False, init=False, default="periodic")
+
+@dataclass
 class ConstraintPriorDescription(_AnalysisFileDeserializable):
     r"""Describes a (possibly correlated, multivariate) prior taken from a built-in EOS constraint.
 
@@ -346,6 +364,7 @@ PriorDescription.registry = {
     'constraint':           ConstraintPriorDescription,
     'uniform':              UniformPriorDescription,
     'flat':                 UniformPriorDescription,
+    'periodic':             PeriodicPriorDescription,
     'scale':                ScalePriorDescription,
     'gauss':                GaussianPriorDescription,
     'gaussian':             GaussianPriorDescription,
@@ -403,7 +422,7 @@ class PriorComponent(_AnalysisFileDeserializable):
         assert len(self.descriptions) == len(segments)
         for description, segment in zip(self.descriptions, segments):
             # The concrete prior descriptions reference EOS entities through one of three fields: a
-            # single parameter (uniform, scale, gauss, poisson), a single constraint (constraint
+            # single parameter (uniform, periodic, scale, gauss, poisson), a single constraint (constraint
             # priors), or a list of parameters (transform priors). An InvalidComponent has none of
             # them and is skipped here; its own diagnostics come from the structural phase.
             if hasattr(description, 'parameter'):
@@ -2078,7 +2097,7 @@ class AnalysisFileDescription(_AnalysisFileDeserializable):
 #       list of dicts, each with keys:
 #           either:
 #             parameter (mandatory): string
-#             type (mandatory): string (uniform, flat, scale, gauss, gaussian, poisson)
+#             type (mandatory): string (uniform, periodic, flat, scale, gauss, gaussian, poisson)
 #             .... other keys depend on type
 #           or:
 #             constraint (mandatory): string

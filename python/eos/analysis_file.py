@@ -603,7 +603,7 @@ class AnalysisFile:
                 '''
             for p in priors.descriptions:
                 p_min, p_max = None, None
-                if p.type == 'uniform':
+                if p.type == 'uniform' or p.type == 'flat' or p.type == 'periodic':
                     p_min, p_max = p.min, p.max
                 result += fr'''
                     <tr>

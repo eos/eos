@@ -99,6 +99,7 @@ class Analysis:
         self._log_likelihood = eos.LogLikelihood(self.parameters)
         self._log_posterior = eos.LogPosterior(self._log_likelihood)
         self.varied_parameters = []
+        self.periodic_parameters = []
         self.varied_parameter_names = []
 
         eos.info('Creating analysis with {nprior} priors, {nconst} EOS-wide constraints, {nopts} global options, {nmanual} manually-entered constraints and {nparams} fixed parameters.'.format(
@@ -130,7 +131,7 @@ class Analysis:
             self.parameters.set(param, value)
 
         # create the priors
-        for prior in priors:
+        for prior_n, prior in enumerate(priors):
             if 'parameter' in prior and 'constraint' in prior:
                 raise ValueError('Prior specification must not contain both a parameter and a constraint')
 
@@ -144,12 +145,15 @@ class Analysis:
                 prior_type = prior['type'] if 'type' in prior else 'uniform'
                 parameter = prior['parameter']
 
-                if prior_type in ['uniform', 'flat', 'scale']: # min / max is mandatory
+                if prior_type in ['uniform', 'flat', 'periodic', 'scale']: # min / max is mandatory
                     minv = float(prior['min'])
                     maxv = float(prior['max'])
 
                     if 'uniform' == prior_type or 'flat' == prior_type:
                         self._log_posterior.add(eos.LogPrior.Flat(self.parameters, parameter, minv, maxv), False)
+                    elif 'periodic' == prior_type:
+                        self._log_posterior.add(eos.LogPrior.Flat(self.parameters, parameter, minv, maxv), False)
+                        self.periodic_parameters.append(prior_n)
                     elif 'scale' == prior_type:
                         mu_0 = prior['mu_0']
                         lambda_scale = prior['lambda']
@@ -824,7 +828,9 @@ class Analysis:
         if print_function is None:
             print_function = partial(dynesty.results.print_fn, pbar=tqdm.tqdm())
 
-        sampler = dynesty.DynamicNestedSampler(self.log_likelihood, self._prior_transform, len(self.varied_parameters), bound=bound, nlive=nlive, rstate = np.random.Generator(np.random.MT19937(seed)), sample=sample)
+        sampler = dynesty.DynamicNestedSampler(self.log_likelihood, self._prior_transform, len(self.varied_parameters),
+                                               periodic=[*self.periodic_parameters] or None, bound=bound, nlive=nlive,
+                                               rstate=np.random.Generator(np.random.MT19937(seed)), sample=sample)
         # a min_ess of 0 defers to dynesty's default ESS target (max(10000, ndim^2))
         sampler.run_nested(dlogz_init=dlogz, maxiter=maxiter, n_effective=(min_ess if min_ess > 0 else None), print_progress=print_progress, print_func=print_function)
         # only recompute the ESS when an explicit minimum was requested (min_ess > 0)
