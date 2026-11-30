@@ -25,6 +25,7 @@
 #include <eos/utils/private_implementation_pattern.hh>
 #include <eos/utils/wrapped_forward_iterator.hh>
 
+#include <array>
 #include <memory>
 #include <set>
 
@@ -351,6 +352,14 @@ namespace eos
     lambda(const T & a, const T & b, const T & c)
     {
         return a * a + b * b + c * c - 2.0 * (a * b + a * c + b * c);
+    }
+
+    // Källén function lambda(s, m1^2, m2^2) in factored form, which vanishes at s = (m1 +- m2)^2 up to rounding
+    template <typename T>
+    inline T
+    lambda(const T & s, const std::array<double, 2> & masses)
+    {
+        return (s - (masses[0] + masses[1]) * (masses[0] + masses[1])) * (s - (masses[0] - masses[1]) * (masses[0] - masses[1]));
     }
 } // namespace eos
 
