@@ -22,6 +22,7 @@
 #include <test/test.hh>
 
 #include <cmath>
+#include <complex>
 #include <iterator>
 #include <memory>
 
@@ -310,3 +311,34 @@ class KinematicsTest : public TestCase
             }
         }
 } kinematics_test;
+
+class KallenFunctionTest : public TestCase
+{
+    public:
+        KallenFunctionTest() :
+            TestCase("kallen_function_test")
+        {
+        }
+
+        virtual void
+        run() const
+        {
+            static const double eps = 1.0e-14;
+
+            const double m1 = 1.86, m2 = 2.01;
+
+            // the factored form agrees with the expanded form
+            TEST_CHECK_RELATIVE_ERROR(lambda(16.0, { m1, m2 }), lambda(16.0, m1 * m1, m2 * m2), eps);
+
+            const std::complex<double> s(16.0, 0.5);
+            const std::complex<double> factored = lambda(s, { m1, m2 });
+            const std::complex<double> expanded = lambda(s, std::complex<double>(m1 * m1), std::complex<double>(m2 * m2));
+            TEST_CHECK_RELATIVE_ERROR(factored.real(), expanded.real(), eps);
+            TEST_CHECK_RELATIVE_ERROR(factored.imag(), expanded.imag(), eps);
+
+            // the factored form vanishes at threshold and pseudothreshold up to rounding, e.g. from fused multiply-adds
+            const double s_plus = (m1 + m2) * (m1 + m2);
+            TEST_CHECK_NEARLY_EQUAL(lambda(s_plus, { m1, m2 }), 0.0, eps * s_plus * s_plus);
+            TEST_CHECK_NEARLY_EQUAL(lambda((m1 - m2) * (m1 - m2), { m1, m2 }), 0.0, eps * s_plus * s_plus);
+        }
+} kallen_function_test;
