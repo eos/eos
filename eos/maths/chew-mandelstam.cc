@@ -69,8 +69,7 @@ namespace eos
             {
                 static const double pi = M_PI;
 
-                // Adapt s to match Mathematica's behaviour on the branch cut
-                const complex<double> s = S + complex<double>(0.0, 1e-15);
+                const complex<double> & s = S;
 
                 // -log(1 - s / m^2) rather than log(m^2 / (m^2 - s)), since a complex division can flip the sign of a zero
                 // imaginary part (e.g. Smith's algorithm in libgcc) and thereby select the wrong side of the cut.
@@ -82,8 +81,7 @@ namespace eos
             {
                 static const double pi = M_PI;
 
-                // Adapt s to match Mathematica's behaviour on the branch cut
-                const complex<double> s = S + complex<double>(0.0, 1e-15);
+                const complex<double> & s = S;
 
                 return -1.0 / 16.0 / pi / pi / s * (m * m / s * std::log(1.0 - s / (m * m)) + 1.0);
             }
@@ -114,8 +112,7 @@ namespace eos
                     return result / 16.0 / pi / pi / s_th;
                 }
 
-                // Adapt s to match Mathematica's behaviour on the branch cut
-                const complex<double> s = S + complex<double>(0.0, 1e-15);
+                const complex<double> & s = S;
 
                 const complex<double> sqkallen = std::sqrt(-lambda(s, { m, m }));
 
@@ -148,8 +145,7 @@ namespace eos
                 const double mp = m1 + m2;
                 const double mm = m1 - m2;
 
-                // Adapt s to match Mathematica's behaviour on the branch cut
-                const complex<double> s = S + complex<double>(0.0, 1e-15);
+                const complex<double> & s = S;
 
                 const complex<double> sqkallen = std::sqrt(lambda(s, { m1, m2 }));
 
@@ -189,17 +185,17 @@ namespace eos
             // 2 i rho(s) n_l(s)^2 with i rho(s) = -sqrt(-lambda(s)) / (16 pi s), where n_l(s)^2 is rational in
             // u = lambda(s) / (4 s q0^2). The principal square root of -lambda = (s_+ - s) (s - s_-) is negative
             // real only for real s above threshold s_+ or below pseudothreshold s_-, which places the branch
-            // cuts there and nowhere else. On the cut above threshold, the small positive imaginary part
-            // added to s selects the upper lip, where i rho(s) = +i |rho(s)|.
+            // cuts there and nowhere else. On the cut above threshold, real s with a positive-zero imaginary
+            // part selects the upper lip, where i rho(s) = +i |rho(s)|.
             template <unsigned l_>
             complex<double>
             l_wave_disc(const complex<double> & S, const double & m1, const double & m2, const double & q0)
             {
                 static const double pi = M_PI;
 
-                const complex<double> s       = S + complex<double>(0.0, 1e-15);
-                const complex<double> mlambda = -lambda(s, { m1, m2 });
-                const complex<double> disc    = -2.0 * std::sqrt(mlambda) / 16.0 / pi / s;
+                const complex<double> & s       = S;
+                const complex<double>   mlambda = -lambda(s, { m1, m2 });
+                const complex<double>   disc    = -2.0 * std::sqrt(mlambda) / 16.0 / pi / s;
 
                 const complex<double> u = -mlambda / (4.0 * s * q0 * q0);
 
@@ -231,8 +227,13 @@ namespace eos
         {
             static const double pi = M_PI;
 
-            // Adapt s to match Mathematica's behaviour on the branch cut
-            const complex<double> s = S + complex<double>(0.0, 1e-15);
+            // At s = 0, atan(z) / sqrt(s) is 0 / 0, with limit 1 / (2 m).
+            if (S == 0.0)
+            {
+                return -1.0 / 8.0 / pi / pi;
+            }
+
+            const complex<double> & s = S;
 
             return -1.0 / 8.0 / pi / pi * std::sqrt(4.0 * m * m - s) * impl::atan_near_branch_point(s / std::sqrt(-lambda(s, { m, m }))) / std::sqrt(s);
         }
@@ -263,8 +264,7 @@ namespace eos
             const double mp = m1 + m2;
             const double mm = m1 - m2;
 
-            // Adapt s to match Mathematica's behaviour on the branch cut
-            const complex<double> s = S + complex<double>(0.0, 1e-15);
+            const complex<double> & s = S;
 
             const complex<double> sqkallen = std::sqrt(lambda(s, { m1, m2 }));
 
