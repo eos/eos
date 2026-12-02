@@ -360,6 +360,31 @@ class eetoccbarTest : public TestCase
                 TEST_CHECK_RELATIVE_ERROR(tmatrix_open[1].real(), 0.3089342, eps);
                 TEST_CHECK_RELATIVE_ERROR(tmatrix_open[1].imag(), 0.0681416, eps);
 
+                // Unitarity Im T_ii = sum_k rho_k |T_ik|^2 for each open channel i, which holds only if all open channels take
+                // the upper lip of their cuts; s = 15.02 lies between the D^*0 Dbar^0 and D^*+ D^- thresholds
+                for (const double s : { 15.02, 20.0 })
+                {
+                    const std::array<double, 3> rho{ real(ee->rho(s)), real(Dst0D0bar->rho(s)), real(DstpDm->rho(s)) };
+
+                    for (unsigned i = 0; i < 3; ++i)
+                    {
+                        if (rho[i] == 0.0)
+                        {
+                            continue;
+                        }
+
+                        const auto row = KMatrix32.tmatrix_row(i, s);
+
+                        double sum = 0.0;
+                        for (unsigned k = 0; k < 3; ++k)
+                        {
+                            sum += rho[k] * std::norm(row[k]);
+                        }
+
+                        TEST_CHECK_RELATIVE_ERROR(imag(row[i]), sum, eps);
+                    }
+                }
+
                 // below both thresholds, the second sheet of a closed channel alters the amplitude
                 const complex<double> s_closed(14.0, -0.1);
                 const auto            tmatrix_I  = KMatrix32.tmatrix_row(0, s_closed, destringify<RiemannSheet<3>>("1"));
