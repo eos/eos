@@ -724,7 +724,7 @@ class eetoccbarTest : public TestCase
             }
 
             {
-                // Narrow-resonance limit for psi(4040) and psi(4160) decaying into their effective channels, and their widths
+                // Narrow-resonance limit for the charmonia decaying into their effective channels, and their widths
                 struct Case
                 {
                         std::string resonance, channel;
@@ -734,8 +734,11 @@ class eetoccbarTest : public TestCase
                 };
 
                 for (const auto & [resonance, channel, M, eff_width, total_width] : {
-                         Case{ "psi(4040)", "eff(4040)", 4.040, &EEToCCBar::psi4040_eff_width, &EEToCCBar::psi4040_total_width },
-                         Case{ "psi(4160)", "eff(4160)", 4.191, &EEToCCBar::psi4160_eff_width, &EEToCCBar::psi4160_total_width }
+                         Case{     "J/psi", "eff(Jpsi)", 3.0969,    &EEToCCBar::Jpsi_eff_width,    &EEToCCBar::Jpsi_total_width },
+                         Case{   "psi(2S)",   "eff(2S)", 3.6861,   &EEToCCBar::psi2S_eff_width,   &EEToCCBar::psi2S_total_width },
+                         Case{ "psi(3770)", "eff(3770)", 3.7737, &EEToCCBar::psi3770_eff_width, &EEToCCBar::psi3770_total_width },
+                         Case{ "psi(4040)", "eff(4040)",  4.040, &EEToCCBar::psi4040_eff_width, &EEToCCBar::psi4040_total_width },
+                         Case{ "psi(4160)", "eff(4160)",  4.191, &EEToCCBar::psi4160_eff_width, &EEToCCBar::psi4160_total_width }
                 })
                 {
                     const double g_ee = 0.05, g_eff = 1.0;

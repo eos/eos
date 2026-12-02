@@ -625,7 +625,7 @@ namespace eos
     double
     EEToCCBar::Jpsi_eff_width() const
     {
-        return _imp->res_partial_width(Resonances::Jpsi, Channels::eff2S);
+        return _imp->res_partial_width(Resonances::Jpsi, Channels::effJpsi);
     }
 
     double
