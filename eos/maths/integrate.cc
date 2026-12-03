@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010, 2011 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2018 Frederik Beaujean
  * Copyright (c) 2025 Florian Herren
  *
@@ -83,6 +83,8 @@ namespace eos
         {
             gsl_integration_workspace_free(_work_space);
         }
+
+        static thread_local QAGS::Workspace work_space;
 
         QAGS::Config::Config() :
             _qng(),
