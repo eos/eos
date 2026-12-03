@@ -95,19 +95,23 @@ jobs:
         shell: bash
         run: |
           pushd _build
+          # Also build the test programs, so that a compile or link error fails here.
           make -j4 all
+          make -j4 check TESTS=
           popd
 
       - name: Run tests with coverage instrumentation
+        id: tests
+        continue-on-error: true
         shell: bash
         run: |
           pushd _build
           # Run 'make check' wrapping the Python interpreter with
           # 'coverage run' so that the Python tests are instrumented.
           # The C++ tests are instrumented at compile time via gcov.
-          # Do not abort on test failures so that the coverage data is
-          # collected regardless.
-          make check PYTHON="python3 -m coverage run" || echo "::warning::Some tests failed; coverage data still collected"
+          # Keep going past failing tests so that the coverage report is
+          # still printed; the results are not published in that case.
+          make -k check PYTHON="python3 -m coverage run"
           popd
 
       - name: Determine C++ coverage
@@ -132,17 +136,14 @@ jobs:
         shell: bash
         run: |
           # Combine the per-process coverage data files ...
-          python3 -m coverage combine || echo "::warning::No Python coverage data to combine"
+          python3 -m coverage combine
           # ... and produce only the summary needed for the overall
           # percentage (printing a human-readable summary to the log).
-          # If there is no coverage data, 'coverage json' fails with
-          # "No data to report"; fall back to an empty totals object so
-          # that the CSV and badge are still generated.
-          python3 -m coverage json -o _intermediate/coverage-python.json \
-            || echo '{"totals": {}}' > _intermediate/coverage-python.json
-          python3 -m coverage report || true
+          python3 -m coverage json -o _intermediate/coverage-python.json
+          python3 -m coverage report
 
       - name: Check out the coverage repository
+        if: steps.tests.outcome == 'success'
         uses: actions/checkout@v7
         with:
           repository: eos/coverage
@@ -150,6 +151,7 @@ jobs:
           path: _coverage
 
       - name: Update summary and badge
+        if: steps.tests.outcome == 'success'
         shell: bash
         run: |
           export DATE=$(date -u +%Y-%m-%d)
@@ -168,6 +170,7 @@ jobs:
             --badge _coverage/badge.svg
 
       - name: Commit and push the coverage results
+        if: steps.tests.outcome == 'success'
         shell: bash
         run: |
           export DATE=$(date -u +%Y-%m-%d)
@@ -184,3 +187,10 @@ jobs:
           git commit --allow-empty -m "${COMMIT_MSG}"
           git push
           popd
+
+      - name: Fail if any test failed
+        if: steps.tests.outcome != 'success'
+        shell: bash
+        run: |
+          echo "::error::Some tests failed; coverage results were not published"
+          exit 1
