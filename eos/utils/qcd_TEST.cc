@@ -108,6 +108,28 @@ class QCDMassesTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(QCD::m_q_pole(4.0, 0.22, 5.0, 3), 4.636150134920265, eps);
             }
 
+            // m_b^kin(m_b^MSbar) with charm-mass effects at orders 0 to 3; order 3 agrees with RunDec's mMS2mKIN (case B)
+            {
+                static const double                              eps = 1e-14;
+                static const std::vector<std::array<double, 10>> tests{
+                    // m_b,  alpha_s^(4),         mu_s,  m_c,   mu_c, mu,   order 0, order 1,           order 2,           order 3
+                    // cf. [FSS:2020A], Sec. 6.2: 4163 + 258.5 + 77.8 + 26.4 MeV
+                    std::array<double, 10>{ { 4.163, 0.22478302608629339, 4.163, 0.993, 3.0, 1.0, 4.163, 4.421494499311975, 4.499261499381152, 4.525650502409039 } },
+                    std::array<double, 10>{ { 4.196, 0.22462769252824447, 4.196, 0.989, 3.0, 0.75, 4.196, 4.494300388979696, 4.597163385002141, 4.639019967069426 } },
+                    std::array<double, 10>{ { 4.196, 0.22462769252824447, 4.196, 0.989, 3.0, 1.0, 4.196, 4.457551975500204, 4.536504989563608, 4.563406982791326 } },
+                    std::array<double, 10>{ { 4.196, 0.22462769252824447, 4.196, 0.989, 3.0, 1.25, 4.196, 4.419383534708142, 4.476719880960571, 4.492434294045295 } },
+                    std::array<double, 10>{ { 4.6, 0.2535, 3.0, 0.989, 2.0, 1.0, 4.6, 4.622443798192167, 4.656595938119874, 4.677602368042116 } },
+                };
+
+                for (const auto & t : tests)
+                {
+                    for (unsigned order = 0; order < 4; ++order)
+                    {
+                        TEST_CHECK_RELATIVE_ERROR(QCD::m_b_kin_with_charm(t[0], t[1], t[2], t[3], t[4], t[5], order), t[6 + order], eps);
+                    }
+                }
+            }
+
             // Safety check: higher-than-implemented loop order throws error
             {
                 const constexpr unsigned int zero_loop_order        = 0;
@@ -121,6 +143,7 @@ class QCDMassesTest : public TestCase
                 TEST_CHECK_THROWS(InternalError, QCD::alpha_s_decouple_si(0.22, 4.2, 4.18, 4.0, even_higher_loop_order));
                 TEST_CHECK_THROWS(InternalError, QCD::alpha_s_recouple_os(0.11, 170.0, 172.5, 5.0, zero_loop_order));
                 TEST_CHECK_THROWS(InternalError, QCD::alpha_s_recouple_os(0.11, 170.0, 172.5, 5.0, even_higher_loop_order));
+                TEST_CHECK_THROWS(InternalError, QCD::m_b_kin_with_charm(4.18, 0.22, 4.18, 0.99, 3.0, 1.0, higher_loop_order));
             }
         }
 } qcd_masses_test;
