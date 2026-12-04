@@ -138,26 +138,26 @@ class LambdaCToProtonLeptonLeptonTest : public TestCase
                 LambdaCToProtonLeptonLepton dNPbar(p, oobar);
 
                 // check NP contributions
-                TEST_CHECK_RELATIVE_ERROR(dNP.differential_a_fb_leptonic(1.5), 0.14922409945618043, eps);
-                TEST_CHECK_RELATIVE_ERROR(dNPbar.differential_a_fb_leptonic(1.5), 0.1565069851372631, eps);
-                TEST_CHECK_RELATIVE_ERROR(dNP.differential_f_l(1.5), 0.3113734825275291, eps);
-                TEST_CHECK_RELATIVE_ERROR(dNP.differential_branching_ratio(1.5), 1.234509518444878e-06, eps);
-                TEST_CHECK_RELATIVE_ERROR(dNP.integrated_decay_width(0.4, 0.9), 7.553266064291701e-18, eps);
+                TEST_CHECK_RELATIVE_ERROR(dNP.differential_a_fb_leptonic(1.5), 0.14922425605944953, eps);
+                TEST_CHECK_RELATIVE_ERROR(dNPbar.differential_a_fb_leptonic(1.5), 0.156507266030999, eps);
+                TEST_CHECK_RELATIVE_ERROR(dNP.differential_f_l(1.5), 0.3113745034542331, eps);
+                TEST_CHECK_RELATIVE_ERROR(dNP.differential_branching_ratio(1.5), 1.234479478531437e-06, eps);
+                TEST_CHECK_RELATIVE_ERROR(dNP.integrated_decay_width(0.4, 0.9), 7.553044705323561e-18, eps);
 
                 // Sigma
                 TEST_CHECK_RELATIVE_ERROR(0.5
                                                   * (dNP.integrated_a_fb_leptonic_num(0.4, 0.9) / dNP.integrated_decay_width(0.4, 0.9)
                                                      + dNPbar.integrated_a_fb_leptonic_num(0.4, 0.9) / dNPbar.integrated_decay_width(0.4, 0.9)),
-                                          0.11169092130495864,
+                                          0.11169226974620641,
                                           eps);
                 // Delta
                 TEST_CHECK_RELATIVE_ERROR(0.5
                                                   * (dNP.integrated_a_fb_leptonic_num(0.4, 0.9) / dNP.integrated_decay_width(0.4, 0.9)
                                                      - dNPbar.integrated_a_fb_leptonic_num(0.4, 0.9) / dNPbar.integrated_decay_width(0.4, 0.9)),
-                                          -0.028594820571012765,
+                                          -0.028595653585706739,
                                           eps);
                 // FL
-                TEST_CHECK_RELATIVE_ERROR(dNP.integrated_f_l_num(0.4, 0.9) / dNP.integrated_decay_width(0.4, 0.9), 0.2656577604771277, eps);
+                TEST_CHECK_RELATIVE_ERROR(dNP.integrated_f_l_num(0.4, 0.9) / dNP.integrated_decay_width(0.4, 0.9), 0.2656607162923978, eps);
             }
         }
 } lambdac_to_proton_l_l_test;

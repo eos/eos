@@ -199,6 +199,62 @@ namespace eos
     }
 
     double
+    QCD::alpha_s_decouple_si(const double & alpha_s, const double & mu, const double & m_h, const double & n_l, unsigned int loop_order)
+    {
+        if ((loop_order == 0) || (loop_order > 4))
+        {
+            throw InternalError("QCD::alpha_s_decouple_si: loop order " + stringify(loop_order) + " not implemented");
+        }
+
+        static const double zeta3 = 1.2020569031595942;
+
+        const double a = alpha_s / M_PI, L = 2.0 * std::log(mu / m_h);
+
+        // cf. [CKS:2000A], Eq. (21)
+        const std::array<double, 4> coefficients{ 1.0,
+                                                  -L / 6.0,
+                                                  L * L / 36.0 - 19.0 / 24.0 * L + 11.0 / 72.0,
+                                                  -L * L * L / 216.0 - 131.0 / 576.0 * L * L + (-6793.0 + 281.0 * n_l) / 1728.0 * L - 82043.0 / 27648.0 * zeta3
+                                                          + 564731.0 / 124416.0 - 2633.0 / 31104.0 * n_l };
+
+        double result = 0.0;
+        for (unsigned i = loop_order; i > 0; --i)
+        {
+            result = result * a + coefficients[i - 1];
+        }
+
+        return alpha_s * result;
+    }
+
+    double
+    QCD::alpha_s_recouple_os(const double & alpha_s, const double & mu, const double & m_h, const double & n_l, unsigned int loop_order)
+    {
+        if ((loop_order == 0) || (loop_order > 4))
+        {
+            throw InternalError("QCD::alpha_s_recouple_os: loop order " + stringify(loop_order) + " not implemented");
+        }
+
+        static const double zeta2 = M_PI * M_PI / 6.0, zeta3 = 1.2020569031595942;
+
+        const double a = alpha_s / M_PI, L = 2.0 * std::log(mu / m_h);
+
+        // cf. [CKS:2000A], Eq. (25)
+        const std::array<double, 4> coefficients{ 1.0,
+                                                  L / 6.0,
+                                                  7.0 / 24.0 + 19.0 / 24.0 * L + L * L / 36.0,
+                                                  58933.0 / 124416.0 + 2.0 / 3.0 * zeta2 * (1.0 + std::log(2.0) / 3.0) + 80507.0 / 27648.0 * zeta3 + 8941.0 / 1728.0 * L
+                                                          + 511.0 / 576.0 * L * L + L * L * L / 216.0 + n_l * (-2479.0 / 31104.0 - zeta2 / 9.0 - 409.0 / 1728.0 * L) };
+
+        double result = 0.0;
+        for (unsigned i = loop_order; i > 0; --i)
+        {
+            result = result * a + coefficients[i - 1];
+        }
+
+        return alpha_s * result;
+    }
+
+    double
     QCD::m_q_msbar(const double & m_q_0, const double & alpha_s_0, const double & alpha_s_mu, const BetaFunction & beta, const AnomalousMassDimension & gamma_m,
                    unsigned int loop_order)
     {

@@ -81,33 +81,33 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                     std::make_pair(+0.742255, eps),  // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
                     std::make_pair(+0.786845, eps),  // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
                                                      // LO, tw2, I_2: integral over f_2
-                    std::make_pair(+3.3974686, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
-                    std::make_pair(+3.2456164, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
-                    std::make_pair(+3.0671847, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
-                    std::make_pair(+3.3604468, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
-                    std::make_pair(+3.2502207, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
-                    std::make_pair(+3.1266364, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
+                    std::make_pair(+3.3972845, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
+                    std::make_pair(+3.2454324, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
+                    std::make_pair(+3.067001, eps),  // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
+                    std::make_pair(+3.3602628, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
+                    std::make_pair(+3.2500367, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
+                    std::make_pair(+3.1264525, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
                                                      // LO, tw3, I_{sigma,1}: integral over f_{sigma,1}
-                    std::make_pair(-0.433019, eps),  // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
-                    std::make_pair(-0.4783633, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
-                    std::make_pair(-0.536208, eps),  // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
-                    std::make_pair(-0.4488552, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
-                    std::make_pair(-0.4824137, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
-                    std::make_pair(-0.5222919, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
+                    std::make_pair(-0.432941, eps),  // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
+                    std::make_pair(-0.4782771, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
+                    std::make_pair(-0.5361115, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
+                    std::make_pair(-0.4487743, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
+                    std::make_pair(-0.4823268, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
+                    std::make_pair(-0.5221978, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
                                                      // LO, tw3, I_{sigma,2}: integral over f_{sigma,2}
-                    std::make_pair(-0.4293082, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
-                    std::make_pair(-0.4508436, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
-                    std::make_pair(-0.4760921, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
-                    std::make_pair(-0.4395502, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
-                    std::make_pair(-0.4553603, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
-                    std::make_pair(-0.4730597, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
+                    std::make_pair(-0.4292309, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
+                    std::make_pair(-0.4507624, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
+                    std::make_pair(-0.4760064, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
+                    std::make_pair(-0.4394711, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
+                    std::make_pair(-0.4552783, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
+                    std::make_pair(-0.4729746, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
                                                      // LO, tw3, I_{finite}: integral over f_{finite} @ tw3
-                    std::make_pair(+1.278972, eps),  // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
-                    std::make_pair(+1.3781654, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
-                    std::make_pair(+1.5014063, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
-                    std::make_pair(+1.3026923, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
-                    std::make_pair(+1.3750828, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
-                    std::make_pair(+1.4595104, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
+                    std::make_pair(+1.2787416, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
+                    std::make_pair(+1.3779172, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
+                    std::make_pair(+1.5011359, eps), // q2 = 0.0112245 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
+                    std::make_pair(+1.3024577, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = -1)
+                    std::make_pair(+1.3748352, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z =  0)
+                    std::make_pair(+1.4592475, eps), // q2 = 0.0224490 M_B^2, k2 = 0.6666667 M_B^2, z = +1)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -136,17 +136,17 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                 AnalyticFormFactorBToPiPiBFvD2016 ff(p, Options{});
 
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_para(0.30, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.30, 18.60, -1.0)), -0.014496986, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.30, 18.60, -1.0)), -0.014517659, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_para(0.30, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.30, 18.60, 0.0)), -0.021278725, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.30, 18.60, 0.0)), -0.021308936, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_para(0.30, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.30, 18.60, +1.0)), -0.032271187, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.30, 18.60, +1.0)), -0.032316785, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_para(0.60, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.60, 18.60, -1.0)), -0.016329833, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.60, 18.60, -1.0)), -0.016353057, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_para(0.60, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.60, 18.60, 0.0)), -0.021633592, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.60, 18.60, 0.0)), -0.021664266, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_para(0.60, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.60, 18.60, +1.0)), -0.029164298, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.60, 18.60, +1.0)), -0.029205515, eps);
             }
 
             /* F_long, fixed scale */
@@ -154,17 +154,17 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                 AnalyticFormFactorBToPiPiBFvD2016 ff(p, Options{});
 
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.30, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, -1.0)), +0.115835277, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, -1.0)), +0.115996407, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.30, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, 0.0)), +0.101369122, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, 0.0)), +0.101509375, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.30, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, +1.0)), 0.0589124, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, +1.0)), 0.0589925, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.60, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, -1.0)), +0.068282503, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, -1.0)), +0.068377679, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.60, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, 0.0)), +0.052216324, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, 0.0)), +0.052288571, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.60, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, +1.0)), +0.021049466, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, +1.0)), +0.021077616, eps);
             }
 
             /* F_time, fixed scale */
@@ -172,17 +172,17 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                 AnalyticFormFactorBToPiPiBFvD2016 ff(p, Options{});
 
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.30, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, -1.0)), +0.124600728, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, -1.0)), +0.12477371, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.30, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, 0.0)), +0.115963894, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, 0.0)), +0.116124271, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.30, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, +1.0)), +0.085068518, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, +1.0)), +0.085185076, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.60, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, -1.0)), +0.08331664, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, -1.0)), +0.08343218, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.60, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, 0.0)), +0.077183983, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, 0.0)), +0.077290676, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.60, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, +1.0)), +0.062616367, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, +1.0)), +0.062702391, eps);
             }
 
             /* F_long, variable scale */
@@ -193,17 +193,17 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                 });
 
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.30, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, -1.0)), +0.151831628, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, -1.0)), +0.152137526, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.30, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, 0.0)), +0.129722235, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, 0.0)), +0.129974825, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.30, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, +1.0)), +0.069198485, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 18.60, +1.0)), +0.069315711, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.60, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, -1.0)), +0.090142068, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, -1.0)), +0.090325521, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.60, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, 0.0)), +0.066813808, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, 0.0)), +0.066943888, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.60, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, +1.0)), +0.022851604, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, +1.0)), +0.022884455, eps);
             }
 
             /* F_time, variable scale */
@@ -214,17 +214,17 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                 });
 
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.30, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, -1.0)), +0.162196019, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, -1.0)), +0.162519563, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.30, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, 0.0)), +0.148189655, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, 0.0)), +0.148477578, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.30, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, +1.0)), +0.103527679, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 18.60, +1.0)), +0.103714248, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.60, 18.60, -1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, -1.0)), +0.107961125, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, -1.0)), +0.108175082, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.60, 18.60, 0.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, 0.0)), +0.0984633375, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, 0.0)), +0.0986541461, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.60, 18.60, +1.0)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, +1.0)), +0.077363018, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, +1.0)), +0.077505839, eps);
             }
 
             p["B->pipi::mu@BFvD2016"] = 5.2795 / 2.0; /* for tests with Thorsten */
@@ -244,9 +244,9 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                 AnalyticFormFactorBToPiPiBFvD2016 ff(p, Options{});
 
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_para(0.30, 20.00, -0.25)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.30, 20.00, -0.25)), -0.01357322974321, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.30, 20.00, -0.25)), -0.0135856388604, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_para(0.60, 18.60, +0.50)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.60, 18.60, +0.50)), -0.01797424880007, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_para(0.60, 18.60, +0.50)), -0.01799075045386, eps);
             }
 
             /* F_long, comparison with Thorsten */
@@ -254,9 +254,9 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                 AnalyticFormFactorBToPiPiBFvD2016 ff(p, Options{});
 
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.30, 20.00, -0.25)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 20.00, -0.25)), +0.0576134715155, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.30, 20.00, -0.25)), +0.0576730890509, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_long(0.60, 18.60, +0.50)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, +0.50)), +0.03190487835258, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_long(0.60, 18.60, +0.50)), +0.03193965629438, eps);
             }
 
             /* F_time, comparison with Thorsten */
@@ -264,9 +264,9 @@ class AnalyticFormFactorBToPiPiBFvD2016Test : public TestCase
                 AnalyticFormFactorBToPiPiBFvD2016 ff(p, Options{});
 
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.30, 20.00, -0.25)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 20.00, -0.25)), +0.0703872991189, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.30, 20.00, -0.25)), +0.07046058354625, eps);
                 TEST_CHECK_NEARLY_EQUAL(std::real(ff.f_time(0.60, 18.60, +0.50)), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, +0.50)), +0.05705645067151, eps);
+                TEST_CHECK_NEARLY_EQUAL(std::imag(ff.f_time(0.60, 18.60, +0.50)), +0.05711720258292, eps);
             }
         }
 } analytic_form_factor_b_to_pi_pi_BFvD2016_test;

@@ -88,6 +88,6 @@ class LambdaBToLambda1520GammaNaiveTest : public TestCase
 
             LambdaBToLambda1520Gamma d(p, oo);
 
-            TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 849738876912.0, eps);
+            TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 848841654362.5, eps);
         }
 } lambdab_to_lambda1520_gamma_naive_test;

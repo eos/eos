@@ -136,7 +136,7 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1.0e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 0.0008113, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 0.000811207, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.im_a_1(), 0.0, eps);
                 }
             }
@@ -220,11 +220,11 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1e-4;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 105.10742679055866, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), 116.78140242856324, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 105.14670745002567, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), 116.82392788762525, eps);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 3.081825190307355e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 7.1122644546898695, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 3.084251678974524e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 7.1177353388258595, eps);
                 }
             }
 
@@ -305,8 +305,8 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1.5e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.3151539, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.2011761, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.3150902, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.2011513, eps);
                 }
             }
         }
