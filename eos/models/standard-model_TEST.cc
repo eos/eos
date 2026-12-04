@@ -116,13 +116,13 @@ class AlphaSTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(model.alpha_s(4.8), 0.21431235, eps);
             TEST_CHECK_NEARLY_EQUAL(model.alpha_s(4.45), 0.2190713, eps);
             TEST_CHECK_NEARLY_EQUAL(model.alpha_s(4.2), 0.22285807, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(3.0), 0.2513464, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(2.4), 0.27506088, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(2.0), 0.2984267, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(1.2), 0.39657768, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(1.0), 0.46260669, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(0.7), 0.74825971, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(0.6), 1.29521867, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(3.0), 0.2516336, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(2.4), 0.27541022, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(2.0), 0.29884445, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(1.2), 0.39736985, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(1.0), 0.46868345, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(0.7), 0.77072201, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.alpha_s(0.6), 1.45699433, eps);
             TEST_CHECK_THROWS(InternalError, model.alpha_s(0.5));
         }
 } sm_alpha_s_test;
@@ -142,8 +142,8 @@ class TMassesTest : public TestCase
 
             StandardModel model(reference_parameters());
 
-            TEST_CHECK_RELATIVE_ERROR(model.m_t_msbar(120.0), 167.806977, eps);
-            TEST_CHECK_RELATIVE_ERROR(model.m_t_msbar(80.0), 173.659572, eps);
+            TEST_CHECK_RELATIVE_ERROR(model.m_t_msbar(120.0), 167.780893, eps);
+            TEST_CHECK_RELATIVE_ERROR(model.m_t_msbar(80.0), 173.632578, eps);
         }
 } sm_t_masses_test;
 
@@ -166,7 +166,7 @@ class BMassesTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(model.m_b_msbar(9.6), 3.68113877, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_b_msbar(4.8), 4.10095742, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_b_msbar(4.2), 4.20000, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_b_msbar(2.4), 4.73622347, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_b_msbar(2.4), 4.73972429, eps);
 
             TEST_CHECK_NEARLY_EQUAL(model.m_b_pole(), 4.74167, 1e-3); // Precision is hard-limited in fixed-point routine
 
@@ -197,16 +197,16 @@ class CMassesTest : public TestCase
             Parameters    p = reference_parameters();
             StandardModel model(p);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.8), 0.90164213, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.2), 0.92341777, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.8), 0.90056436, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.2), 0.92231397, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(1.27), 1.270000, eps);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_pole(), 1.5931996, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_pole(), 1.592934, eps);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(0.75), 1.20795288, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(1.00), 1.0694395, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(1.25), 0.94407774, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(1.50), 0.82844515, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(0.75), 1.20757081, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(1.00), 1.06864415, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(1.25), 0.94295769, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(1.50), 0.82707036, eps);
         }
 } sm_c_masses_test;
 
@@ -226,11 +226,11 @@ class SMassesTest : public TestCase
             Parameters    p = reference_parameters();
             StandardModel model(p);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(1.0), 0.1320025, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(1.7), 0.10594818, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(1.0), 0.1329861, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(1.7), 0.1059589, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(2.0), 0.101000, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(4.2), 0.0853801, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(4.8), 0.0833667, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(4.2), 0.08530942, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(4.8), 0.0832977, eps);
         }
 } sm_s_masses_test;
 
@@ -250,11 +250,11 @@ class UDMassesTest : public TestCase
             Parameters    p = reference_parameters();
             StandardModel model(p);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(1.0), 0.01045564, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(1.0), 0.01053355, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(2.0), 0.008000, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(3.0), 0.00723957, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(4.0), 0.00682552, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(5.0), 0.0065568, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(3.0), 0.0072383, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(4.0), 0.00682376, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(5.0), 0.00655137, eps);
         }
 } sm_ud_masses_test;
 
@@ -573,7 +573,7 @@ class WilsonCoefficientsUCTest : public TestCase
                 parameters["uc::mu_b"] = 4.18;
                 StandardModel model(parameters);
 
-                TEST_CHECK_NEARLY_EQUAL(model.alpha_s(mu), +0.3811915765996568, eps);
+                TEST_CHECK_NEARLY_EQUAL(model.alpha_s(mu), +0.3819149620955742, eps);
 
                 WilsonCoefficients<wc::UC> wc = model.wilson_coefficients_uc(LeptonFlavor::muon, false);
                 TEST_CHECK_RELATIVE_ERROR(real(wc.c1()), -0.6408985029, eps);

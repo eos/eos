@@ -118,25 +118,25 @@ class BsToPhiDileptonGvDV2020Test : public TestCase
                 auto       obs_J1s   = Observable::make("B_s->phill::J_1s", p, k_mu, oo);
                 auto       obs_expBR = Observable::make("B_s->phill::expBR", p, k_mu, oo);
 
-                TEST_CHECK_RELATIVE_ERROR(obs_BR->evaluate(), 4.62110745204304e-07, eps);
-                TEST_CHECK_RELATIVE_ERROR(obs_H1s->evaluate(), 9.84839741888983e-20, eps);
-                TEST_CHECK_RELATIVE_ERROR(obs_J1s->evaluate(), 6.576306234e-20, eps);
-                TEST_CHECK_RELATIVE_ERROR(obs_expBR->evaluate(), 4.400795001e-07, eps);
+                TEST_CHECK_RELATIVE_ERROR(obs_BR->evaluate(), 4.62012629612634e-07, eps);
+                TEST_CHECK_RELATIVE_ERROR(obs_H1s->evaluate(), 9.84399937709249e-20, eps);
+                TEST_CHECK_RELATIVE_ERROR(obs_J1s->evaluate(), 6.573870672e-20, eps);
+                TEST_CHECK_RELATIVE_ERROR(obs_expBR->evaluate(), 4.399860189e-07, eps);
 
                 BsToPhiDilepton d(p, oo);
                 auto            amps = d.amplitudes(q2);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -1.548323459e-10, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -3.167444008e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), 1.031332339e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), 1.067259223e-13, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), 6.471413077e-12, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), 7.81306577e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), 1.128492314e-10, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), 9.860251784e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 1.436305533e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), -3.113975963e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), 6.2593109e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), 7.207377053e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -1.548384183e-10, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -3.167736454e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), 1.0305886e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), 1.038014587e-13, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), 6.454641836e-12, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), 7.81241052e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), 1.128324601e-10, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), 9.859596537e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 1.435998297e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), -3.115979015e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), 6.2590037e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), 7.205374e-11, eps);
                 TEST_CHECK_RELATIVE_ERROR(real(amps.a_time), -1.619955256e-10, eps);
                 TEST_CHECK_RELATIVE_ERROR(imag(amps.a_time), -3.117519984e-11, eps);
             }

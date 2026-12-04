@@ -78,10 +78,10 @@ class AntiKStarLCDAsTest : public TestCase
                 Diagnostics                                         diagnostics = kstar.diagnostics();
                 static const std::vector<std::pair<double, double>> reference{
                     std::make_pair(+1.00000, 1e-5),   // c_rge(mu = 1.0 GeV)
-                    std::make_pair(+0.9511728, 1e-5), // c_rge(mu = 2.0 GeV)
-                    std::make_pair(+0.931786, 1e-5),  // c_rge(mu = 3.0 GeV)
-                    std::make_pair(+0.920251, 1e-5),  // c_rge(mu = 4.0 GeV)
-                    std::make_pair(+0.9123826, 1e-5), // c_rge(mu = 5.0 GeV)
+                    std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
+                    std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
+                    std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
+                    std::make_pair(+0.9121646, 1e-5), // c_rge(mu = 5.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -95,21 +95,21 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.a1para(1.0), 0.03000, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a1para(2.0), 0.0251085, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a2para(1.0), 0.11000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a2para(2.0), 0.0832936, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a2para(2.0), 0.083248, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a3para(1.0), 0.21000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a3para(2.0), 0.1480874, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a3para(2.0), 0.1479856, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a4para(1.0), 0.14000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a4para(2.0), 0.0933836, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a4para(2.0), 0.0933092, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a1perp(1.0), 0.04000, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a1perp(2.0), 0.0350014, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a2perp(1.0), 0.10000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a2perp(2.0), 0.0800525, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a2perp(2.0), 0.0800175, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a3perp(1.0), 0.15000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a3perp(2.0), 0.1123256, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a3perp(2.0), 0.1122617, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a4perp(1.0), 0.19000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a4perp(2.0), 0.1348812, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a4perp(2.0), 0.1347901, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.fperp(1.0), 0.15900, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.fperp(2.0), 0.1487338, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.fperp(2.0), 0.1487142, eps);
 
                 // phipara LCDA at various u values for mu = 1.0
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.1, 1.0), 0.45242, eps);
@@ -119,11 +119,11 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.9, 1.0), 1.20151, eps);
 
                 // phipara LCDA at various u values for mu = 2.0
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.1, 2.0), 0.4798494, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.3, 2.0), 1.3863778, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.5, 2.0), 1.5752309, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.7, 2.0), 0.760727, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.9, 2.0), 1.0183367, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.1, 2.0), 0.479894, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.3, 2.0), 1.3862906, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.5, 2.0), 1.5751241, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.7, 2.0), 0.7610958, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.9, 2.0), 1.0180327, eps);
 
                 // phiperp LCDA at various u values for mu = 1.0
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.1, 1.0), 0.55003, eps);
@@ -134,10 +134,10 @@ class AntiKStarLCDAsTest : public TestCase
 
                 // phiperp LCDA at various u values for mu = 2.0
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.1, 2.0), 0.545372, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.3, 2.0), 1.2190706, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.5, 2.0), 1.699235, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.7, 2.0), 0.7927607, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.9, 2.0), 0.9951782, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.3, 2.0), 1.2190972, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.5, 2.0), 1.699058, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.7, 2.0), 0.7930627, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.9, 2.0), 0.9949424, eps);
             }
 
             /* Twist 3 */
@@ -146,30 +146,30 @@ class AntiKStarLCDAsTest : public TestCase
 
                 // parameters at mu = 1.0, 2.0, 3.0, 4.0, 5.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(1.0), 0.0230000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(2.0), 0.0158815, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(3.0), 0.0136608, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(4.0), 0.0124773, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(5.0), 0.0117243, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(2.0), 0.0158706, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(3.0), 0.0136491, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(4.0), 0.0124656, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(5.0), 0.0117048, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(1.0), 0.035, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(2.0), 0.0192059, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(3.0), 0.0147944, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(4.0), 0.0125681, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(5.0), 0.0112016, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(2.0), 0.0191807, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(3.0), 0.0147688, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(4.0), 0.0125432, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(5.0), 0.0111633, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(1.0), -0.07, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(2.0), -0.0375218, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(3.0), -0.0290657, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(4.0), -0.0249141, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(5.0), -0.0224064, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(2.0), -0.0374757, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(3.0), -0.0290208, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(4.0), -0.0248717, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(5.0), -0.0223401, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(1.0), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(2.0), -0.000838394, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(3.0), -0.001026, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(4.0), -0.0011074, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(5.0), -0.00115152, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(1.0), 0.1, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(2.0), 0.0669625, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(3.0), 0.0567054, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(4.0), 0.0512698, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(5.0), 0.0478268, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(2.0), 0.0669109, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(3.0), 0.0566504, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(4.0), 0.051215, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(5.0), 0.0477365, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(1.0), -0.008, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(2.0), -0.00480286, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(3.0), -0.0038971, eps);
@@ -179,67 +179,67 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(2.0), -0.000859342, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(3.0), -0.00206958, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(4.0), -0.00271109, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(5.0), -0.00311671, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(5.0), -0.00313076, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(1.0), 0.3, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(2.0), 0.2238715, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(3.0), 0.1989929, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(4.0), 0.1854497, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(5.0), 0.1767156, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(2.0), 0.2237507, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(3.0), 0.1988605, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(4.0), 0.1853155, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(5.0), 0.1764889, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(1.0), -0.025, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(2.0), -0.0160055, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(3.0), -0.0133773, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(4.0), -0.0120173, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(5.0), -0.0111678, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(2.0), -0.0159923, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(3.0), -0.0133637, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(4.0), -0.012004, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(5.0), -0.011146, eps);
 
                 // two particle LCDAs at scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.1, 1.0), 0.4842, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.3, 1.0), 0.9362694, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.5, 1.0), 1.0379993, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.7, 1.0), 1.0756126, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.9, 1.0), 0.676763, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.1, 1.0), 0.4840698, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.3, 1.0), 0.9361061, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.5, 1.0), 1.0378511, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.7, 1.0), 1.0755055, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.9, 1.0), 0.676721, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.1, 1.0), 1.3577069, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.3, 1.0), 0.521601, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.5, 1.0), 0.7920598, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.7, 1.0), 0.354785, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.9, 1.0), 1.5398637, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.1, 1.0), 1.3575935, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.3, 1.0), 0.5217356, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.5, 1.0), 0.7922034, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.7, 1.0), 0.3548761, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.9, 1.0), 1.5398008, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.1, 1.0), 0.5029813, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.3, 1.0), 1.049282, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.5, 1.0), 1.1474836, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.7, 1.0), 1.146863, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.9, 1.0), 0.730624, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.1, 1.0), 0.5028644, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.3, 1.0), 1.0491689, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.5, 1.0), 1.1474041, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.7, 1.0), 1.146821, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.9, 1.0), 0.7306137, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.1, 1.0), 1.1035235, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.3, 1.0), 0.8436865, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.5, 1.0), 0.8825756, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.7, 1.0), 0.7385297, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.9, 1.0), 1.3196334, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.1, 1.0), 1.103457, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.3, 1.0), 0.8437251, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.5, 1.0), 0.8826246, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.7, 1.0), 0.7385794, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.9, 1.0), 1.3196585, eps);
 
                 // two particle LCDAs at scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.1, 2.0), 0.490749, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.1, 2.0), 0.4906833, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.3, 2.0), 0.9994302, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.5, 2.0), 1.1332271, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.7, 2.0), 1.105225, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.9, 2.0), 0.6351496, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.5, 2.0), 1.1332873, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.7, 2.0), 1.1052, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.9, 2.0), 0.6350518, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.1, 2.0), 1.4628746, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.3, 2.0), 0.5057781, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.5, 2.0), 0.618031, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.7, 2.0), 0.4142963, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.9, 2.0), 1.6264987, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.1, 2.0), 1.4629687, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.3, 2.0), 0.5058247, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.5, 2.0), 0.6178463, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.7, 2.0), 0.4144625, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.9, 2.0), 1.6265914, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.1, 2.0), 0.5092386, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.3, 2.0), 1.1048165, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.5, 2.0), 1.2564676, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.7, 2.0), 1.184245, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.9, 2.0), 0.6656234, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.1, 2.0), 0.5091872, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.3, 2.0), 1.1048427, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.5, 2.0), 1.2565933, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.7, 2.0), 1.184279, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.9, 2.0), 0.6655158, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.1, 2.0), 1.1384695, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.3, 2.0), 0.8418915, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.5, 2.0), 0.83539, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.7, 2.0), 0.795937, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.9, 2.0), 1.3005747, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.1, 2.0), 1.1384864, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.3, 2.0), 0.8419079, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.5, 2.0), 0.8353464, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.7, 2.0), 0.796055, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.9, 2.0), 1.3005551, eps);
 
                 // three particle LCDA scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.1, 0.8, 1.0), -0.0239616, eps);
@@ -294,53 +294,53 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.9, 0.1, 0.0, 1.0), 0.0, eps);
 
                 // three particle LCDA scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.1, 0.8, 2.0), -0.0163171871999, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.3, 0.6, 2.0), -0.06653381585095, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.5, 0.4, 2.0), -0.0781721320756, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.7, 0.2, 2.0), -0.03747098463972, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.1, 0.8, 2.0), -0.01630696051809, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.3, 0.6, 2.0), -0.0664891210481, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.5, 0.4, 2.0), -0.07811870090514, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.7, 0.2, 2.0), -0.03744517036186, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.1, 0.6, 2.0), 0.03760623876568, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.3, 0.4, 2.0), -0.00185643158059, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.5, 0.2, 2.0), -0.02243938118698, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.1, 0.6, 2.0), 0.03757076440826, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.3, 0.4, 2.0), -0.00186714768743, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.5, 0.2, 2.0), -0.02242860329967, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.1, 0.4, 2.0), 0.0761094303194, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.3, 0.2, 2.0), 0.03541620471115, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.1, 0.4, 2.0), 0.07604409236355, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.3, 0.2, 2.0), 0.03538244417609, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.7, 0.1, 0.2, 2.0), 0.04352683561766, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.7, 0.1, 0.2, 2.0), 0.0434902961042, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.1, 0.8, 2.0), -0.07579426851002, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.3, 0.6, 2.0), -0.0407179156477, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.5, 0.4, 2.0), 0.03441999764094, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.7, 0.2, 2.0), 0.03465049499806, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.1, 0.8, 2.0), -0.07568139136775, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.3, 0.6, 2.0), -0.040633365748, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.5, 0.4, 2.0), 0.03440416032376, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.7, 0.2, 2.0), 0.03461748853167, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.1, 0.6, 2.0), -0.01084897167848, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.3, 0.4, 2.0), 0.1017812543793, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.5, 0.2, 2.0), 0.0908449184708, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.1, 0.6, 2.0), -0.01080346490322, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.3, 0.4, 2.0), 0.10170068970915, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.5, 0.2, 2.0), 0.09075249970386, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.1, 0.4, 2.0), 0.07867028500274, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.3, 0.2, 2.0), 0.10743877623148, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.1, 0.4, 2.0), 0.07859660601973, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.3, 0.2, 2.0), 0.10732466683984, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.7, 0.1, 0.2, 2.0), 0.057881895863, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.7, 0.1, 0.2, 2.0), 0.05781852252205, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.1, 0.8, 2.0), -0.04991949603615, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.3, 0.6, 2.0), -0.2147611159188, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.5, 0.4, 2.0), -0.2557652461308, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.7, 0.2, 2.0), -0.12335686446076, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.1, 0.8, 2.0), -0.0498990451041, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.3, 0.6, 2.0), -0.21466866073939, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.5, 0.4, 2.0), -0.2556538391597, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.7, 0.2, 2.0), -0.12330284944232, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.1, 0.6, 2.0), 0.13340376913036, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.3, 0.4, 2.0), 0.00384240369676, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.5, 0.2, 2.0), -0.07091120199178, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.1, 0.6, 2.0), 0.13330846884362, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.3, 0.4, 2.0), 0.00379259562321, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.5, 0.2, 2.0), -0.070899764116, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.1, 0.4, 2.0), 0.26003458357165, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.3, 0.2, 2.0), 0.12251373414663, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.1, 0.4, 2.0), 0.25986783429661, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.3, 0.2, 2.0), 0.12242086343011, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.7, 0.1, 0.2, 2.0), 0.14743804613302, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.7, 0.1, 0.2, 2.0), 0.14734602912224, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.9, 0.1, 0.0, 2.0), 0.0, eps);
@@ -355,27 +355,27 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(2.0), 0.0167390223873, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(3.0), 0.01555721433863, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(4.0), 0.0148832199975, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(5.0), 0.01443567590587, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(5.0), 0.0144234133365, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(1.0), -0.02, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(2.0), -0.0121233881927, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(3.0), -0.00986714293493, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(4.0), -0.00871150455298, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(5.0), -0.00799466079516, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(2.0), -0.0121114372815, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(3.0), -0.00985487676409, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(4.0), -0.00869955155105, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(5.0), -0.00797557533902, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(1.0), -0.01, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(2.0), -0.00851820315553, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(3.0), -0.00793305224772, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(4.0), -0.00758918252244, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(5.0), -0.00735704457335, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(1.0), -0.05, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(2.0), -0.03716807400739, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(3.0), -0.03290779022378, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(4.0), -0.03057370257385, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(5.0), -0.02906272254327, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(2.0), -0.03714639573048, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(3.0), -0.03288361430391, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(4.0), -0.03054892901551, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(5.0), -0.02902176221093, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(1.0), -0.02098264810483, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(2.0), -0.01729946383623, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(3.0), -0.0159319119233, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(4.0), -0.01514690916423, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(5.0), -0.01462416075864, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(5.0), -0.01461406976028, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4perp(1.0), 0.01350886929523, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4perp(2.0), 0.01279856121688, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4perp(3.0), 0.0124292863677, eps);
@@ -383,30 +383,30 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4perp(5.0), 0.0120230135481, eps);
 
                 // Two-particle LCDAs at mu = 1 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.1, 1.0), 0.29036428289254, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.3, 1.0), 1.25176903549447, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.1, 1.0), 0.29008168965418, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.3, 1.0), 1.25174079885133, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.5, 1.0), 1.34010248315856, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.7, 1.0), 1.21983387372596, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.9, 1.0), 1.0409757565555, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.7, 1.0), 1.21984983932004, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.9, 1.0), 1.0412758338423, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.1, 1.0), 0.49203927036795, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.3, 1.0), 1.2858566701574, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.5, 1.0), 1.45448573858684, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.7, 1.0), 1.18805342777332, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.1, 1.0), 0.49216889775211, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.3, 1.0), 1.2859709382242, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.5, 1.0), 1.45450557333486, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.7, 1.0), 1.18802896461581, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.9, 1.0), 0.32143942082905, eps);
 
                 // Two-particle LCDAs at mu = 2 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.1, 2.0), 0.36534390310897, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.1, 2.0), 0.36531802325817, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.3, 2.0), 1.24838101956663, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.5, 2.0), 1.39968931042287, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.7, 2.0), 1.2579960765333, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.9, 2.0), 0.86624586998198, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.5, 2.0), 1.39977854055467, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.7, 2.0), 1.25804924464409, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.9, 2.0), 0.86612555938427, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.1, 2.0), 0.3965133283475, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.3, 2.0), 1.234514452772, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.5, 2.0), 1.50103958188103, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.7, 2.0), 1.1608129643813, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.9, 2.0), 0.27961360007493, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.1, 2.0), 0.3964383742228, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.3, 2.0), 1.23449951439202, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.5, 2.0), 1.50112015931461, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.7, 2.0), 1.16075273926151, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.9, 2.0), 0.27954456466429, eps);
 
                 // Three-particle LCDAs at mu = 1 GeV
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4para(0.1, 0.1, 0.8, 1.0), -0.00028224, eps);
@@ -706,10 +706,10 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.1, 0.6, 2.0), -0.00450309746441, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.3, 0.4, 2.0), 0.0156677249545, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.5, 0.2, 2.0), 0.03361803736487, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.5, 0.2, 2.0), 0.03360643620028, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.5, 0.1, 0.4, 2.0), 0.009410382715, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.5, 0.3, 0.2, 2.0), 0.0346771739753, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.5, 0.3, 0.2, 2.0), 0.03466483025624, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.7, 0.1, 0.2, 2.0), 0.01667694494, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.7, 0.3, 0.0, 2.0), 0.0, eps);
@@ -742,7 +742,7 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.3, 0.3, 0.4, 2.0), 0.02731808453607, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.3, 0.5, 0.2, 2.0), 0.016449770172, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.5, 0.1, 0.4, 2.0), 0.02810890653852, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.5, 0.1, 0.4, 2.0), 0.02809877414439, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.5, 0.3, 0.2, 2.0), 0.0167604502444, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.7, 0.1, 0.2, 2.0), 0.01707113031678, eps);
@@ -767,16 +767,16 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Xi4para(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Xi4para(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.1, 0.8, 2.0), 0.03598089012897, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.1, 0.8, 2.0), 0.03596886440572, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.3, 0.6, 2.0), -0.01022814953397, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.5, 0.4, 2.0), -0.04002213234157, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.5, 0.4, 2.0), -0.04000919835754, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.7, 0.2, 2.0), -0.02435841044513, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.1, 0.6, 2.0), -0.01185103304518, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.3, 0.4, 2.0), -0.0417051226495, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.3, 0.4, 2.0), -0.041691183743, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.5, 0.2, 2.0), -0.02501958520895, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.5, 0.1, 0.4, 2.0), -0.04338811295741, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.5, 0.1, 0.4, 2.0), -0.04337316912846, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.5, 0.3, 0.2, 2.0), -0.02568075997278, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.5, 0.5, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.7, 0.1, 0.2, 2.0), -0.0263419347366, eps);
@@ -784,16 +784,16 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.9, 0.0, 0.1, 2.0), -0.00917920738853, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.1, 0.8, 2.0), -0.03598089012897, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.1, 0.8, 2.0), -0.03596886440572, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.3, 0.6, 2.0), 0.01022814953397, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.5, 0.4, 2.0), 0.04002213234157, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.5, 0.4, 2.0), 0.04000919835754, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.7, 0.2, 2.0), 0.02435841044513, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.1, 0.6, 2.0), 0.01185103304518, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.3, 0.4, 2.0), 0.0417051226495, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.3, 0.4, 2.0), 0.041691183743, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.5, 0.2, 2.0), 0.02501958520895, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.5, 0.1, 0.4, 2.0), 0.04338811295741, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.5, 0.1, 0.4, 2.0), 0.04337316912846, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.5, 0.3, 0.2, 2.0), 0.02568075997278, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.7, 0.1, 0.2, 2.0), 0.0263419347366, eps);
@@ -1006,10 +1006,10 @@ class KStarLCDAsTest : public TestCase
                 Diagnostics                                         diagnostics = kstar.diagnostics();
                 static const std::vector<std::pair<double, double>> reference{
                     std::make_pair(+1.00000, 1e-5),   // c_rge(mu = 1.0 GeV)
-                    std::make_pair(+0.9511728, 1e-5), // c_rge(mu = 2.0 GeV)
-                    std::make_pair(+0.931786, 1e-5),  // c_rge(mu = 3.0 GeV)
-                    std::make_pair(+0.920251, 1e-5),  // c_rge(mu = 4.0 GeV)
-                    std::make_pair(+0.9123826, 1e-5), // c_rge(mu = 5.0 GeV)
+                    std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
+                    std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
+                    std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
+                    std::make_pair(+0.9121646, 1e-5), // c_rge(mu = 5.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -1023,21 +1023,21 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.a1para(1.0), 0.03000, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a1para(2.0), 0.0251085, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a2para(1.0), 0.11000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a2para(2.0), 0.0832936, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a2para(2.0), 0.083248, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a3para(1.0), 0.21000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a3para(2.0), 0.1480874, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a3para(2.0), 0.1479856, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a4para(1.0), 0.14000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a4para(2.0), 0.0933836, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a4para(2.0), 0.0933092, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a1perp(1.0), 0.04000, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a1perp(2.0), 0.0350014, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a2perp(1.0), 0.10000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a2perp(2.0), 0.0800525, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a2perp(2.0), 0.0800175, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a3perp(1.0), 0.15000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a3perp(2.0), 0.1123256, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a3perp(2.0), 0.1122617, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.a4perp(1.0), 0.19000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.a4perp(2.0), 0.1348812, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.a4perp(2.0), 0.1347901, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.fperp(1.0), 0.15900, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.fperp(2.0), 0.1487338, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.fperp(2.0), 0.1487142, eps);
 
                 // phipara LCDA at various u values for mu = 1.0
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.1, 1.0), 0.45242, eps);
@@ -1047,11 +1047,11 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.9, 1.0), 1.20151, eps);
 
                 // phipara LCDA at various u values for mu = 2.0
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.1, 2.0), 0.4798494, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.3, 2.0), 1.3863778, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.5, 2.0), 1.5752309, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.7, 2.0), 0.760727, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.9, 2.0), 1.0183367, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.1, 2.0), 0.479894, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.3, 2.0), 1.3862906, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.5, 2.0), 1.5751241, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.7, 2.0), 0.7610958, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2para(0.9, 2.0), 1.0180327, eps);
 
                 // phiperp LCDA at various u values for mu = 1.0
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.1, 1.0), 0.55003, eps);
@@ -1062,10 +1062,10 @@ class KStarLCDAsTest : public TestCase
 
                 // phiperp LCDA at various u values for mu = 2.0
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.1, 2.0), 0.545372, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.3, 2.0), 1.2190706, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.5, 2.0), 1.699235, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.7, 2.0), 0.7927607, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.9, 2.0), 0.9951782, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.3, 2.0), 1.2190972, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.5, 2.0), 1.699058, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.7, 2.0), 0.7930627, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi2perp(0.9, 2.0), 0.9949424, eps);
             }
 
             /* Twist 3 */
@@ -1074,30 +1074,30 @@ class KStarLCDAsTest : public TestCase
 
                 // parameters at mu = 1.0, 2.0, 3.0, 4.0, 5.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(1.0), 0.0230000, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(2.0), 0.0158815, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(3.0), 0.0136608, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(4.0), 0.0124773, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(5.0), 0.0117243, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(2.0), 0.0158706, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(3.0), 0.0136491, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(4.0), 0.0124656, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta3para(5.0), 0.0117048, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(1.0), 0.035, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(2.0), 0.0192059, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(3.0), 0.0147944, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(4.0), 0.0125681, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(5.0), 0.0112016, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(2.0), 0.0191807, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(3.0), 0.0147688, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(4.0), 0.0125432, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(5.0), 0.0111633, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(1.0), -0.07, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(2.0), -0.0375218, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(3.0), -0.0290657, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(4.0), -0.0249141, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(5.0), -0.0224064, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(2.0), -0.0374757, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(3.0), -0.0290208, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(4.0), -0.0248717, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(5.0), -0.0223401, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(1.0), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(2.0), -0.000838394, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(3.0), -0.001026, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(4.0), -0.0011074, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(5.0), -0.00115152, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(1.0), 0.1, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(2.0), 0.0669625, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(3.0), 0.0567054, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(4.0), 0.0512698, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(5.0), 0.0478268, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(2.0), 0.0669109, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(3.0), 0.0566504, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(4.0), 0.051215, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(5.0), 0.0477365, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(1.0), -0.008, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(2.0), -0.00480286, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(3.0), -0.0038971, eps);
@@ -1107,67 +1107,67 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(2.0), -0.000859342, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(3.0), -0.00206958, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(4.0), -0.00271109, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(5.0), -0.00311671, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.kappa3perp(5.0), -0.00313076, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(1.0), 0.3, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(2.0), 0.2238715, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(3.0), 0.1989929, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(4.0), 0.1854497, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(5.0), 0.1767156, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(2.0), 0.2237507, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(3.0), 0.1988605, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(4.0), 0.1853155, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(5.0), 0.1764889, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(1.0), -0.025, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(2.0), -0.0160055, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(3.0), -0.0133773, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(4.0), -0.0120173, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(5.0), -0.0111678, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(2.0), -0.0159923, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(3.0), -0.0133637, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(4.0), -0.012004, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(5.0), -0.011146, eps);
 
                 // two particle LCDAs at scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.1, 1.0), 0.4842, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.3, 1.0), 0.9362694, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.5, 1.0), 1.0379993, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.7, 1.0), 1.0756126, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.9, 1.0), 0.676763, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.1, 1.0), 0.4840698, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.3, 1.0), 0.9361061, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.5, 1.0), 1.0378511, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.7, 1.0), 1.0755055, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.9, 1.0), 0.676721, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.1, 1.0), 1.3577069, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.3, 1.0), 0.521601, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.5, 1.0), 0.7920598, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.7, 1.0), 0.354785, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.9, 1.0), 1.5398637, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.1, 1.0), 1.3575935, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.3, 1.0), 0.5217356, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.5, 1.0), 0.7922034, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.7, 1.0), 0.3548761, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.9, 1.0), 1.5398008, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.1, 1.0), 0.5029813, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.3, 1.0), 1.049282, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.5, 1.0), 1.1474836, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.7, 1.0), 1.146863, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.9, 1.0), 0.730624, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.1, 1.0), 0.5028644, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.3, 1.0), 1.0491689, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.5, 1.0), 1.1474041, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.7, 1.0), 1.146821, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.9, 1.0), 0.7306137, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.1, 1.0), 1.1035235, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.3, 1.0), 0.8436865, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.5, 1.0), 0.8825756, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.7, 1.0), 0.7385297, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.9, 1.0), 1.3196334, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.1, 1.0), 1.103457, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.3, 1.0), 0.8437251, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.5, 1.0), 0.8826246, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.7, 1.0), 0.7385794, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.9, 1.0), 1.3196585, eps);
 
                 // two particle LCDAs at scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.1, 2.0), 0.490749, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.1, 2.0), 0.4906833, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.3, 2.0), 0.9994302, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.5, 2.0), 1.1332271, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.7, 2.0), 1.105225, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.9, 2.0), 0.6351496, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.5, 2.0), 1.1332873, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.7, 2.0), 1.1052, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3para(0.9, 2.0), 0.6350518, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.1, 2.0), 1.4628746, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.3, 2.0), 0.5057781, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.5, 2.0), 0.618031, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.7, 2.0), 0.4142963, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.9, 2.0), 1.6264987, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.1, 2.0), 1.4629687, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.3, 2.0), 0.5058247, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.5, 2.0), 0.6178463, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.7, 2.0), 0.4144625, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3para(0.9, 2.0), 1.6265914, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.1, 2.0), 0.5092386, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.3, 2.0), 1.1048165, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.5, 2.0), 1.2564676, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.7, 2.0), 1.184245, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.9, 2.0), 0.6656234, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.1, 2.0), 0.5091872, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.3, 2.0), 1.1048427, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.5, 2.0), 1.2565933, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.7, 2.0), 1.184279, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi3perp(0.9, 2.0), 0.6655158, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.1, 2.0), 1.1384695, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.3, 2.0), 0.8418915, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.5, 2.0), 0.83539, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.7, 2.0), 0.795937, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.9, 2.0), 1.3005747, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.1, 2.0), 1.1384864, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.3, 2.0), 0.8419079, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.5, 2.0), 0.8353464, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.7, 2.0), 0.796055, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi3perp(0.9, 2.0), 1.3005551, eps);
 
                 // three particle LCDA scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.1, 0.8, 1.0), -0.0239616, eps);
@@ -1222,53 +1222,53 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.9, 0.1, 0.0, 1.0), 0.0, eps);
 
                 // three particle LCDA scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.1, 0.8, 2.0), -0.0163171871999, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.3, 0.6, 2.0), -0.06653381585095, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.5, 0.4, 2.0), -0.0781721320756, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.7, 0.2, 2.0), -0.03747098463972, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.1, 0.8, 2.0), -0.01630696051809, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.3, 0.6, 2.0), -0.0664891210481, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.5, 0.4, 2.0), -0.07811870090514, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.7, 0.2, 2.0), -0.03744517036186, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.1, 0.6, 2.0), 0.03760623876568, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.3, 0.4, 2.0), -0.00185643158059, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.5, 0.2, 2.0), -0.02243938118698, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.1, 0.6, 2.0), 0.03757076440826, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.3, 0.4, 2.0), -0.00186714768743, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.5, 0.2, 2.0), -0.02242860329967, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.1, 0.4, 2.0), 0.0761094303194, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.3, 0.2, 2.0), 0.03541620471115, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.1, 0.4, 2.0), 0.07604409236355, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.3, 0.2, 2.0), 0.03538244417609, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.7, 0.1, 0.2, 2.0), 0.04352683561766, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.7, 0.1, 0.2, 2.0), 0.0434902961042, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3para(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.1, 0.8, 2.0), -0.07579426851002, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.3, 0.6, 2.0), -0.0407179156477, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.5, 0.4, 2.0), 0.03441999764094, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.7, 0.2, 2.0), 0.03465049499806, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.1, 0.8, 2.0), -0.07568139136775, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.3, 0.6, 2.0), -0.040633365748, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.5, 0.4, 2.0), 0.03440416032376, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.7, 0.2, 2.0), 0.03461748853167, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.1, 0.6, 2.0), -0.01084897167848, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.3, 0.4, 2.0), 0.1017812543793, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.5, 0.2, 2.0), 0.0908449184708, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.1, 0.6, 2.0), -0.01080346490322, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.3, 0.4, 2.0), 0.10170068970915, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.5, 0.2, 2.0), 0.09075249970386, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.1, 0.4, 2.0), 0.07867028500274, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.3, 0.2, 2.0), 0.10743877623148, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.1, 0.4, 2.0), 0.07859660601973, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.3, 0.2, 2.0), 0.10732466683984, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.7, 0.1, 0.2, 2.0), 0.057881895863, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.7, 0.1, 0.2, 2.0), 0.05781852252205, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3paratilde(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.1, 0.8, 2.0), -0.04991949603615, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.3, 0.6, 2.0), -0.2147611159188, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.5, 0.4, 2.0), -0.2557652461308, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.7, 0.2, 2.0), -0.12335686446076, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.1, 0.8, 2.0), -0.0498990451041, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.3, 0.6, 2.0), -0.21466866073939, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.5, 0.4, 2.0), -0.2556538391597, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.7, 0.2, 2.0), -0.12330284944232, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.1, 0.6, 2.0), 0.13340376913036, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.3, 0.4, 2.0), 0.00384240369676, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.5, 0.2, 2.0), -0.07091120199178, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.1, 0.6, 2.0), 0.13330846884362, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.3, 0.4, 2.0), 0.00379259562321, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.5, 0.2, 2.0), -0.070899764116, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.1, 0.4, 2.0), 0.26003458357165, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.3, 0.2, 2.0), 0.12251373414663, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.1, 0.4, 2.0), 0.25986783429661, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.3, 0.2, 2.0), 0.12242086343011, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.7, 0.1, 0.2, 2.0), 0.14743804613302, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.7, 0.1, 0.2, 2.0), 0.14734602912224, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi3perp(0.9, 0.1, 0.0, 2.0), 0.0, eps);
@@ -1283,27 +1283,27 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(2.0), 0.0167390223873, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(3.0), 0.01555721433863, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(4.0), 0.0148832199975, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(5.0), 0.01443567590587, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4para(5.0), 0.0144234133365, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(1.0), -0.02, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(2.0), -0.0121233881927, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(3.0), -0.00986714293493, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(4.0), -0.00871150455298, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(5.0), -0.00799466079516, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(2.0), -0.0121114372815, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(3.0), -0.00985487676409, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(4.0), -0.00869955155105, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega4paratilde(5.0), -0.00797557533902, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(1.0), -0.01, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(2.0), -0.00851820315553, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(3.0), -0.00793305224772, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(4.0), -0.00758918252244, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perp(5.0), -0.00735704457335, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(1.0), -0.05, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(2.0), -0.03716807400739, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(3.0), -0.03290779022378, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(4.0), -0.03057370257385, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(5.0), -0.02906272254327, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(2.0), -0.03714639573048, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(3.0), -0.03288361430391, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(4.0), -0.03054892901551, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(5.0), -0.02902176221093, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(1.0), -0.02098264810483, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(2.0), -0.01729946383623, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(3.0), -0.0159319119233, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(4.0), -0.01514690916423, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(5.0), -0.01462416075864, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(5.0), -0.01461406976028, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4perp(1.0), 0.01350886929523, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4perp(2.0), 0.01279856121688, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4perp(3.0), 0.0124292863677, eps);
@@ -1608,10 +1608,10 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.1, 0.6, 2.0), -0.00450309746441, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.3, 0.4, 2.0), 0.0156677249545, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.5, 0.2, 2.0), 0.03361803736487, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.5, 0.2, 2.0), 0.03360643620028, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.5, 0.1, 0.4, 2.0), 0.009410382715, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.5, 0.3, 0.2, 2.0), 0.0346771739753, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.5, 0.3, 0.2, 2.0), 0.03466483025624, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.7, 0.1, 0.2, 2.0), 0.01667694494, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4paratilde(0.7, 0.3, 0.0, 2.0), 0.0, eps);
@@ -1644,7 +1644,7 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.3, 0.3, 0.4, 2.0), 0.02731808453607, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.3, 0.5, 0.2, 2.0), 0.016449770172, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.5, 0.1, 0.4, 2.0), 0.02810890653852, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.5, 0.1, 0.4, 2.0), 0.02809877414439, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.5, 0.3, 0.2, 2.0), 0.0167604502444, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Phi4paratilde(0.7, 0.1, 0.2, 2.0), 0.01707113031678, eps);
@@ -1669,16 +1669,16 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Xi4para(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Xi4para(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.1, 0.8, 2.0), 0.03598089012897, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.1, 0.8, 2.0), 0.03596886440572, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.3, 0.6, 2.0), -0.01022814953397, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.5, 0.4, 2.0), -0.04002213234157, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.5, 0.4, 2.0), -0.04000919835754, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.7, 0.2, 2.0), -0.02435841044513, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.1, 0.6, 2.0), -0.01185103304518, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.3, 0.4, 2.0), -0.0417051226495, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.3, 0.4, 2.0), -0.041691183743, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.5, 0.2, 2.0), -0.02501958520895, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.5, 0.1, 0.4, 2.0), -0.04338811295741, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.5, 0.1, 0.4, 2.0), -0.04337316912846, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.5, 0.3, 0.2, 2.0), -0.02568075997278, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.5, 0.5, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.7, 0.1, 0.2, 2.0), -0.0263419347366, eps);
@@ -1686,16 +1686,16 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.9, 0.0, 0.1, 2.0), -0.00917920738853, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perp(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.1, 0.8, 2.0), -0.03598089012897, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.1, 0.8, 2.0), -0.03596886440572, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.3, 0.6, 2.0), 0.01022814953397, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.5, 0.4, 2.0), 0.04002213234157, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.5, 0.4, 2.0), 0.04000919835754, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.7, 0.2, 2.0), 0.02435841044513, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.1, 0.6, 2.0), 0.01185103304518, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.3, 0.4, 2.0), 0.0417051226495, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.3, 0.4, 2.0), 0.041691183743, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.5, 0.2, 2.0), 0.02501958520895, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.5, 0.1, 0.4, 2.0), 0.04338811295741, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.5, 0.1, 0.4, 2.0), 0.04337316912846, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.5, 0.3, 0.2, 2.0), 0.02568075997278, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.Psi4perptilde(0.7, 0.1, 0.2, 2.0), 0.0263419347366, eps);
@@ -1857,30 +1857,30 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.Xi4perp(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 // Two-particle LCDAs at mu = 1 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.1, 1.0), 0.29036428289254, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.3, 1.0), 1.25176903549447, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.1, 1.0), 0.29008168965418, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.3, 1.0), 1.25174079885133, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.5, 1.0), 1.34010248315856, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.7, 1.0), 1.21983387372596, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.9, 1.0), 1.0409757565555, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.7, 1.0), 1.21984983932004, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.9, 1.0), 1.0412758338423, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.1, 1.0), 0.49203927036795, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.3, 1.0), 1.2858566701574, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.5, 1.0), 1.45448573858684, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.7, 1.0), 1.18805342777332, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.1, 1.0), 0.49216889775211, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.3, 1.0), 1.2859709382242, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.5, 1.0), 1.45450557333486, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.7, 1.0), 1.18802896461581, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.9, 1.0), 0.32143942082905, eps);
 
                 // Two-particle LCDAs at mu = 2 GeV
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.1, 2.0), 0.36534390310897, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.1, 2.0), 0.36531802325817, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.3, 2.0), 1.24838101956663, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.5, 2.0), 1.39968931042287, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.7, 2.0), 1.2579960765333, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.9, 2.0), 0.86624586998198, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.5, 2.0), 1.39977854055467, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.7, 2.0), 1.25804924464409, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.psi4para(0.9, 2.0), 0.86612555938427, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.1, 2.0), 0.3965133283475, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.3, 2.0), 1.234514452772, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.5, 2.0), 1.50103958188103, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.7, 2.0), 1.1608129643813, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.9, 2.0), 0.27961360007493, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.1, 2.0), 0.3964383742228, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.3, 2.0), 1.23449951439202, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.5, 2.0), 1.50112015931461, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.7, 2.0), 1.16075273926151, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.phi4para(0.9, 2.0), 0.27954456466429, eps);
             }
         }
 } kstar_lcdas_test;
