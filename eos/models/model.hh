@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2018 Ahmet Kokulu
  * Copyright (c) 2018 Christoph Bobeth
  * Copyright (c) 2026 Dominik Suelmann
@@ -107,20 +107,22 @@ namespace eos
     {
         public:
             /* QCD */
-            virtual double alpha_s(const double & mu) const            = 0;
-            virtual double m_t_msbar(const double & mu) const          = 0;
-            virtual double m_t_pole() const                            = 0;
-            virtual double m_b_kin(const double & mu_kin) const        = 0;
-            virtual double m_b_msbar(const double & mu) const          = 0;
-            virtual double m_b_pole(unsigned int loop_order = 3) const = 0;
-            virtual double m_b_ps(const double & mu_f) const           = 0;
-            virtual double m_c_kin(const double & mu_kin) const        = 0;
-            virtual double m_c_msbar(const double & mu) const          = 0;
-            virtual double m_c_pole() const                            = 0;
-            virtual double m_s_msbar(const double & mu) const          = 0;
-            virtual double m_ud_msbar(const double & mu) const         = 0;
-            virtual double m_u_msbar(const double & mu) const          = 0;
-            virtual double m_d_msbar(const double & mu) const          = 0;
+            virtual double alpha_s(const double & mu) const                       = 0;
+            // alpha_s with n_f active flavors, decoupled or recoupled at the flavor thresholds as needed
+            virtual double alpha_s(const double & mu, const unsigned & n_f) const = 0;
+            virtual double m_t_msbar(const double & mu) const                     = 0;
+            virtual double m_t_pole() const                                       = 0;
+            virtual double m_b_kin(const double & mu_kin) const                   = 0;
+            virtual double m_b_msbar(const double & mu) const                     = 0;
+            virtual double m_b_pole(unsigned int loop_order = 3) const            = 0;
+            virtual double m_b_ps(const double & mu_f) const                      = 0;
+            virtual double m_c_kin(const double & mu_kin) const                   = 0;
+            virtual double m_c_msbar(const double & mu) const                     = 0;
+            virtual double m_c_pole() const                                       = 0;
+            virtual double m_s_msbar(const double & mu) const                     = 0;
+            virtual double m_ud_msbar(const double & mu) const                    = 0;
+            virtual double m_u_msbar(const double & mu) const                     = 0;
+            virtual double m_d_msbar(const double & mu) const                     = 0;
     };
 
     /* Charged-current semileptonic sectors (Delta C = 1) */

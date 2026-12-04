@@ -1191,14 +1191,24 @@ BOOST_PYTHON_MODULE(_eos)
         )",
                  args("self", "mu", "lepton_flavor", "cp_conjugate"))
             // alpha_s
-            .def("alpha_s", &Model::alpha_s, R"(
+            .def("alpha_s", static_cast<double (ModelComponent<components::QCD>::*)(const double &) const>(&Model::alpha_s), R"(
             Returns the strong coupling :math:`\alpha_s(\mu)` at the renormalization scale ``mu``.
 
             :param mu: The renormalization scale in GeV.
             :type mu: float
             :rtype: float
         )",
-                 args("self", "mu"));
+                 args("self", "mu"))
+            .def("alpha_s", static_cast<double (ModelComponent<components::QCD>::*)(const double &, const unsigned &) const>(&Model::alpha_s), R"(
+            Returns the strong coupling :math:`\alpha_s^{(n_f)}(\mu)` with ``n_f`` active flavors at the renormalization scale ``mu``.
+
+            :param mu: The renormalization scale in GeV.
+            :type mu: float
+            :param n_f: The number of active flavors, from 3 to 6.
+            :type n_f: int
+            :rtype: float
+        )",
+                 args("self", "mu", "n_f"));
 
     class_<ObservableCache::ObservableId>("ObservableId", R"(
             Represents an opaque handle to an observable within an :class:`ObservableCache <eos.ObservableCache>`.
