@@ -197,6 +197,11 @@ class BMassesTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(model.m_b_kin(1.00), 4.56010896, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_b_kin(1.25), 4.49124452, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_b_kin(1.50), 4.42464444, eps);
+
+            // RunDec's mMS2mKIN, scheme B, from m_b(m_b), alpha_s^(4)(m_b) and m_c(3 GeV)
+            TEST_CHECK_RELATIVE_ERROR(model.m_b_kin_with_charm(0.75), 4.639314251861035, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.m_b_kin_with_charm(1.00), 4.564576082171510, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.m_b_kin_with_charm(1.25), 4.494381304041534, 1e-8);
         }
 } sm_b_masses_test;
 

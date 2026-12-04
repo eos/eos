@@ -1118,6 +1118,15 @@ BOOST_PYTHON_MODULE(_eos)
             :rtype: float
         )",
                  args("self", "mu_kin"))
+            .def("m_b_kin_with_charm", &Model::m_b_kin_with_charm, R"(
+            Returns the bottom-quark kinetic mass :math:`m_b^{\text{kin}}(\mu_{\text{kin}})` in GeV, including the effects
+            of the charm-quark mass at :math:`\mathcal{O}(\alpha_s^3)`.
+
+            :param mu_kin: The kinetic cutoff scale in GeV.
+            :type mu_kin: float
+            :rtype: float
+        )",
+                 args("self", "mu_kin"))
             .def("m_b_msbar", &Model::m_b_msbar, R"(
             Returns the bottom-quark :math:`\overline{\text{MS}}` mass :math:`\overline{m}_b(\mu)` in GeV.
 
