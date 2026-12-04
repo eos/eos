@@ -90,8 +90,8 @@ class BToXsDileptonLargeRecoilTest : public TestCase
                     Diagnostics                                         diagnostics = d_mu.diagnostics();
                     static const std::vector<std::pair<double, double>> reference{
                         /* phi_ll */
-                        std::make_pair(+1.01380e-05, 1e-9), // phi_ll(s = 1.0GeV^2)
-                        std::make_pair(+5.90542e-06, 1e-9), // phi_ll(s = 6.0GeV^2)
+                        std::make_pair(+1.01518e-05, 1e-9), // phi_ll(s = 1.0GeV^2)
+                        std::make_pair(+5.91339e-06, 1e-9), // phi_ll(s = 6.0GeV^2)
                     };
 
                     TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -99,8 +99,8 @@ class BToXsDileptonLargeRecoilTest : public TestCase
 
                 static const double eps = 1e-11;
 
-                TEST_CHECK_NEARLY_EQUAL(d_mu.integrated_branching_ratio(1.00, 6.00), 1.40781e-06, eps);
-                TEST_CHECK_NEARLY_EQUAL(d_e.integrated_branching_ratio(1.00, 6.00), 1.46487e-06, eps);
+                TEST_CHECK_NEARLY_EQUAL(d_mu.integrated_branching_ratio(1.00, 6.00), 1.4090795e-06, eps);
+                TEST_CHECK_NEARLY_EQUAL(d_e.integrated_branching_ratio(1.00, 6.00), 1.4660909e-06, eps);
             }
 
             // Benchmark Point (C_7,9,10 = 0, C_7',9',10' = C_7,9,10^SM)
@@ -153,15 +153,15 @@ class BToXsDileptonLargeRecoilTest : public TestCase
                     Diagnostics                                         diagnostics = d_mu.diagnostics();
                     static const std::vector<std::pair<double, double>> reference{
                         /* phi_ll */
-                        std::make_pair(+0.93156e-05, 1e-9), // phi_ll(s = 1.0GeV^2)
-                        std::make_pair(+5.71634e-06, 1e-9), // phi_ll(s = 6.0GeV^2)
+                        std::make_pair(+9.32864e-06, 1e-9), // phi_ll(s = 1.0GeV^2)
+                        std::make_pair(+5.72327e-06, 1e-9), // phi_ll(s = 6.0GeV^2)
                     };
 
                     TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
                 }
 
-                TEST_CHECK_NEARLY_EQUAL(d_mu.integrated_branching_ratio(1.00, 6.00), 1.35152e-06, eps);
-                TEST_CHECK_NEARLY_EQUAL(d_e.integrated_branching_ratio(1.00, 6.00), 1.39879e-06, eps);
+                TEST_CHECK_NEARLY_EQUAL(d_mu.integrated_branching_ratio(1.00, 6.00), 1.3525864e-06, eps);
+                TEST_CHECK_NEARLY_EQUAL(d_e.integrated_branching_ratio(1.00, 6.00), 1.3998096e-06, eps);
             }
         }
 } b_to_x_s_dilepton_large_recoil_test;

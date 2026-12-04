@@ -119,9 +119,9 @@ class BToKstarDileptonBFS2004BobethCompatibilityTest : public TestCase
 
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.120616135e-10, +6.005404351e-12), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(+4.337275083e-11, +3.591794269e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-4.177379962e-11, +1.649925628e-11), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-4.197870851e-11, +1.635117491e-11), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(+5.963768892e-11, +3.601537199e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(+4.352686602e-11, +5.276889886e-12), 2.2 * eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(+4.35539557935965e-11, +5.1912580210754e-12), 2.2 * eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(+9.326590159e-11, +1.116294121e-10), eps);
             }
 
@@ -210,7 +210,7 @@ class BToKstarDileptonBFS2004BobethCompatibilityTest : public TestCase
                 double eps = 3e-2;
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.121022032e-10, 5.991646324e-12), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(4.333216107e-11, 3.590418466e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.353425835e-11, 5.287884397e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.380422814e-11, 5.087871248e-12), eps);
 
                 eps = 1.2e-2;
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(9.326263994e-11, 1.117078741e-10), eps);

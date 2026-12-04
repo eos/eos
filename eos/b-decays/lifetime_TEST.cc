@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2023-2025 Danny van Dyk
+ * Copyright (c) 2023-2026 Danny van Dyk
  * Copyright (c) 2024      Stefan Meiser
  *
  * This file is part of the EOS project. EOS is free software;
@@ -73,8 +73,8 @@ class LifetimeTest : public TestCase
 
                     Lifetime d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim3_lo(), 0.181764, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim3_lo(), 0.00923456, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim3_lo(), 0.18152024, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim3_lo(), 0.009222165, eps);
                 }
 
                 // SM test for the B^-
@@ -90,8 +90,8 @@ class LifetimeTest : public TestCase
 
                     // compare to known decay width of
                     // (1.638 +/- 0.004 ps)^-1 = (0.6105 +/- 0.0015) ps^-1
-                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0153181, eps);
-                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 0.000778238, eps);
+                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0154509, eps);
+                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 0.000784984, eps);
                 }
 
                 // SM test for the B_d
@@ -107,7 +107,7 @@ class LifetimeTest : public TestCase
 
                     // compare to known decay width of
                     // (1.519 +/- 0.004 ps)^-1 = (0.6583 +/- 0.0017) ps^-1
-                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0006235, eps);
+                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0006389, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 0.0, eps);
                 }
 
@@ -125,7 +125,7 @@ class LifetimeTest : public TestCase
                     // compare to known decay width of
                     // (1.521 +/- 0.005 ps)^-1 = (0.6575 +/- 0.0022) ps^-1
                     TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0, eps);
-                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 0.0000477726, eps);
+                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 4.89521e-05, eps);
                 }
             }
 
@@ -236,8 +236,8 @@ class LifetimeTest : public TestCase
 
                     Lifetime d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim3_lo(), 6272.1, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim3_lo(), 318.655, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim3_lo(), 6268.409, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim3_lo(), 318.46754, eps);
                 }
 
                 // BSM test for the B^-
@@ -251,8 +251,8 @@ class LifetimeTest : public TestCase
 
                     Lifetime d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim6_lo(), 3683.4330826090, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim6_lo(), 187.1374071112458, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim6_lo(), 3685.4555543525, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim6_lo(), 187.2401591117656, eps);
                 }
 
                 // BSM test for the B_d
@@ -266,7 +266,7 @@ class LifetimeTest : public TestCase
 
                     Lifetime d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim6_lo(), 2224.8775735372574, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim6_lo(), 2219.9646670492584, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 0.0, eps);
                 }
 
@@ -282,7 +282,7 @@ class LifetimeTest : public TestCase
                     Lifetime d(p, oo);
 
                     TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim6_lo(), 170.4603546103313, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim6_lo(), 170.093662168051, eps);
                 }
             }
         }

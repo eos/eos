@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010, 2011 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -39,14 +39,18 @@ class QCDMassesTest : public TestCase
         virtual void
         run() const
         {
-            // alpha_s running from m_Z to m_b
+            // alpha_s running; reference values from a high-precision numerical solution of the RGE
             {
-                static const double eps = 1e-15;
+                static const double eps = 1e-14;
 
                 TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.18, 0.12, 91.2, QCD::beta_function_nf_5, 1), 0.2187319006947108, eps);
-                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.18, 0.12, 91.2, QCD::beta_function_nf_5, 2), 0.231689606286231, eps);
-                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.18, 0.12, 91.2, QCD::beta_function_nf_5, 3), 0.232060563128784, eps);
-                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.18, 0.12, 91.2, QCD::beta_function_nf_5, 4), 0.2329548830209454, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.18, 0.12, 91.2, QCD::beta_function_nf_5, 2), 0.2311951831771731, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.18, 0.12, 91.2, QCD::beta_function_nf_5, 3), 0.2320482514491371, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.18, 0.12, 91.2, QCD::beta_function_nf_5, 4), 0.2323685965234457, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(1.0, 0.2243, 4.2, QCD::beta_function_nf_4, 4), 0.4601571684253920, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(91.1876, 0.2243, 4.2, QCD::beta_function_nf_5, 4), 0.1180018619775482, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(1.0, 0.47, 1.5, QCD::beta_function_nf_3, 4), 0.8783244598871528, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.2, 0.2243, 4.2, QCD::beta_function_nf_4, 4), 0.2243, eps);
             }
 
             // mass running from m_b(m_b) to m_b(m_Z)

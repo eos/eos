@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2021-2025 Danny van Dyk
+ * Copyright (c) 2021-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -58,7 +58,7 @@ class BsMixingTest : public TestCase
 
                 const double eps = 1.0e-5;
 
-                TEST_CHECK_RELATIVE_ERROR(process.delta_m(), 17.26561, eps); // in units of ps^-1
+                TEST_CHECK_RELATIVE_ERROR(process.delta_m(), 17.27579, eps); // in units of ps^-1
             }
         }
 } b_s_mixing_test;
