@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2018 Ahmet Kokulu
  * Copyright (c) 2018 Christoph Bobeth
  * Copyright (c) 2026 Dominik Suelmann
@@ -78,6 +78,7 @@ namespace eos
 
             /* QCD */
             virtual double alpha_s(const double &) const;
+            virtual double alpha_s(const double & mu, const unsigned & n_f) const;
             virtual double m_t_msbar(const double & mu) const;
             virtual double m_t_pole() const;
             virtual double m_b_kin(const double & mu_kin) const;

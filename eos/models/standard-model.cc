@@ -188,43 +188,59 @@ namespace eos
     double
     SMComponent<components::QCD>::alpha_s(const double & mu) const
     {
-        double alpha_s_0 = _alpha_s_Z__qcd, mu_0 = _m_Z__qcd;
-
-        if (mu >= _m_Z__qcd)
+        if (mu >= _mu_t__qcd)
         {
-            if (mu < _mu_t__qcd)
-            {
-                return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_5);
-            }
-
-            alpha_s_0 = QCD::alpha_s_recouple_os(QCD::alpha_s(_mu_t__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5), _mu_t__qcd, _m_t_pole__qcd, 5.0);
-            mu_0      = _mu_t__qcd;
-
-            return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_6);
+            return this->alpha_s(mu, 6);
         }
 
         if (mu >= _mu_b__qcd)
         {
-            return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_5);
+            return this->alpha_s(mu, 5);
         }
-
-        alpha_s_0 = QCD::alpha_s_decouple_si(QCD::alpha_s(_mu_b__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5), _mu_b__qcd, _m_b_MSbar__qcd, 4.0);
-        mu_0      = _mu_b__qcd;
 
         if (mu >= _mu_c__qcd)
         {
-            return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_4);
+            return this->alpha_s(mu, 4);
         }
 
-        alpha_s_0 = QCD::alpha_s_decouple_si(QCD::alpha_s(_mu_c__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_4), _mu_c__qcd, _m_c_MSbar__qcd, 3.0);
-        mu_0      = _mu_c__qcd;
+        return this->alpha_s(mu, 3);
+    }
 
-        if (mu >= _lambda_qcd__qcd)
+    double
+    SMComponent<components::QCD>::alpha_s(const double & mu, const unsigned & n_f) const
+    {
+        if (mu < _lambda_qcd__qcd)
         {
-            return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_3);
+            throw InternalError("SMComponent<components::QCD>::alpha_s: Cannot run alpha_s to mu < lambda_qcd");
         }
 
-        throw InternalError("SMComponent<components::QCD>::alpha_s: Cannot run alpha_s to mu < lambda_qcd");
+        const double alpha_s_0 = _alpha_s_Z__qcd, mu_0 = _m_Z__qcd;
+
+        switch (n_f)
+        {
+            case 6:
+                {
+                    const double alpha_s_t = QCD::alpha_s_recouple_os(QCD::alpha_s(_mu_t__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5), _mu_t__qcd, _m_t_pole__qcd, 5.0);
+                    return QCD::alpha_s(mu, alpha_s_t, _mu_t__qcd, QCD::beta_function_nf_6);
+                }
+
+            case 5: return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_5);
+
+            case 4:
+            case 3:
+                {
+                    const double alpha_s_b = QCD::alpha_s_decouple_si(QCD::alpha_s(_mu_b__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5), _mu_b__qcd, _m_b_MSbar__qcd, 4.0);
+                    if (4 == n_f)
+                    {
+                        return QCD::alpha_s(mu, alpha_s_b, _mu_b__qcd, QCD::beta_function_nf_4);
+                    }
+
+                    const double alpha_s_c = QCD::alpha_s_decouple_si(QCD::alpha_s(_mu_c__qcd, alpha_s_b, _mu_b__qcd, QCD::beta_function_nf_4), _mu_c__qcd, _m_c_MSbar__qcd, 3.0);
+                    return QCD::alpha_s(mu, alpha_s_c, _mu_c__qcd, QCD::beta_function_nf_3);
+                }
+
+            default: throw InternalError("SMComponent<components::QCD>::alpha_s: n_f = " + stringify(n_f) + " is not supported");
+        }
     }
 
     double
