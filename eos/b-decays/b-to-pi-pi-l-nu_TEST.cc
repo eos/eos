@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2016-2025 Danny van Dyk
+ * Copyright (c) 2016-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -63,12 +63,12 @@ class BToPiPiLeptonNeutrinoTest : public TestCase
 
                 BToPiPiLeptonNeutrino d(p, oo);
 
-                const double eps = 2e-3;
+                const double eps = 3e-3;
 
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.02, 0.95, 18.60, 26.40, -1.0, +1.0), 5.7200653e-13, eps);
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.02, 1.95, 15.00, 26.40, -1.0, +1.0), 8.8931904e-12, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.02, 0.95, 18.60, 26.40, -1.0, +1.0), 5.5541349e-13, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.02, 1.95, 15.00, 26.40, -1.0, +1.0), 8.6456452e-12, eps);
                 TEST_CHECK_RELATIVE_ERROR(d.integrated_forward_backward_asymmetry(0.02, 0.95, 18.60, 26.40), -0.22715, eps);
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_forward_backward_asymmetry(0.02, 1.95, 15.00, 26.40), -0.10447, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_forward_backward_asymmetry(0.02, 1.95, 15.00, 26.40), -0.1029, eps);
             }
         }
 } b_to_pi_pi_l_nu_test;

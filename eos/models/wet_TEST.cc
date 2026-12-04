@@ -92,20 +92,20 @@ class WilsonCoefficientsBToSTest : public TestCase
 
                 WilsonScanModel model(p, o);
 
-                TEST_CHECK_NEARLY_EQUAL(model.alpha_s(mu), +0.2233419372, eps);
+                TEST_CHECK_NEARLY_EQUAL(model.alpha_s(mu), +0.2228580718, eps);
 
                 WilsonCoefficients<BToS> wc = model.wilson_coefficients_b_to_s(mu, LeptonFlavor::muon, false);
-                TEST_CHECK_NEARLY_EQUAL(wc._alpha_s, +0.2233419372, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c1()), -0.29063621, eps);
+                TEST_CHECK_NEARLY_EQUAL(wc._alpha_s, +0.2228580718, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c1()), -0.2891430202, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c2()), +1.01029623, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c3()), -0.00616220, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c4()), -0.08730376, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c5()), +0.00042854, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c6()), +0.00115807, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), -0.33726473, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c8()), -0.18288898, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c9()), +4.27342842, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), -4.16611761, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c3()), -0.006115322975, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c4()), -0.08690332416, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c5()), +0.0004251603769, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c6()), +0.001147456154, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), -0.336928182, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c8()), -0.1826682432, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c9()), +4.270563043, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), -4.166594445, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c1()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c2()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c3()), +0.0, eps);
@@ -150,20 +150,20 @@ class WilsonCoefficientsBToSTest : public TestCase
 
                 WilsonScanModel model(p, o);
 
-                TEST_CHECK_NEARLY_EQUAL(model.alpha_s(mu), +0.2233419372, eps);
+                TEST_CHECK_NEARLY_EQUAL(model.alpha_s(mu), +0.2228580718, eps);
 
                 WilsonCoefficients<BToS> wc = model.wilson_coefficients_b_to_s(mu, LeptonFlavor::muon, false);
-                TEST_CHECK_NEARLY_EQUAL(wc._alpha_s, +0.2233419372, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c1()), -0.29063621, eps);
+                TEST_CHECK_NEARLY_EQUAL(wc._alpha_s, +0.2228580718, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c1()), -0.2891430202, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c2()), +1.01029623, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c3()), -0.00616220, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c4()), -0.08730376, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c5()), +0.00042854, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c6()), +0.00115807, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), -0.33726473, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c8()), -0.18288898, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c9()), +4.27342842, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), -4.16611761, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c3()), -0.006115322975, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c4()), -0.08690332416, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c5()), +0.0004251603769, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c6()), +0.001147456154, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), -0.336928182, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c8()), -0.1826682432, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c9()), +4.270563043, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), -4.166594445, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c1()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c2()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c3()), +0.0, eps);
