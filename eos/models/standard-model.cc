@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2018 Ahmet Kokulu
  * Copyright (c) 2018, 2021 Christoph Bobeth
  * Copyright (c) 2022 Philip Lüghausen
@@ -197,7 +197,7 @@ namespace eos
                 return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_5);
             }
 
-            alpha_s_0 = QCD::alpha_s(_mu_t__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5);
+            alpha_s_0 = QCD::alpha_s_recouple_os(QCD::alpha_s(_mu_t__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5), _mu_t__qcd, _m_t_pole__qcd, 5.0);
             mu_0      = _mu_t__qcd;
 
             return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_6);
@@ -208,7 +208,7 @@ namespace eos
             return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_5);
         }
 
-        alpha_s_0 = QCD::alpha_s(_mu_b__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5);
+        alpha_s_0 = QCD::alpha_s_decouple_si(QCD::alpha_s(_mu_b__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5), _mu_b__qcd, _m_b_MSbar__qcd, 4.0);
         mu_0      = _mu_b__qcd;
 
         if (mu >= _mu_c__qcd)
@@ -216,7 +216,7 @@ namespace eos
             return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_4);
         }
 
-        alpha_s_0 = QCD::alpha_s(_mu_c__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_4);
+        alpha_s_0 = QCD::alpha_s_decouple_si(QCD::alpha_s(_mu_c__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_4), _mu_c__qcd, _m_c_MSbar__qcd, 3.0);
         mu_0      = _mu_c__qcd;
 
         if (mu >= _lambda_qcd__qcd)

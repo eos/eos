@@ -66,10 +66,10 @@ class RhoLCDAsTest : public TestCase
                 Diagnostics                                         diagnostics = rho.diagnostics();
                 static const std::vector<std::pair<double, double>> reference{
                     std::make_pair(+1.00000, 1e-5),   // c_rge(mu = 1.0 GeV)
-                    std::make_pair(+0.9511728, 1e-5), // c_rge(mu = 2.0 GeV)
-                    std::make_pair(+0.931786, 1e-5),  // c_rge(mu = 3.0 GeV)
-                    std::make_pair(+0.920251, 1e-5),  // c_rge(mu = 4.0 GeV)
-                    std::make_pair(+0.9123826, 1e-5), // c_rge(mu = 5.0 GeV)
+                    std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
+                    std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
+                    std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
+                    std::make_pair(+0.9121646, 1e-5), // c_rge(mu = 5.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -86,20 +86,20 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.a1para(4.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a1para(5.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a2para(1.0), 0.22, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2para(2.0), 0.1665872, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2para(3.0), 0.1485788, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2para(4.0), 0.1386444, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2para(5.0), 0.1321855, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2para(2.0), 0.1664959, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2para(3.0), 0.1484761, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2para(4.0), 0.1385386, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2para(5.0), 0.1320101, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3para(1.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3para(2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3para(3.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3para(4.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3para(5.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a4para(1.0), 0.16, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4para(2.0), 0.1067241, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4para(3.0), 0.0903486, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4para(4.0), 0.0816887, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4para(5.0), 0.0762072, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4para(2.0), 0.106639, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4para(3.0), 0.0902578, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4para(4.0), 0.0815981, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4para(5.0), 0.07606, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.a1perp(1.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a1perp(2.0), 0.0, eps);
@@ -107,26 +107,26 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.a1perp(4.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a1perp(5.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a2perp(1.0), 0.14, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(2.0), 0.1120736, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(3.0), 0.1022717, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(4.0), 0.0967635, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(5.0), 0.0931402, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(2.0), 0.1120244, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(3.0), 0.1022151, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(4.0), 0.0967045, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(5.0), 0.0930413, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3perp(1.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3perp(2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3perp(3.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3perp(4.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3perp(5.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a4perp(1.0), 0.25, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(2.0), 0.1774752, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(3.0), 0.1541438, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(4.0), 0.1415464, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(5.0), 0.133467, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(2.0), 0.1773554, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(3.0), 0.1540126, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(4.0), 0.1414134, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(5.0), 0.1332488, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.fperp(1.0), 0.16, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.fperp(2.0), 0.1496692, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.fperp(3.0), 0.1456157, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.fperp(4.0), 0.1432172, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.fperp(5.0), 0.1415868, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.fperp(2.0), 0.1496495, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.fperp(3.0), 0.1455915, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.fperp(4.0), 0.1431909, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.fperp(5.0), 0.1415416, eps);
 
                 // scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.0, 1.0), 0.0, eps);
@@ -142,14 +142,14 @@ class RhoLCDAsTest : public TestCase
 
                 // scale mu = 2.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.3, 2.0), 1.0199299, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.5, 2.0), 1.4253405, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.7, 2.0), 1.0199299, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.3, 2.0), 1.0201056, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.5, 2.0), 1.4253065, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.7, 2.0), 1.0201056, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.phi2para(1.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.phi2perp(0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi2perp(0.3, 2.0), 0.9231303, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi2perp(0.5, 2.0), 1.7469835, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi2perp(0.7, 2.0), 0.9231303, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi2perp(0.3, 2.0), 0.9233476, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi2perp(0.5, 2.0), 1.7467572, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi2perp(0.7, 2.0), 0.9233476, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.phi2perp(1.0, 2.0), 0.0, eps);
             }
 
@@ -159,25 +159,25 @@ class RhoLCDAsTest : public TestCase
 
                 // parameters at mu = 1.0 GeV, 2.0 GeV, 3.0 GeV, 4.0 GeV and 5.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(1.0), 0.03, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(2.0), 0.0195487, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(3.0), 0.0163909, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(4.0), 0.014734, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(5.0), 0.0136903, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(2.0), 0.0195322, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(3.0), 0.0163735, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(4.0), 0.0147167, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(5.0), 0.0136623, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(1.0), -0.09, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(2.0), -0.0487943, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(3.0), -0.037987, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(4.0), -0.0326624, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(5.0), -0.0294388, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(2.0), -0.0487357, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(3.0), -0.0379297, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(4.0), -0.0326082, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(5.0), -0.0293539, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3para(1.0), 0.15, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(2.0), 0.0957054, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(3.0), 0.0793837, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(4.0), 0.0708565, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(5.0), 0.0655035, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(2.0), 0.09562, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(3.0), 0.0792938, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(4.0), 0.0707677, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(5.0), 0.0653603, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(1.0), 0.55, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(2.0), 0.3917507, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(3.0), 0.3407174, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(4.0), 0.3131322, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(5.0), 0.2954277, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(2.0), 0.3914889, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(3.0), 0.3404303, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(4.0), 0.3128409, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(5.0), 0.2949495, eps);
 
                 // two particle LCDAs at scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.1, 1.0), 0.85383, eps);
@@ -205,28 +205,28 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.9, 1.0), 1.25141, eps);
 
                 // two particle LCDAs at scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.1, 2.0), 0.7672024, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.3, 2.0), 1.2118055, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.5, 2.0), 1.2131282, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.7, 2.0), 1.2118055, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.9, 2.0), 0.7672024, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.1, 2.0), 0.7670583, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.3, 2.0), 1.2118361, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.5, 2.0), 1.2133103, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.7, 2.0), 1.2118361, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.9, 2.0), 0.7670583, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.1, 2.0), 1.4851286, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.3, 2.0), 0.199486, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.5, 2.0), 0.7345325, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.7, 2.0), 0.199486, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.9, 2.0), 1.4851286, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.1, 2.0), 1.4854241, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.3, 2.0), 0.1996599, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.5, 2.0), 0.7340417, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.7, 2.0), 0.1996599, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi3para(0.9, 2.0), 1.4854241, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.1, 2.0), 0.717359, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.3, 2.0), 1.2223784, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.5, 2.0), 1.2760618, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.7, 2.0), 1.2223784, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.9, 2.0), 0.717359, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.1, 2.0), 0.7172141, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.3, 2.0), 1.2224091, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.5, 2.0), 1.2762448, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.7, 2.0), 1.2224091, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi3perp(0.9, 2.0), 0.7172141, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.1, 2.0), 1.255715, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.3, 2.0), 0.7190533, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.5, 2.0), 0.7899156, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.7, 2.0), 0.7190533, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.3, 2.0), 0.7191718, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.5, 2.0), 0.7898538, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.7, 2.0), 0.7191718, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.phi3perp(0.9, 2.0), 1.255715, eps);
 
                 // three particle LCDA scale mu = 1.0 GeV
@@ -283,52 +283,52 @@ class RhoLCDAsTest : public TestCase
 
                 // three particle LCDA scale mu = 2.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.1, 0.1, 0.8, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.1, 0.3, 0.6, 2.0), -0.07442054229213, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.1, 0.5, 0.4, 2.0), -0.1102526552476, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.1, 0.7, 0.2, 2.0), -0.05788264400499, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.1, 0.3, 0.6, 2.0), -0.07435412943508, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.1, 0.5, 0.4, 2.0), -0.11015426582974, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.1, 0.7, 0.2, 2.0), -0.05783098956062, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.3, 0.1, 0.6, 2.0), 0.07442054229213, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.3, 0.1, 0.6, 2.0), 0.07435412943508, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.3, 0.3, 0.4, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.3, 0.5, 0.2, 2.0), -0.04134474571785, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.3, 0.5, 0.2, 2.0), -0.04130784968615, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.5, 0.1, 0.4, 2.0), 0.1102526552476, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.5, 0.3, 0.2, 2.0), 0.04134474571785, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.5, 0.1, 0.4, 2.0), 0.11015426582974, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.5, 0.3, 0.2, 2.0), 0.04130784968615, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.7, 0.1, 0.2, 2.0), 0.05788264400499, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.7, 0.1, 0.2, 2.0), 0.05783098956062, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3para(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.1, 0.8, 2.0), -0.10110849160356, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.3, 0.6, 2.0), -0.03782195968841, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.5, 0.4, 2.0), 0.07035308163273, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.7, 0.2, 2.0), 0.05905285039546, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.1, 0.8, 2.0), -0.10097103090975, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.3, 0.6, 2.0), -0.03774941773707, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.5, 0.4, 2.0), 0.07028872532301, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.7, 0.2, 2.0), 0.05898899380609, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.3, 0.1, 0.6, 2.0), -0.03782195968841, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.3, 0.3, 0.4, 2.0), 0.12663554693891, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.3, 0.5, 0.2, 2.0), 0.126541822276, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.3, 0.1, 0.6, 2.0), -0.03774941773707, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.3, 0.3, 0.4, 2.0), 0.12651970558142, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.3, 0.5, 0.2, 2.0), 0.12640498672733, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.5, 0.1, 0.4, 2.0), 0.07035308163273, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.5, 0.3, 0.2, 2.0), 0.126541822276, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.5, 0.1, 0.4, 2.0), 0.07028872532301, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.5, 0.3, 0.2, 2.0), 0.12640498672733, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.7, 0.1, 0.2, 2.0), 0.05905285039546, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.7, 0.1, 0.2, 2.0), 0.05898899380609, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3paratilde(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.1, 0.1, 0.8, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.1, 0.3, 0.6, 2.0), -0.30462531875387, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.1, 0.5, 0.4, 2.0), -0.45129676852425, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.1, 0.7, 0.2, 2.0), -0.23693080347523, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.1, 0.3, 0.6, 2.0), -0.30442175552598, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.1, 0.5, 0.4, 2.0), -0.45099519337182, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.1, 0.7, 0.2, 2.0), -0.23677247652021, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.3, 0.1, 0.6, 2.0), 0.30462531875387, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.3, 0.1, 0.6, 2.0), 0.30442175552598, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.3, 0.3, 0.4, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.3, 0.5, 0.2, 2.0), -0.1692362881966, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.3, 0.5, 0.2, 2.0), -0.16912319751443, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.5, 0.1, 0.4, 2.0), 0.45129676852425, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.5, 0.3, 0.2, 2.0), 0.1692362881966, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.5, 0.1, 0.4, 2.0), 0.45099519337182, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.5, 0.3, 0.2, 2.0), 0.16912319751443, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.7, 0.1, 0.2, 2.0), 0.23693080347523, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.7, 0.1, 0.2, 2.0), 0.23677247652021, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi3perp(0.9, 0.1, 0.0, 2.0), 0.0, eps);
@@ -340,25 +340,25 @@ class RhoLCDAsTest : public TestCase
 
                 // parameters at mu = 1.0 GeV, 2.0 GeV, 3.0 GeV, 4.0 GeV and 5.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(1.0), 0.07, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(2.0), 0.05858657835554, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(3.0), 0.05445025018522, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(4.0), 0.05209126999124, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(5.0), 0.05052486567053, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(2.0), 0.05856603740142, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(3.0), 0.05442617337302, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(4.0), 0.05206584572966, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(5.0), 0.05048194667776, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(1.0), -0.03, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(2.0), -0.01818508228904, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(3.0), -0.0148007144024, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(4.0), -0.01306725682947, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(5.0), -0.01199199119274, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(2.0), -0.01816715592224, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(3.0), -0.01478231514613, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(4.0), -0.01304932732658, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(5.0), -0.01196336300853, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(1.0), -0.03, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(2.0), -0.02397291811693, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(3.0), -0.02182822769716, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(4.0), -0.02061731963947, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(5.0), -0.01981873779236, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(2.0), -0.0239622061629, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(3.0), -0.02181582112733, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(4.0), -0.02060432181039, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(5.0), -0.01979692186362, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(1.0), -0.08, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(2.0), -0.05978525668175, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(3.0), -0.05304665016724, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(4.0), -0.04934796970373, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(5.0), -0.04695083525477, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(2.0), -0.05975100563018, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(3.0), -0.05300836580018, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(4.0), -0.0493086850953, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(5.0), -0.04688582093639, eps);
 
                 // Two-particle LCDAs at mu = 1 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.1, 1.0), 0.56698, eps);
@@ -374,17 +374,17 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.9, 1.0), 0.39426, eps);
 
                 // Two-particle LCDAs at mu = 2 GeV
-                TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.1, 2.0), 0.52122680763963, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.1, 2.0), 0.52116044795816, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.3, 2.0), 1.33665545203022, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.5, 2.0), 1.48754767510487, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.5, 2.0), 1.4876408180509, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.7, 2.0), 1.33665545203022, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.9, 2.0), 0.52122680763963, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.9, 2.0), 0.52116044795816, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.1, 2.0), 0.332039658855, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.3, 2.0), 1.27875361049157, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.5, 2.0), 1.57144990017069, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.7, 2.0), 1.27875361049157, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.9, 2.0), 0.332039658855, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.1, 2.0), 0.33194090661922, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.3, 2.0), 1.2786561076103, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.5, 2.0), 1.57150879161987, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.7, 2.0), 1.2786561076103, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.phi4para(0.9, 2.0), 0.33194090661922, eps);
 
                 // Three-particle LCDAs at mu = 1 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.1, 0.1, 0.8, 1.0), 0.0, eps);
@@ -628,240 +628,240 @@ class RhoLCDAsTest : public TestCase
                 // Three-particle LCDAs at mu = 2 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.1, 0.3, 0.6, 2.0), -0.0147638177456, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.1, 0.5, 0.4, 2.0), -0.0328084838791, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.1, 0.7, 0.2, 2.0), -0.03444890807306, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.1, 0.5, 0.4, 2.0), -0.0327969809448, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.1, 0.7, 0.2, 2.0), -0.03443682999204, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.3, 0.1, 0.6, 2.0), 0.0147638177456, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.3, 0.3, 0.4, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.3, 0.5, 0.2, 2.0), -0.02460636290933, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.5, 0.1, 0.4, 2.0), 0.0328084838791, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.5, 0.1, 0.4, 2.0), 0.0327969809448, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.5, 0.3, 0.2, 2.0), 0.02460636290933, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.7, 0.1, 0.2, 2.0), 0.03444890807306, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.7, 0.1, 0.2, 2.0), 0.03443682999204, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4para(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.1, 0.1, 0.8, 2.0), -0.02718417235697, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.1, 0.3, 0.6, 2.0), -0.0168729345664, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.1, 0.5, 0.4, 2.0), 0.03046502074488, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.1, 0.7, 0.2, 2.0), 0.05577442259447, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.1, 0.5, 0.4, 2.0), 0.03045433944874, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.1, 0.7, 0.2, 2.0), 0.05575486760615, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.3, 0.1, 0.6, 2.0), -0.0168729345664, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.3, 0.3, 0.4, 2.0), 0.05483703734078, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.3, 0.5, 0.2, 2.0), 0.1195166198453, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.3, 0.3, 0.4, 2.0), 0.05481781100773, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.3, 0.5, 0.2, 2.0), 0.1194747162989, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.5, 0.1, 0.4, 2.0), 0.03046502074488, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.5, 0.3, 0.2, 2.0), 0.1195166198453, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.5, 0.1, 0.4, 2.0), 0.03045433944874, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.5, 0.3, 0.2, 2.0), 0.1194747162989, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.7, 0.1, 0.2, 2.0), 0.05577442259447, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.7, 0.1, 0.2, 2.0), 0.05575486760615, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4paratilde(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.1, 0.3, 0.6, 2.0), 0.0126547009248, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.1, 0.5, 0.4, 2.0), 0.06374219725082, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.1, 0.7, 0.2, 2.0), 0.04358841429652, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.1, 0.5, 0.4, 2.0), 0.06371984869275, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.1, 0.7, 0.2, 2.0), 0.04357313182666, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.3, 0.1, 0.6, 2.0), -0.0126547009248, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.3, 0.3, 0.4, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.3, 0.5, 0.2, 2.0), 0.01452947143217, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.5, 0.1, 0.4, 2.0), -0.06374219725082, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.5, 0.1, 0.4, 2.0), -0.06371984869275, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.5, 0.3, 0.2, 2.0), -0.01452947143217, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.7, 0.1, 0.2, 2.0), -0.04358841429652, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.7, 0.1, 0.2, 2.0), -0.04357313182666, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.9, 0.0, 0.1, 2.0), -0.0200366097976, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4para(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.1, 0.1, 0.8, 2.0), -0.0824899023246, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.1, 0.1, 0.8, 2.0), -0.0824609806612, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.1, 0.3, 0.6, 2.0), 0.0253094018496, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.1, 0.5, 0.4, 2.0), 0.09561329587623, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.1, 0.7, 0.2, 2.0), 0.0581178857287, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.1, 0.5, 0.4, 2.0), 0.09557977303912, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.1, 0.7, 0.2, 2.0), 0.0580975091022, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.3, 0.1, 0.6, 2.0), 0.0253094018496, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.3, 0.3, 0.4, 2.0), 0.09561329587623, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.3, 0.5, 0.2, 2.0), 0.0581178857287, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.3, 0.3, 0.4, 2.0), 0.09557977303912, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.3, 0.5, 0.2, 2.0), 0.0580975091022, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.5, 0.1, 0.4, 2.0), 0.09561329587623, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.5, 0.3, 0.2, 2.0), 0.0581178857287, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.5, 0.1, 0.4, 2.0), 0.09557977303912, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.5, 0.3, 0.2, 2.0), 0.0580975091022, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.7, 0.1, 0.2, 2.0), 0.0581178857287, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.7, 0.1, 0.2, 2.0), 0.0580975091022, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.9, 0.0, 0.1, 2.0), 0.0200366097976, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4paratilde(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.1, 0.8, 2.0), 0.10126160612593, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.3, 0.6, 2.0), -0.03106890187955, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.5, 0.4, 2.0), -0.11737140710051, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.7, 0.2, 2.0), -0.071343404316, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.1, 0.8, 2.0), 0.10121635883211, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.3, 0.6, 2.0), -0.03105501918712, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.5, 0.4, 2.0), -0.11731896137358, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.7, 0.2, 2.0), -0.0713115255408, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.3, 0.1, 0.6, 2.0), -0.03106890187955, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.3, 0.3, 0.4, 2.0), -0.11737140710051, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.3, 0.5, 0.2, 2.0), -0.071343404316, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.3, 0.1, 0.6, 2.0), -0.03105501918712, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.3, 0.3, 0.4, 2.0), -0.11731896137358, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.3, 0.5, 0.2, 2.0), -0.0713115255408, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.5, 0.1, 0.4, 2.0), -0.11737140710051, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.5, 0.3, 0.2, 2.0), -0.071343404316, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.5, 0.1, 0.4, 2.0), -0.11731896137358, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.5, 0.3, 0.2, 2.0), -0.0713115255408, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.7, 0.1, 0.2, 2.0), -0.071343404316, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.7, 0.1, 0.2, 2.0), -0.0713115255408, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.7, 0.3, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.9, 0.0, 0.1, 2.0), -0.02459621398798, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.9, 0.0, 0.1, 2.0), -0.02458522352314, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perp(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.1, 0.8, 2.0), -0.10126160612593, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.3, 0.6, 2.0), 0.03106890187955, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.5, 0.4, 2.0), 0.11737140710051, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.7, 0.2, 2.0), 0.071343404316, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.1, 0.8, 2.0), -0.10121635883211, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.3, 0.6, 2.0), 0.03105501918712, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.5, 0.4, 2.0), 0.11731896137358, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.7, 0.2, 2.0), 0.0713115255408, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.1, 0.9, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.3, 0.1, 0.6, 2.0), 0.03106890187955, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.3, 0.3, 0.4, 2.0), 0.11737140710051, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.3, 0.5, 0.2, 2.0), 0.071343404316, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.3, 0.1, 0.6, 2.0), 0.03105501918712, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.3, 0.3, 0.4, 2.0), 0.11731896137358, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.3, 0.5, 0.2, 2.0), 0.0713115255408, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.5, 0.1, 0.4, 2.0), 0.11737140710051, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.5, 0.3, 0.2, 2.0), 0.071343404316, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.5, 0.1, 0.4, 2.0), 0.11731896137358, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.5, 0.3, 0.2, 2.0), 0.0713115255408, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.7, 0.1, 0.2, 2.0), 0.071343404316, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.7, 0.1, 0.2, 2.0), 0.0713115255408, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.7, 0.3, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.9, 0.0, 0.1, 2.0), 0.02459621398798, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.9, 0.0, 0.1, 2.0), 0.02458522352314, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Psi4perptilde(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.1, 0.3, 0.6, 2.0), 0.0181235260964, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.1, 0.5, 0.4, 2.0), 0.04027450243645, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.1, 0.7, 0.2, 2.0), 0.04228822755827, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.1, 0.5, 0.4, 2.0), 0.04025650635368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.1, 0.7, 0.2, 2.0), 0.04226933167136, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.3, 0.1, 0.6, 2.0), -0.0181235260964, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.3, 0.3, 0.4, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.3, 0.5, 0.2, 2.0), 0.03020587682734, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.3, 0.5, 0.2, 2.0), 0.03019237976526, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.5, 0.1, 0.4, 2.0), -0.04027450243645, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.5, 0.3, 0.2, 2.0), -0.03020587682734, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.5, 0.1, 0.4, 2.0), -0.04025650635368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.5, 0.3, 0.2, 2.0), -0.03019237976526, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.7, 0.1, 0.2, 2.0), -0.04228822755827, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.7, 0.1, 0.2, 2.0), -0.04226933167136, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp1(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.1, 0.3, 0.6, 2.0), -0.01553445093977, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.1, 0.5, 0.4, 2.0), -0.07824760473368, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.1, 0.7, 0.2, 2.0), -0.053507553237, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.1, 0.5, 0.4, 2.0), -0.07821264091572, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.1, 0.7, 0.2, 2.0), -0.0534836441556, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.3, 0.1, 0.6, 2.0), 0.01553445093977, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.3, 0.3, 0.4, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.3, 0.5, 0.2, 2.0), -0.017835851079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.5, 0.1, 0.4, 2.0), 0.07824760473368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.5, 0.1, 0.4, 2.0), 0.07821264091572, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.5, 0.3, 0.2, 2.0), 0.017835851079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.7, 0.1, 0.2, 2.0), 0.053507553237, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.7, 0.1, 0.2, 2.0), 0.0534836441556, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.7, 0.3, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.9, 0.0, 0.1, 2.0), 0.02459621398798, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.9, 0.0, 0.1, 2.0), 0.02458522352314, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp2(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.1, 0.3, 0.6, 2.0), -0.0181235260964, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.1, 0.5, 0.4, 2.0), -0.04027450243645, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.1, 0.7, 0.2, 2.0), -0.04228822755827, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.1, 0.5, 0.4, 2.0), -0.04025650635368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.1, 0.7, 0.2, 2.0), -0.04226933167136, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.3, 0.1, 0.6, 2.0), 0.0181235260964, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.3, 0.3, 0.4, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.3, 0.5, 0.2, 2.0), -0.03020587682734, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.3, 0.5, 0.2, 2.0), -0.03019237976526, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.5, 0.1, 0.4, 2.0), 0.04027450243645, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.5, 0.3, 0.2, 2.0), 0.03020587682734, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.5, 0.1, 0.4, 2.0), 0.04025650635368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.5, 0.3, 0.2, 2.0), 0.03019237976526, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.7, 0.1, 0.2, 2.0), 0.04228822755827, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.7, 0.1, 0.2, 2.0), 0.04226933167136, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp3(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.1, 0.3, 0.6, 2.0), -0.01553445093977, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.1, 0.5, 0.4, 2.0), -0.07824760473368, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.1, 0.7, 0.2, 2.0), -0.053507553237, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.1, 0.5, 0.4, 2.0), -0.07821264091572, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.1, 0.7, 0.2, 2.0), -0.0534836441556, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.3, 0.1, 0.6, 2.0), 0.01553445093977, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.3, 0.3, 0.4, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.3, 0.5, 0.2, 2.0), -0.017835851079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.5, 0.1, 0.4, 2.0), 0.07824760473368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.5, 0.1, 0.4, 2.0), 0.07821264091572, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.5, 0.3, 0.2, 2.0), 0.017835851079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.7, 0.1, 0.2, 2.0), 0.053507553237, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.7, 0.1, 0.2, 2.0), 0.0534836441556, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.7, 0.3, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.9, 0.0, 0.1, 2.0), 0.02459621398798, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.9, 0.0, 0.1, 2.0), 0.02458522352314, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perp4(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.1, 0.3, 0.6, 2.0), 0.0181235260964, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.1, 0.5, 0.4, 2.0), 0.04027450243645, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.1, 0.7, 0.2, 2.0), 0.04228822755827, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.1, 0.5, 0.4, 2.0), 0.04025650635368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.1, 0.7, 0.2, 2.0), 0.04226933167136, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.3, 0.1, 0.6, 2.0), -0.0181235260964, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.3, 0.3, 0.4, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.3, 0.5, 0.2, 2.0), 0.03020587682734, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.3, 0.5, 0.2, 2.0), 0.03019237976526, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.5, 0.1, 0.4, 2.0), -0.04027450243645, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.5, 0.3, 0.2, 2.0), -0.03020587682734, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.5, 0.1, 0.4, 2.0), -0.04025650635368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.5, 0.3, 0.2, 2.0), -0.03019237976526, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.7, 0.1, 0.2, 2.0), -0.04228822755827, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.7, 0.1, 0.2, 2.0), -0.04226933167136, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde1(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.1, 0.3, 0.6, 2.0), 0.01553445093977, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.1, 0.5, 0.4, 2.0), 0.07824760473368, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.1, 0.7, 0.2, 2.0), 0.053507553237, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.1, 0.5, 0.4, 2.0), 0.07821264091572, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.1, 0.7, 0.2, 2.0), 0.0534836441556, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.3, 0.1, 0.6, 2.0), -0.01553445093977, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.3, 0.3, 0.4, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.3, 0.5, 0.2, 2.0), 0.017835851079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.5, 0.1, 0.4, 2.0), -0.07824760473368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.5, 0.1, 0.4, 2.0), -0.07821264091572, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.5, 0.3, 0.2, 2.0), -0.017835851079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.7, 0.1, 0.2, 2.0), -0.053507553237, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.7, 0.1, 0.2, 2.0), -0.0534836441556, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.7, 0.3, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.9, 0.0, 0.1, 2.0), -0.02459621398798, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.9, 0.0, 0.1, 2.0), -0.02458522352314, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde2(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.1, 0.3, 0.6, 2.0), -0.0181235260964, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.1, 0.5, 0.4, 2.0), -0.04027450243645, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.1, 0.7, 0.2, 2.0), -0.04228822755827, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.1, 0.5, 0.4, 2.0), -0.04025650635368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.1, 0.7, 0.2, 2.0), -0.04226933167136, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.3, 0.1, 0.6, 2.0), 0.0181235260964, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.3, 0.3, 0.4, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.3, 0.5, 0.2, 2.0), -0.03020587682734, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.3, 0.5, 0.2, 2.0), -0.03019237976526, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.5, 0.1, 0.4, 2.0), 0.04027450243645, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.5, 0.3, 0.2, 2.0), 0.03020587682734, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.5, 0.1, 0.4, 2.0), 0.04025650635368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.5, 0.3, 0.2, 2.0), 0.03019237976526, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.7, 0.1, 0.2, 2.0), 0.04228822755827, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.7, 0.1, 0.2, 2.0), 0.04226933167136, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.7, 0.3, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.9, 0.0, 0.1, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde3(0.9, 0.1, 0.0, 2.0), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.1, 0.1, 0.8, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.1, 0.3, 0.6, 2.0), 0.01553445093977, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.1, 0.5, 0.4, 2.0), 0.07824760473368, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.1, 0.7, 0.2, 2.0), 0.053507553237, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.1, 0.5, 0.4, 2.0), 0.07821264091572, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.1, 0.7, 0.2, 2.0), 0.0534836441556, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.1, 0.9, 0.0, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.3, 0.1, 0.6, 2.0), -0.01553445093977, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.3, 0.3, 0.4, 2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.3, 0.5, 0.2, 2.0), 0.017835851079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.3, 0.7, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.5, 0.1, 0.4, 2.0), -0.07824760473368, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.5, 0.1, 0.4, 2.0), -0.07821264091572, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.5, 0.3, 0.2, 2.0), -0.017835851079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.5, 0.5, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.7, 0.1, 0.2, 2.0), -0.053507553237, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.7, 0.1, 0.2, 2.0), -0.0534836441556, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.7, 0.3, 0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.9, 0.0, 0.1, 2.0), -0.02459621398798, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.9, 0.0, 0.1, 2.0), -0.02458522352314, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.Phi4perptilde4(0.9, 0.1, 0.0, 2.0), 0.0, eps);
             }
         }

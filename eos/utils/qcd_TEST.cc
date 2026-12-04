@@ -53,6 +53,23 @@ class QCDMassesTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s(4.2, 0.2243, 4.2, QCD::beta_function_nf_4, 4), 0.2243, eps);
             }
 
+            // alpha_s decoupling at orders 1 to 4; reference values from RunDec's DecAsDownSI and DecAsUpOS
+            {
+                static const double eps = 1e-15;
+
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_decouple_si(0.2243, 4.2, 4.18, 4.0, 1), 0.2243, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_decouple_si(0.2243, 4.2, 4.18, 4.0, 2), 0.2242745197187719, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_decouple_si(0.2243, 4.2, 4.18, 4.0, 3), 0.2244405633938279, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_decouple_si(0.2243, 4.2, 4.18, 4.0, 4), 0.2244897157051388, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_decouple_si(0.47, 1.0, 1.275, 3.0, 2), 0.4756942254850377, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_decouple_si(0.47, 1.0, 1.275, 3.0, 3), 0.4814168236421155, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_decouple_si(0.47, 1.0, 1.275, 3.0, 4), 0.4850963116381351, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_recouple_os(0.1085, 170.0, 172.5, 5.0, 1), 0.1085, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_recouple_os(0.1085, 170.0, 172.5, 5.0, 2), 0.1084817650116320, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_recouple_os(0.1085, 170.0, 172.5, 5.0, 3), 0.1085165231088673, eps);
+                TEST_CHECK_NEARLY_EQUAL(QCD::alpha_s_recouple_os(0.1085, 170.0, 172.5, 5.0, 4), 0.1085339356798065, eps);
+            }
+
             // mass running from m_b(m_b) to m_b(m_Z)
             {
                 static const double eps = 1e-10;
@@ -100,6 +117,10 @@ class QCDMassesTest : public TestCase
                 TEST_CHECK_THROWS(InternalError, QCD::m_q_pole(4.0, 0.22, 5.0, higher_loop_order));
                 TEST_CHECK_THROWS(InternalError, QCD::alpha_s(4.0, 0.22, 2.0, QCD::beta_function_nf_4, zero_loop_order));
                 TEST_CHECK_THROWS(InternalError, QCD::alpha_s(4.0, 0.22, 2.0, QCD::beta_function_nf_4, even_higher_loop_order));
+                TEST_CHECK_THROWS(InternalError, QCD::alpha_s_decouple_si(0.22, 4.2, 4.18, 4.0, zero_loop_order));
+                TEST_CHECK_THROWS(InternalError, QCD::alpha_s_decouple_si(0.22, 4.2, 4.18, 4.0, even_higher_loop_order));
+                TEST_CHECK_THROWS(InternalError, QCD::alpha_s_recouple_os(0.11, 170.0, 172.5, 5.0, zero_loop_order));
+                TEST_CHECK_THROWS(InternalError, QCD::alpha_s_recouple_os(0.11, 170.0, 172.5, 5.0, even_higher_loop_order));
             }
         }
 } qcd_masses_test;

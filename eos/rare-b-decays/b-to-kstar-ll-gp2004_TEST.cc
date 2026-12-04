@@ -159,18 +159,18 @@ class BToKstarDileptonLowRecoilTest : public TestCase
 
                     auto amps = d.amplitudes(16.00);
 
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -8.739057e-11, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -2.622494481e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), 7.12491059e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), -2.622494481e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 6.476177525e-11, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), 1.94342935e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), -5.279995998e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), 1.94342935e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), -1.116293819e-10, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), -3.349874463e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), 9.101089142e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), -3.349874463e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -8.73883e-11, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -2.622451544e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), 7.12718248e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), -2.622451544e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 6.476009164e-11, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), 1.94339753e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), -5.281679607e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), 1.94339753e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), -1.116264799e-10, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), -3.349819617e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), 9.103991166e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), -3.349819617e-12, eps);
                 }
             }
 
@@ -260,18 +260,18 @@ class BToKstarDileptonLowRecoilTest : public TestCase
 
                     auto amps = d.amplitudes(16.00);
 
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -2.166397415e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -8.833276981e-11, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), -2.166397415e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), 6.794241313e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 1.605433434e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), 6.546000332e-11, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), 1.605433434e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), -5.034949769e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), -2.76727346e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), -1.128329123e-10, eps);
-                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), -2.76727346e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), 8.678704812e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -2.164125526e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -8.833272687e-11, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), -2.164125526e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), 6.794284251e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 1.603749825e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), 6.54599715e-11, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), 1.603749825e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), -5.034981588e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), -2.76437144e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), -1.128328575e-10, eps);
+                    TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), -2.76437144e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), 8.678759659e-12, eps);
                 }
             }
 

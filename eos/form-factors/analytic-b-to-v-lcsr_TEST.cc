@@ -79,11 +79,11 @@ class LCSRFormFactorsTest : public TestCase
                 std::cout << "Diagnostics ended" << std::endl;
 
                 static const std::vector<std::pair<double, double>> reference{
-                    std::make_pair(0.124525176, 1.0e-7), // m_v(mu) in the MSbar scheme, strange quark for these tests
+                    std::make_pair(0.124611562, 1.0e-7), // m_v(mu) in the MSbar scheme, strange quark for these tests
                     std::make_pair(0.896, 1.0e-7),       // m_V, the K^* mass
                     std::make_pair(0.217, 1.0e-7),       // f_V, the K^* decay constant
 
-                    std::make_pair(0.074916436, 1.0e-7), // sigma_0 value for q^2 = 5.0
+                    std::make_pair(0.074915381, 1.0e-7), // sigma_0 value for q^2 = 5.0
                     std::make_pair(1.7, 1.0e-7),         // s_0 value for V
 
                     /* A_1 */
@@ -91,40 +91,40 @@ class LCSRFormFactorsTest : public TestCase
                     /* 2 particle */
 
                     /* I_1 phi_+ */
-                    std::make_pair(-0.78471787, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-0.6619739, 1.0e-6),  // I1_A1_2pt_phi_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-0.53922995, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-0.78473989, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-0.66199593, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-0.53925197, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-1.00719085, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-0.83829538, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-0.6693999, 1.0e-6),  // I1_A1_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-1.00721992, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-0.83832445, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-0.66942898, 1.0e-6), // I1_A1_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_1 phi_bar */
-                    std::make_pair(1.947899e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.947899e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.947899e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.949250e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.949250e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.949250e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.458232e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.458232e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(2.458232e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.459937e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.459937e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(2.459937e-03, 1.0e-6), // I1_A1_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 phi_bar */
-                    std::make_pair(6.486026e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(5.471495e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(4.456964e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(6.490707e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(5.475473e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(4.460238e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(7.967072e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(6.631077e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(5.295081e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(7.972829e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(6.635907e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(5.298985e-02, 1.0e-6), // I2_A1_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2d1 phi_bar */
-                    std::make_pair(8.3417795e-01, 1.0e-6), // I2d1_A1_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(6.862951e-01, 1.0e-6),  // I2d1_A1_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(5.3841227e-01, 1.0e-6), // I2d1_A1_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(8.3478133e-01, 1.0e-6), // I2d1_A1_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(6.867959e-01, 1.0e-6),  // I2d1_A1_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(5.3881048e-01, 1.0e-6), // I2d1_A1_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.080040e-02, 1.0e-6),  // I2d1_A1_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-6.256471e-03, 1.0e-6), // I2d1_A1_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-3.331334e-02, 1.0e-6), // I2d1_A1_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.081705e-02, 1.0e-6),  // I2d1_A1_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-6.258589e-03, 1.0e-6), // I2d1_A1_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-3.333423e-02, 1.0e-6), // I2d1_A1_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_1 g_+ */
                     std::make_pair(-4.450784e-3, 1.0e-6), // I1_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
@@ -145,40 +145,40 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-2.5380845e-01, 1.0e-6), // I2_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2d1 g_+ */
-                    std::make_pair(-5.79506683, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-4.80994845, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-3.82483007, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-5.79506259, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-4.80994421, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-3.82482583, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-6.04939589, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-4.86832547, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-3.68725505, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-6.0493908, 1.0e-6),  // I2d1_A1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-4.86832039, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-3.68724997, 1.0e-6), // I2d1_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3 g_+ */
-                    std::make_pair(4.787644e-03, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(4.038770e-03, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.289897e-03, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(4.794423e-03, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(4.044511e-03, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.294598e-03, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.373305e-02, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.143016e-02, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(9.127271e-03, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.375251e-02, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.144642e-02, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(9.140336e-03, 1.0e-6), // I3_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_+ */
-                    std::make_pair(2.0023287e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.676283e-01, 1.0e-6),  // I3d1_A1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.3502373e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(2.0051650e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.6786667e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.3521685e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.2812496e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.8580814e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.4349132e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.2844845e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.8607290e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.4369735e-01, 1.0e-6), // I3d1_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d2 g_+ */
-                    std::make_pair(2.33556912, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.85969574, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.38382236, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(2.33888429, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.86235044, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.38581658, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-5.253098e-01, 1.0e-6),  // I3d2_A1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-5.8222103e-01, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-6.3913226e-01, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-5.2604453e-01, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-5.8303476e-01, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-6.4002498e-01, 1.0e-6), // I3d2_A1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_bar */
                     std::make_pair(-3.685383e-3, 1.0e-6), // I2_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
@@ -203,63 +203,63 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.234449e-04, 1.0e-6), // I3_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
                     std::make_pair(1.234449e-04, 1.0e-6), // I3_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(8.245922e-04, 1.0e-6), // I3_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(8.245922e-04, 1.0e-6), // I3_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(8.245922e-04, 1.0e-6), // I3_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(8.257579e-04, 1.0e-6), // I3_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(8.257579e-04, 1.0e-6), // I3_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(8.257579e-04, 1.0e-6), // I3_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_bar */
-                    std::make_pair(8.701136e-03, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(8.701136e-03, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(8.701136e-03, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(8.713431e-03, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(8.713431e-03, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(8.713431e-03, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.725193e-02, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.725193e-02, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(2.725193e-02, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.729048e-02, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.729048e-02, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(2.729048e-02, 1.0e-6), // I3d1_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d2 g_bar */
-                    std::make_pair(3.8141197e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.8141197e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.8141197e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(3.8195119e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.8195119e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.8195119e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(5.1802886e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(5.1802886e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(5.1802886e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(5.1876268e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(5.1876268e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(5.1876268e-01, 1.0e-6), // I3d2_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4 g_bar */
                     std::make_pair(1.461007e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
                     std::make_pair(1.232479e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
                     std::make_pair(1.003952e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(9.896798e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(8.237208e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(6.577617e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(9.917696e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(8.254649e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(6.591602e-04, 1.0e-6), // I4_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d1 g_bar */
-                    std::make_pair(1.034641e-02, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(8.688843e-03, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(7.031280e-03, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.036825e-02, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(8.707232e-03, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(7.046217e-03, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(3.307362e-02, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.723474e-02, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(2.139586e-02, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(3.314347e-02, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.729243e-02, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(2.144140e-02, 1.0e-6), // I4d1_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d2 g_bar */
-                    std::make_pair(4.5837622e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.810313e-01, 1.0e-6),  // I4d2_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.036864e-01, 1.0e-6),  // I4d2_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(4.5934413e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.8183814e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.0433215e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(6.4707224e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(5.1827399e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(3.8947573e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(6.4843992e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(5.1937343e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(3.9030694e-01, 1.0e-6), // I4d2_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d3 g_bar ATTENTION:here I have to low the precision to e-5 to pass the test*/
-                    std::make_pair(7.3668012, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(5.8251599, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(4.2835186, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(7.3823781, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(5.8375262, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(4.2926742, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.701937, 1.0e-5),  // I4d3_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.5999443, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(0.4979515, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.7076836, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.6033958, 1.0e-5), // I4d3_A1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(0.499108, 1.0e-5),  // I4d3_A1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* 3 particle */
 
@@ -271,7 +271,7 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_2 phi_3 */
                     std::make_pair(3.60576e-02, 1.0e-6),  // I2_A1_3pt_phi_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(7.230663e-02, 1.0e-6), // I2_A1_3pt_phi_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(7.230456e-02, 1.0e-6), // I2_A1_3pt_phi_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(6.078566e-03, 1.0e-7), // I2_A1_3pt_phi_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.261223e-02, 1.0e-6), // I2_A1_3pt_phi_3(sigma_0, 3.0, 0.5, 5.0)
 
@@ -283,13 +283,13 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_2 phi_bar_3 */
                     std::make_pair(-3.199609e-02, 1.0e-6), // I2_A1_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-6.863949e-02, 1.0e-6), // I2_A1_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-6.864119e-02, 1.0e-6), // I2_A1_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-2.1237e-1, 1.0e-5),    // I2_A1_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-4.475286e-01, 1.0e-5), // I2_A1_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 phi_bar_3 */
                     std::make_pair(3.580697e-01, 1.0e-5), // I3_A1_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(7.180403e-01, 1.0e-5), // I3_A1_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(7.180211e-01, 1.0e-5), // I3_A1_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(2.407337, 1.0e-4),     // I3_A1_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(4.99491, 1.0e-4),      // I3_A1_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
@@ -301,66 +301,66 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3d1B phi_bar_3 NOTE: this values are very high. This is not a problem,
                        since the IB integrands are only integrated over w1 between 0 and sigma mB = 0.3937...*/
-                    std::make_pair(-9.40717e+01, 1.0e-3),  // I3d1B_A1_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-4.849368e+04, 1.0e-0), // I3d1B_A1_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-9.407787e+01, 1.0e-3), // I3d1B_A1_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-4.849652e+04, 1.0e-0), // I3d1B_A1_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_3 */
-                    std::make_pair(-6.787686e-02, 1.0e-6), // I3d1C_A1_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(-1.422474e-01, 1.0e-5), // I3d1C_A1_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(-6.792251e-02, 1.0e-6), // I3d1C_A1_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(-1.423431e-01, 1.0e-5), // I3d1C_A1_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_3 phi_bar_bar_3 */
                     std::make_pair(5.3171e-04, 1.0e-6),   // I3_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(8.130789e-03, 1.0e-7), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.375373e-03, 1.0e-7), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(4.843417e-02, 1.0e-6), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(8.136217e-03, 1.0e-7), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.374323e-03, 1.0e-7), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(4.846198e-02, 1.0e-6), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A phi_bar_bar_3 */
-                    std::make_pair(-2.175676e-03, 1.0e-7), // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-4.275807e-02, 1.0e-6), // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(4.28722e-03, 1.0e-7),   // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(6.5231e-02, 1.0e-5),    // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-2.176233e-03, 1.0e-7), // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-4.278462e-02, 1.0e-6), // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(4.289565e-03, 1.0e-7),  // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(6.52735e-02, 1.0e-5),   // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_bar_3 */
-                    std::make_pair(6.697836e-01, 1.0e-5), // I3d1B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(7.531626e+02, 1.0e-2), // I3d1B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(6.702706e-01, 1.0e-5), // I3d1B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(7.537004e+02, 1.0e-2), // I3d1B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_3 */
-                    std::make_pair(-2.161532e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-7.412903e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-5.867474e-02, 1.0e-6), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-1.673453e-01, 1.0e-5), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-2.164559e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-7.423198e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-5.875627e-02, 1.0e-6), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-1.675773e-01, 1.0e-5), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_3 */
-                    std::make_pair(3.064397e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(9.185546e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(7.912778e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.049455e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(3.068663e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(9.198289e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(7.923731e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.052303e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_3 */
-                    std::make_pair(1.830542e-01, 1.0e-5), // I4d1B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(2.05842e+02, 1.0e-2),  // I4d1B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(1.833208e-01, 1.0e-5), // I4d1B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.06139e+02, 1.0e-2),  // I4d1B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_3 */
-                    std::make_pair(-1.300182e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.847608e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.900796e-01, 1.0e-5),  // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(8.05133e-01, 1.0e-5),   // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-1.301973e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.851568e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.904818e-01, 1.0e-5),  // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(8.06252e-01, 1.0e-5),   // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_3 */
-                    std::make_pair(-8.453655, 1.0e-4),     // I4d2B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-2.975286e+03, 1.0e-1), // I4d2B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-8.465744, 1.0e-4),     // I4d2B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-2.979516e+03, 1.0e-1), // I4d2B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_3 */
-                    std::make_pair(2.38459e-02, 1.0e-6),  // I4d2C_A1_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(6.352721e-02, 1.0e-6), // I4d2C_A1_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(2.387732e-02, 1.0e-6), // I4d2C_A1_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(6.361093e-02, 1.0e-6), // I4d2C_A1_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A1_3pt_phi_bar_bar_3(sigma_0, 5.0)
@@ -385,7 +385,7 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_2 phi_bar_4 */
                     std::make_pair(-2.681498e-02, 1.0e-6), // I2_A1_3pt_phi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.797713e-02, 1.0e-6), // I2_A1_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-2.797978e-02, 1.0e-6), // I2_A1_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-1.42719e-01, 1.0e-5),  // I2_A1_3pt_phi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-2.672993e-01, 1.0e-5), // I2_A1_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
@@ -402,22 +402,22 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.784406e+01, 1.0e-3), // I3d1A_A1_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_4 */
-                    std::make_pair(-7.008782, 1.0e-4),     // I3d1B_A1_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-2.630357e+03, 1.0e-1), // I3d1B_A1_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-7.014083, 1.0e-4),     // I3d1B_A1_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-2.632328e+03, 1.0e-1), // I3d1B_A1_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_4 */
                     std::make_pair(-4.898554, 1.0e-4),     // I3d1C_A1_3pt_phi_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(-1.026575e+01, 1.0e-3), // I3d1C_A1_3pt_phi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_2 phi_bar_bar_4 */
-                    std::make_pair(9.819328e-03, 1.0e-7), // I2_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(9.819488e-03, 1.0e-7), // I2_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(3.443492e-02, 1.0e-6), // I2_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(1.9291e-1, 1.0e-5),    // I2_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(5.540891e-01, 1.0e-5), // I2_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 phi_bar_bar_4 */
                     std::make_pair(1.996368e-01, 1.0e-5), // I3_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(6.961781e-01, 1.0e-5), // I3_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(6.961892e-01, 1.0e-5), // I3_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(3.927885, 1.0e-4),     // I3_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.12619e+01, 1.0e-3),  // I3_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
@@ -436,38 +436,38 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_4 */
-                    std::make_pair(6.855276e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.407337e-01, 1.0e-5), // I4_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-4.12072e-02, 1.0e-6), // I4_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(4.847425e-01, 1.0e-5), // I4_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(6.856555e-03, 1.0e-7),  // I4_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(1.408201e-01, 1.0e-5),  // I4_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-4.130464e-02, 1.0e-6), // I4_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(4.848818e-01, 1.0e-5),  // I4_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_4 */
-                    std::make_pair(-2.075631e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.00769, 1.0e-4),      // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(7.440977e-02, 1.0e-6),  // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-4.376724e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-2.072083e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.008236, 1.0e-4),     // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(7.455312e-02, 1.0e-6),  // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-4.377390e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_4 */
-                    std::make_pair(1.270454e+01, 1.0e-3), // I4d1B_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(1.040062e+04, 1.0e-0), // I4d1B_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(1.271397e+01, 1.0e-3), // I4d1B_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(1.040820e+04, 1.0e-0), // I4d1B_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_4 */
-                    std::make_pair(-5.216077e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-3.602951, 1.0e-4),     // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.913135e-01, 1.0e-5),  // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-2.599148, 1.0e-4),     // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-5.221730e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-3.605881, 1.0e-4),     // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.917837e-01, 1.0e-5),  // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-2.600018, 1.0e-4),     // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_4 */
-                    std::make_pair(-4.285481e+02, 1.0e-2), // I4d2B_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-1.475503e+05, 1.0e+1), // I4d2B_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-4.288667e+02, 1.0e-2), // I4d2B_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-1.476579e+05, 1.0e+1), // I4d2B_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_4 */
-                    std::make_pair(-3.448775, 1.0e-4), // I4d2C_A1_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-9.187789, 1.0e-4), // I4d2C_A1_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-3.451051, 1.0e-4), // I4d2C_A1_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-9.193853, 1.0e-4), // I4d2C_A1_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A1_3pt_phi_bar_bar_4(sigma_0, 5.0)
@@ -523,7 +523,7 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.566488e+01, 1.0e-3), // I3d1A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B psi_bar_bar_4 */
-                    std::make_pair(-5.136051, 1.0e-4),    // I3d1B_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-5.136418, 1.0e-4),    // I3d1B_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
                     std::make_pair(-1.14167e+03, 1.0e-1), // I3d1B_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C psi_bar_bar_4 */
@@ -531,38 +531,38 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_psi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4 psi_bar_bar_4 */
-                    std::make_pair(-2.402678e-02, 1.0e-6), // I4_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-6.95361e-02, 1.0e-6),  // I4_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-1.602083e-01, 1.0e-5), // I4_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-4.6366e-01, 1.0e-5),   // I4_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-2.404356e-02, 1.0e-6), // I4_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-6.958466e-02, 1.0e-6), // I4_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-1.603190e-01, 1.0e-5), // I4_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-4.639805e-01, 1.0e-5), // I4_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A psi_bar_bar_4 */
-                    std::make_pair(1.856798e-01, 1.0e-5), // I4d1A_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(5.373772e-01, 1.0e-5), // I4d1A_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.635959e-01, 1.0e-5), // I4d1A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(4.734642e-01, 1.0e-5), // I4d1A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(1.858078e-01, 1.0e-5), // I4d1A_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(5.377477e-01, 1.0e-5), // I4d1A_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.637100e-01, 1.0e-5), // I4d1A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(4.737944e-01, 1.0e-5), // I4d1A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B psi_bar_bar_4 */
-                    std::make_pair(3.67841, 1.0e-4),      // I4d1B_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(8.176573e+02, 1.0e-2), // I4d1B_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(3.681011, 1.0e-4),     // I4d1B_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(8.182311e+02, 1.0e-2), // I4d1B_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C psi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_psi_bar_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_psi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A psi_bar_bar_4 */
-                    std::make_pair(4.481715e-01, 1.0e-5), // I4d2A_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.297057, 1.0e-4),     // I4d2A_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(8.266018e-01, 1.0e-5), // I4d2A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.392275, 1.0e-4),     // I4d2A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(4.484780e-01, 1.0e-5), // I4d2A_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(1.297944, 1.0e-4),     // I4d2A_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(8.271773e-01, 1.0e-5), // I4d2A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.39394, 1.0e-4),      // I4d2A_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B psi_bar_bar_4 */
-                    std::make_pair(-8.779036e+01, 1.0e-3), // I4d2B_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-9.743869e+03, 1.0e-1), // I4d2B_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-8.785196e+01, 1.0e-3), // I4d2B_A1_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-9.750719e+03, 1.0e-1), // I4d2B_A1_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C psi_bar_bar_4 */
-                    std::make_pair(3.690358, 1.0e-4), // I4d2C_A1_3pt_psi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(2.13606, 1.0e-4),  // I4d2C_A1_3pt_psi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(3.692825, 1.0e-4), // I4d2C_A1_3pt_psi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(2.137487, 1.0e-4), // I4d2C_A1_3pt_psi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D psi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A1_3pt_psi_bar_bar_4(sigma_0, 5.0)
@@ -582,26 +582,26 @@ class LCSRFormFactorsTest : public TestCase
                     /* I_3 chi_bar_4 */
                     std::make_pair(7.60307e-01, 1.0e-5), // I3_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(1.624283, 1.0e-4),    // I3_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.082158, 1.0e-4),    // I3_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(1.082035, 1.0e-4),    // I3_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(2.474092, 1.0e-4),    // I3_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A chi_bar_4 */
-                    std::make_pair(1.217403e-01, 1.0e-5),  // I3d1A_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(8.528275e-02, 1.0e-6),  // I3d1A_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-1.179535e-01, 1.0e-5), // I3d1A_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(3.577143e-03, 1.0e-7),  // I3d1A_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(1.219257e-01, 1.0e-5),  // I3d1A_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(8.543690e-02, 1.0e-6),  // I3d1A_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-1.180904e-01, 1.0e-5), // I3d1A_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(3.638077e-03, 1.0e-7),  // I3d1A_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B chi_bar_4 */
-                    std::make_pair(-1.908994e+02, 1.0e-2), // I3d1B_A1_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-2.283973e+04, 1.0e-0), // I3d1B_A1_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.909102e+02, 1.0e-2), // I3d1B_A1_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-2.284101e+04, 1.0e-0), // I3d1B_A1_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C chi_bar_4 */
                     std::make_pair(13.69503, 1.0e-3), // I3d1C_A1_3pt_chi_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(5.740048, 1.0e-4), // I3d1C_A1_3pt_chi_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(5.740152, 1.0e-4), // I3d1C_A1_3pt_chi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_2 chi_bar_bar_4 */
-                    std::make_pair(-7.962648e-02, 1.0e-6), // I2_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-6.066992e-02, 1.0e-6), // I2_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-7.962778e-02, 1.0e-6), // I2_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-6.067113e-02, 1.0e-6), // I2_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-2.1488, 1.0e-4),       // I2_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-1.3410, 1.0e-4),       // I2_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
@@ -618,46 +618,46 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(6.21282e+01, 1.0e-3),  // I3d1A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B chi_bar_bar_4 */
-                    std::make_pair(-1.683456e+01, 1.0e-3), // I3d1B_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-3.74208e+03, 1.0e-1),  // I3d1B_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.683337e+01, 1.0e-3), // I3d1B_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-3.741794e+03, 1.0e-1), // I3d1B_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C chi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_chi_bar_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_chi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4 chi_bar_bar_4 */
-                    std::make_pair(-1.50739e-02, 1.0e-6), // I4_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.17765e-01, 1.0e-5), // I4_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.558812, 1.0e-4),     // I4_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-4.91584e-01, 1.0e-5), // I4_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-1.502751e-02, 1.0e-6), // I4_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.178754e-01, 1.0e-5), // I4_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.561426, 1.0e-4),      // I4_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-4.909763e-01, 1.0e-5), // I4_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A chi_bar_bar_4 */
-                    std::make_pair(-4.060866e-01, 1.0e-5), // I4d1A_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.40133, 1.0e-4),       // I4d1A_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-2.312022, 1.0e-4),     // I4d1A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.245412e-01, 1.0e-5),  // I4d1A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-4.071741e-01, 1.0e-5), // I4d1A_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(1.401774, 1.0e-4),      // I4d1A_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-2.315672, 1.0e-4),     // I4d1A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.235423e-01, 1.0e-5),  // I4d1A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B chi_bar_bar_4 */
-                    std::make_pair(1.57275e+01, 1.0e-3),  // I4d1B_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(3.495995e+03, 1.0e-1), // I4d1B_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(1.573937e+01, 1.0e-3), // I4d1B_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(3.498615e+03, 1.0e-1), // I4d1B_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C chi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_chi_bar_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_chi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A chi_bar_bar_4 */
-                    std::make_pair(6.666912, 1.0e-4), // I4d2A_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(7.507651, 1.0e-4), // I4d2A_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-7.56833, 1.0e-4), // I4d2A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(3.011154, 1.0e-4), // I4d2A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(6.674854, 1.0e-4),  // I4d2A_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(7.514425, 1.0e-4),  // I4d2A_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-7.581105, 1.0e-4), // I4d2A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(3.008701, 1.0e-4),  // I4d2A_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B chi_bar_bar_4 */
-                    std::make_pair(-3.884153e+02, 1.0e-2), // I4d2B_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-4.17235e+04, 1.0e+0),  // I4d2B_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-3.887144e+02, 1.0e-2), // I4d2B_A1_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-4.175478e+04, 1.0e+0), // I4d2B_A1_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C chi_bar_bar_4 */
-                    std::make_pair(13.86748, 1.0e-3), // I4d2C_A1_3pt_chi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(8.026796, 1.0e-4), // I4d2C_A1_3pt_chi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(13.87617, 1.0e-3), // I4d2C_A1_3pt_chi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(8.031825, 1.0e-4), // I4d2C_A1_3pt_chi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D chi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A1_3pt_chi_bar_bar_4(sigma_0, 5.0)
@@ -676,22 +676,22 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-7.276134e-1, 1.0e-6), // I1_A2_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 phi_bar */
-                    std::make_pair(-1.224924e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-1.224924e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-1.224924e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-1.2245473e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-1.2245473e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-1.2245473e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-3.5909534e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-3.5909534e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-3.5909534e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-3.5904781e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-3.5904781e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-3.5904781e-01, 1.0e-6), // I2_A2_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2d1 phi_bar */
-                    std::make_pair(-5.89341918, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-5.89341918, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-5.89341918, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-5.8929094, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-5.8929094, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-5.8929094, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-5.21730295, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-5.21730295, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-5.21730295, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-5.21725835, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-5.21725835, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-5.21725835, 1.0e-6), // I2d1_A2_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_+ */
                     std::make_pair(-1.141327e-1, 1.0e-6), // I2_A2_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
@@ -712,31 +712,31 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-4.067506, 1.0e-6), // I2d1_A2_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3 g_+ */
-                    std::make_pair(3.687084e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.687084e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.687084e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(3.692202e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.692202e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.692202e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(9.921013e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(9.921013e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(9.921013e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(9.934782e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(9.934782e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(9.934782e-03, 1.0e-6), // I3_A2_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_+ */
-                    std::make_pair(1.4867275e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.4867275e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.4867275e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.4887910e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.4887910e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.4887910e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.4789863e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.4789863e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.4789863e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.4810390e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.4810390e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.4810390e-01, 1.0e-6), // I3d1_A2_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d2 g_+ */
-                    std::make_pair(1.3272784, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.3272784, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.3272784, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.32912055, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.32912055, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.32912055, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-0.96789736, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-0.96789736, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-0.96789736, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-0.96924073, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-0.96924073, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-0.96924073, 1.0e-6), // I3d2_A2_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3 g_bar */
                     std::make_pair(8.217850e-3, 1.0e-6), // I3_A2_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
@@ -770,36 +770,36 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-2.759197e-04, 1.0e-6), // I4_A2_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
                     std::make_pair(-2.759197e-04, 1.0e-6), // I4_A2_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-4.460728e-03, 1.0e-6), // I4_A2_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-4.460728e-03, 1.0e-6), // I4_A2_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-4.460728e-03, 1.0e-6), // I4_A2_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-4.466328e-03, 1.0e-6), // I4_A2_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-4.466328e-03, 1.0e-6), // I4_A2_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-4.466328e-03, 1.0e-6), // I4_A2_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d1 g_bar */
-                    std::make_pair(-2.926635e-02, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-2.926635e-02, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-2.926635e-02, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-2.930089e-02, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-2.930089e-02, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-2.930089e-02, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-2.1271624e-01, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-2.1271624e-01, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-2.1271624e-01, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-2.1299131e-01, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-2.1299131e-01, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-2.1299131e-01, 1.0e-6), // I4d1_A2_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d2 g_bar ATTENTION:here I have to low the precision to e-5 to pass the test*/
-                    std::make_pair(-2.2355497, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-2.2355497, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-2.2355497, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-2.2383778, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-2.2383778, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-2.2383778, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-7.1104616, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-7.1104616, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-7.1104616, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-7.1199167, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-7.1199167, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-7.1199167, 1.0e-5), // I4d2_A2_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d3 g_bar ATTENTION:this term is huge!!!*/
-                    std::make_pair(-1.03792763e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-1.03792763e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-1.03792763e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-1.03931986e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-1.03931986e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-1.03931986e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-1.30805637e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-1.30805637e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-1.30805637e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-1.30984755e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-1.30984755e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-1.30984755e+02, 1.0e-4), // I4d3_A2_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* 3 particle */
 
@@ -819,7 +819,7 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(5.973786e-01, 1.0e-5), // I3_A2_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(1.176728, 1.0e-4),     // I3_A2_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(4.029184, 1.0e-4),     // I3_A2_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(8.32749, 1.0e-4),      // I3_A2_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(8.327347, 1.0e-4),     // I3_A2_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A phi_bar_3 */
                     std::make_pair(-2.722873, 1.0e-4),    // I3d1A_A2_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
@@ -828,46 +828,46 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.876037e+01, 1.0e-3), // I3d1A_A2_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_3 */
-                    std::make_pair(-1.612932e+02, 1.0e-2), // I3d1B_A2_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-8.314616e+04, 1.0e-0), // I3d1B_A2_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.613048e+02, 1.0e-2), // I3d1B_A2_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-8.315153e+04, 1.0e-0), // I3d1B_A2_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_3 */
-                    std::make_pair(-1.577173e-01, 1.0e-5), // I3d1C_A2_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(-3.305233e-01, 1.0e-5), // I3d1C_A2_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(-1.578233e-01, 1.0e-5), // I3d1C_A2_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(-3.307454e-01, 1.0e-5), // I3d1C_A2_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_3 */
-                    std::make_pair(-6.078585e-03, 1.0e-7), // I4_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-4.737546e-02, 1.0e-6), // I4_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-1.100799e-01, 1.0e-5), // I4_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-5.011772e-01, 1.0e-5), // I4_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-6.085188e-03, 1.0e-7), // I4_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-4.741638e-02, 1.0e-6), // I4_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-1.102199e-01, 1.0e-5), // I4_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-5.017042e-01, 1.0e-5), // I4_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_3 */
-                    std::make_pair(1.570671e-02, 1.0e-6),  // I4d1A_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.739023e-01, 1.0e-5), // I4d1A_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-4.478226e-01, 1.0e-5), // I4d1A_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-4.026078, 1.0e-4),     // I4d1A_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(1.574243e-02, 1.0e-6),  // I4d1A_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.739576e-01, 1.0e-5), // I4d1A_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-4.482640e-01, 1.0e-5), // I4d1A_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-4.029264, 1.0e-4),     // I4d1A_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_3 */
-                    std::make_pair(-2.4918, 1.0e-4),       // I4d1B_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-2.801995e+03, 1.0e-1), // I4d1B_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-2.493364, 1.0e-4),     // I4d1B_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-2.803717e+03, 1.0e-1), // I4d1B_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A2_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A2_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_3 */
-                    std::make_pair(5.876617e-01, 1.0e-5),  // I4d2A_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(7.127431, 1.0e-4),      // I4d2A_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-3.870793e-01, 1.0e-5), // I4d2A_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-7.600542, 1.0e-4),     // I4d2A_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(5.881249e-01, 1.0e-5),  // I4d2A_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(7.132592, 1.0e-4),      // I4d2A_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-3.872090e-01, 1.0e-5), // I4d2A_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-7.605617, 1.0e-4),     // I4d2A_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_3 */
-                    std::make_pair(-5.095749, 1.0e-4),     // I4d2B_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-5.524387e+04, 1.0e-0), // I4d2B_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-5.108654, 1.0e-4),     // I4d2B_A2_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-5.528497e+04, 1.0e-0), // I4d2B_A2_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_3 */
-                    std::make_pair(4.494342e-01, 1.0e-5), // I4d2C_A2_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(1.197325, 1.0e-4),     // I4d2C_A2_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(4.497570e-01, 1.0e-5), // I4d2C_A2_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(1.198186, 1.0e-4),     // I4d2C_A2_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A2_3pt_phi_bar_bar_3(sigma_0, 5.0)
@@ -897,8 +897,8 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(2.265022e+01, 1.0e-3), // I3d1A_A2_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_4 */
-                    std::make_pair(-5.917744e+01, 1.0e-3), // I3d1B_A2_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-2.220896e+04, 1.0e-0), // I3d1B_A2_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-5.918223e+01, 1.0e-3), // I3d1B_A2_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-2.221060e+04, 1.0e-0), // I3d1B_A2_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_4 */
                     std::make_pair(-6.882264, 1.0e-4), // I3d1C_A2_3pt_phi_bar_4(sigma_0, 0.1, 5.0)
@@ -913,8 +913,8 @@ class LCSRFormFactorsTest : public TestCase
                     /* I_3d1A phi_bar_bar_4 */
                     std::make_pair(3.709314, 1.0e-4),      // I3d1A_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(1.10259e+01, 1.0e-3),   // I3d1A_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-9.291723e-01, 1.0e-5), // I3d1A_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-5.185764, 1.0e-4),     // I3d1A_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-9.292196e-01, 1.0e-5), // I3d1A_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-5.18604, 1.0e-4),      // I3d1A_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_bar_4 */
                     std::make_pair(2.176334e+01, 1.0e-3), // I3d1B_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
@@ -931,14 +931,14 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-7.093223e+01, 1.0e-3), // I4_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_4 */
-                    std::make_pair(2.452782, 1.0e-4),      // I4d1A_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.130504, 1.0e-4),     // I4d1A_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.452629, 1.0e-4),      // I4d1A_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.132033, 1.0e-4),     // I4d1A_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-2.691738e+02, 1.0e-2), // I4d1A_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-7.840496e+02, 1.0e-2), // I4d1A_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_4 */
-                    std::make_pair(1.123382e+02, 1.0e-2), // I4d1B_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(9.19661e+04, 1.0e-0),  // I4d1B_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(1.123502e+02, 1.0e-2), // I4d1B_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(9.197471e+04, 1.0e-0), // I4d1B_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A2_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
@@ -951,12 +951,12 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(4.45377e+03, 1.0e-1),  // I4d2A_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_4 */
-                    std::make_pair(-2.82615e+03, 1.0e-1), // I4d2B_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(5.498254e+05, 1.0e+1), // I4d2B_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-2.826551e+03, 1.0e-1), // I4d2B_A2_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(5.496832e+05, 1.0e+1),  // I4d2B_A2_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_4 */
-                    std::make_pair(2.572498e+01, 1.0e-3), // I4d2C_A2_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(6.853322e+01, 1.0e-3), // I4d2C_A2_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(2.572260e+01, 1.0e-3), // I4d2C_A2_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(6.852687e+01, 1.0e-3), // I4d2C_A2_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A2_3pt_phi_bar_bar_4(sigma_0, 5.0)
@@ -964,7 +964,7 @@ class LCSRFormFactorsTest : public TestCase
                     /* I_2 psi_bar_4 */
                     std::make_pair(-1.20635e-02, 1.0e-6),  // I2_A2_3pt_psi_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(-6.601332e-03, 1.0e-7), // I2_A2_3pt_psi_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-7.571927e-02, 1.0e-6), // I2_A2_3pt_psi_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-7.571810e-02, 1.0e-6), // I2_A2_3pt_psi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-3.412767e-02, 1.0e-6), // I2_A2_3pt_psi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 psi_bar_4 */
@@ -980,27 +980,27 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-2.083635e+01, 1.0e-3), // I3d1A_A2_3pt_psi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B psi_bar_4 */
-                    std::make_pair(5.585173e+01, 1.0e-3), // I3d1B_A2_3pt_psi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(6.682253e+03, 1.0e-1), // I3d1B_A2_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(5.585497e+01, 1.0e-3), // I3d1B_A2_3pt_psi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(6.682641e+03, 1.0e-1), // I3d1B_A2_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C psi_bar_4 */
-                    std::make_pair(3.45357, 1.0e-4),  // I3d1C_A2_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(1.447508, 1.0e-4), // I3d1C_A2_3pt_psi_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(3.45329, 1.0e-4),  // I3d1C_A2_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(1.447391, 1.0e-4), // I3d1C_A2_3pt_psi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_3 psi_bar_bar_4 */
                     std::make_pair(5.975457e-01, 1.0e-5), // I3_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(4.576727e-01, 1.0e-5), // I3_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(4.576836e-01, 1.0e-5), // I3_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(1.6102e+1, 1.0e-3),    // I3_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.006561e+01, 1.0e-3), // I3_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A psi_bar_bar_4 */
                     std::make_pair(-7.519854, 1.0e-4), // I3d1A_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(-4.856557, 1.0e-4), // I3d1A_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.587415, 1.0e-4),  // I3d1A_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(3.137481, 1.0e-4),  // I3d1A_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(2.587546, 1.0e-4),  // I3d1A_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(3.137648, 1.0e-4),  // I3d1A_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B psi_bar_bar_4 */
-                    std::make_pair(6.518345, 1.0e-4),     // I3d1B_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(6.518131, 1.0e-4),     // I3d1B_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
                     std::make_pair(1.448934e+03, 1.0e-1), // I3d1B_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C psi_bar_bar_4 */
@@ -1014,14 +1014,14 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(4.240501e+01, 1.0e-3), // I4_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A psi_bar_bar_4 */
-                    std::make_pair(-4.898896, 1.0e-4),    // I4d1A_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(3.208928e-01, 1.0e-5), // I4d1A_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-4.898419, 1.0e-4),    // I4d1A_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(3.215100e-01, 1.0e-5), // I4d1A_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(7.474548e+02, 1.0e-2), // I4d1A_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(4.70265e+02, 1.0e-2),  // I4d1A_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B psi_bar_bar_4 */
-                    std::make_pair(3.53716e+01, 1.0e-3),  // I4d1B_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(7.862594e+03, 1.0e-1), // I4d1B_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(3.53759e+01, 1.0e-3),  // I4d1B_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(7.863510e+03, 1.0e-1), // I4d1B_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C psi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A2_3pt_psi_bar_bar_4(sigma_0, 0.1, 5.0)
@@ -1034,27 +1034,27 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-2.7024e+3, 1.0e-1),    // I4d2A_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B psi_bar_bar_4 */
-                    std::make_pair(-5.09147e+02, 1.0e-2), // I4d2B_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(7.004947e+04, 1.0e+0), // I4d2B_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-5.092117e+02, 1.0e-2), // I4d2B_A2_3pt_psi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(7.004544e+04, 1.0e+0),  // I4d2B_A2_3pt_psi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C psi_bar_bar_4 */
-                    std::make_pair(-2.458737e+01, 1.0e-3), // I4d2C_A2_3pt_psi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-1.42317e+01, 1.0e-3),  // I4d2C_A2_3pt_psi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-2.458307e+01, 1.0e-3), // I4d2C_A2_3pt_psi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-1.422921e+01, 1.0e-3), // I4d2C_A2_3pt_psi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D psi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A2_3pt_psi_bar_bar_4(sigma_0, 5.0)
 
                     /* I_2 chi_bar_4 */
                     std::make_pair(-3.686445e-03, 1.0e-7), // I2_A2_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-7.725567e-03, 1.0e-7), // I2_A2_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-7.725431e-03, 1.0e-7), // I2_A2_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-5.70502e-03, 1.0e-7),  // I2_A2_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-1.195583e-02, 1.0e-6), // I2_A2_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 chi_bar_4 */
                     std::make_pair(-1.338093, 1.0e-4),     // I3_A2_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.049056, 1.0e-4),      // I3_A2_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.049217, 1.0e-4),      // I3_A2_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-1.383909e+01, 1.0e-3), // I3_A2_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-3.309007, 1.0e-4),     // I3_A2_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-3.308676, 1.0e-4),     // I3_A2_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A chi_bar_4 */
                     std::make_pair(-1.613587e+01, 1.0e-3), // I3d1A_A2_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
@@ -1063,12 +1063,12 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-8.842782e+01, 1.0e-3), // I3d1A_A2_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B chi_bar_4 */
-                    std::make_pair(-3.273118e+02, 1.0e-2), // I3d1B_A2_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-3.916048e+04, 1.0e-0), // I3d1B_A2_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-3.273322e+02, 1.0e-2), // I3d1B_A2_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-3.916292e+04, 1.0e-0), // I3d1B_A2_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C chi_bar_4 */
                     std::make_pair(16.88676, 1.0e-3), // I3d1C_A2_3pt_chi_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(7.077812, 1.0e-4), // I3d1C_A2_3pt_chi_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(7.078208, 1.0e-4), // I3d1C_A2_3pt_chi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_3 chi_bar_bar_4 */
                     std::make_pair(2.390183, 1.0e-4),     // I3_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
@@ -1092,19 +1092,19 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_4 chi_bar_bar_4 */
                     std::make_pair(1.03252e+01, 1.0e-3),  // I4_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(7.712964, 1.0e-4),     // I4_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(7.71312, 1.0e-4),      // I4_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(2.80092e+02, 1.0e-2),  // I4_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.737022e+02, 1.0e-2), // I4_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A chi_bar_bar_4 */
                     std::make_pair(-2.01844e+01, 1.0e-3), // I4d1A_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(2.700035, 1.0e-4),     // I4d1A_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.702954, 1.0e-4),     // I4d1A_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(3.006608e+03, 1.0e-1), // I4d1A_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.913853e+03, 1.0e-1), // I4d1A_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B chi_bar_bar_4 */
                     std::make_pair(1.276854e+02, 1.0e-2), // I4d1B_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(2.838261e+04, 1.0e-0), // I4d1B_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(2.838440e+04, 1.0e-0), // I4d1B_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C chi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A2_3pt_chi_bar_bar_4(sigma_0, 0.1, 5.0)
@@ -1117,12 +1117,12 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-1.07475e+04, 1.0e-0),  // I4d2A_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B chi_bar_bar_4 */
-                    std::make_pair(-2.195045e+03, 1.0e-1), // I4d2B_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(2.12779e+05, 1.0e+1),   // I4d2B_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-2.195455e+03, 1.0e-1), // I4d2B_A2_3pt_chi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.127138e+05, 1.0e+1),  // I4d2B_A2_3pt_chi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C chi_bar_bar_4 */
                     std::make_pair(-1.151982e+02, 1.0e-2), // I4d2C_A2_3pt_chi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-6.667923e+01, 1.0e-3), // I4d2C_A2_3pt_chi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-6.667628e+01, 1.0e-3), // I4d2C_A2_3pt_chi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D chi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A2_3pt_chi_bar_bar_4(sigma_0, 5.0)
@@ -1141,22 +1141,22 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.004800, 1.0e-6), // I1_A30_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 phi_bar */
-                    std::make_pair(1.372246e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.372246e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.372246e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.3718693e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.3718693e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.3718693e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(4.3346298e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(4.3346298e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(4.3346298e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(4.3341544e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(4.3341544e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(4.3341544e-01, 1.0e-6), // I2_A30_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2d1 phi_bar */
-                    std::make_pair(6.8294268, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(6.8294268, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(6.8294268, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(6.82891702, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(6.82891702, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(6.82891702, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(7.1462705, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(7.1462705, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(7.1462705, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(7.1462259, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(7.1462259, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(7.1462259, 1.0e-6), // I2d1_A30_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_+ */
                     std::make_pair(1.339818e-1, 1.0e-6), // I2_A30_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
@@ -1177,31 +1177,31 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(7.285435, 1.0e-6), // I2d1_A30_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3 g_+ */
-                    std::make_pair(-4.328316e-03, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-4.328316e-03, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-4.328316e-03, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-4.334324e-03, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-4.334324e-03, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-4.334324e-03, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-1.370045e-02, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-1.370045e-02, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-1.370045e-02, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-1.371946e-02, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-1.371946e-02, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-1.371946e-02, 1.0e-6), // I3_A30_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_+ */
-                    std::make_pair(-1.9195367e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-1.9195367e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-1.9195367e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-1.9222008e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-1.9222008e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-1.9222008e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-2.6048253e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-2.6048253e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-2.6048253e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-2.6084406e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-2.6084406e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-2.6084406e-01, 1.0e-6), // I3d1_A30_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d2 g_+ */
-                    std::make_pair(-3.03909385, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-3.03909385, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-3.03909385, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-3.04331186, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-3.04331186, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-3.04331186, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-6.0805202e-01, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-6.0805202e-01, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-6.0805202e-01, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-6.0889594e-01, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-6.0889594e-01, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-6.0889594e-01, 1.0e-6), // I3d2_A30_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3 g_bar */
                     std::make_pair(-8.902671e-3, 1.0e-6), // I3_A30_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
@@ -1235,36 +1235,36 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(3.091047e-04, 1.0e-6), // I4_A30_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
                     std::make_pair(3.091047e-04, 1.0e-6), // I4_A30_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(5.384532e-03, 1.0e-6), // I4_A30_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(5.384532e-03, 1.0e-6), // I4_A30_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(5.384532e-03, 1.0e-6), // I4_A30_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(5.391414e-03, 1.0e-6), // I4_A30_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(5.391414e-03, 1.0e-6), // I4_A30_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(5.391414e-03, 1.0e-6), // I4_A30_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d1 g_bar */
-                    std::make_pair(3.329801e-02, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.329801e-02, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.329801e-02, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(3.333815e-02, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.333815e-02, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.333815e-02, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.6730908e-01, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.6730908e-01, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(2.6730908e-01, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.6765993e-01, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.6765993e-01, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(2.6765993e-01, 1.0e-6), // I4d1_A30_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d2 g_bar ATTENTION:here I have to low the precision to e-5 to pass the test*/
-                    std::make_pair(2.6215717, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(2.6215717, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(2.6215717, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(2.6249356, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(2.6249356, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(2.6249356, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(9.6203314, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(9.6203314, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(9.6203314, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(9.63327, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(9.63327, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(9.63327, 1.0e-5), // I4d2_A30_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d3 g_bar ATTENTION:this term is huge!!!*/
-                    std::make_pair(1.30671907e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.30671907e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.30671907e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.30848436e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.30848436e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.30848436e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.12603131e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.12603131e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(2.12603131e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.12895777e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.12895777e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(2.12895777e+02, 1.0e-4), // I4d3_A30_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* 3 particle */
 
@@ -1288,51 +1288,51 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3d1A phi_bar_3 */
                     std::make_pair(1.22865, 1.0e-4),       // I3d1A_A30_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(3.081442, 1.0e-4),      // I3d1A_A30_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(3.081759, 1.0e-4),      // I3d1A_A30_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-2.735315e+01, 1.0e-3), // I3d1A_A30_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-5.653914e+01, 1.0e-3), // I3d1A_A30_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_3 */
-                    std::make_pair(2.102936e+02, 1.0e-2), // I3d1B_A30_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.103096e+02, 1.0e-2), // I3d1B_A30_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
                     std::make_pair(1.084057e+05, 1.0e+1), // I3d1B_A30_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_3 */
-                    std::make_pair(2.133093e-01, 1.0e-5), // I3d1C_A30_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(4.470256e-01, 1.0e-5), // I3d1C_A30_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(2.134517e-01, 1.0e-5), // I3d1C_A30_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(4.473241e-01, 1.0e-5), // I3d1C_A30_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_3 */
-                    std::make_pair(5.620745e-03, 1.0e-7), // I4_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(5.00319e-02, 1.0e-6),  // I4_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(8.890156e-02, 1.0e-6), // I4_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(4.706024e-01, 1.0e-5), // I4_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(5.626403e-03, 1.0e-7), // I4_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(5.007239e-02, 1.0e-6), // I4_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(8.901040e-02, 1.0e-6), // I4_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(4.710602e-01, 1.0e-5), // I4_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_3 */
-                    std::make_pair(-6.860839e-03, 1.0e-7), // I4d1A_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(2.935204e-01, 1.0e-5),  // I4d1A_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.027566e-01, 1.0e-5),  // I4d1A_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(4.187014, 1.0e-4),      // I4d1A_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-6.891284e-03, 1.0e-7), // I4d1A_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(2.936513e-01, 1.0e-5),  // I4d1A_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.027986e-01, 1.0e-5),  // I4d1A_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(4.189633, 1.0e-4),      // I4d1A_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_3 */
-                    std::make_pair(3.009576, 1.0e-4),     // I4d1B_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(3.384228e+03, 1.0e-1), // I4d1B_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(3.011547, 1.0e-4),     // I4d1B_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(3.386400e+03, 1.0e-1), // I4d1B_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A30_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A30_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_3 */
-                    std::make_pair(-2.785921e-01, 1.0e-5), // I4d2A_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-5.864857, 1.0e-4),     // I4d2A_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.664185, 1.0e-4),      // I4d2A_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.555036e+01, 1.0e-3),  // I4d2A_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-2.786411e-01, 1.0e-5), // I4d2A_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-5.86848, 1.0e-4),      // I4d2A_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.665105, 1.0e-4),      // I4d2A_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.556732e+01, 1.0e-3),  // I4d2A_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_3 */
-                    std::make_pair(1.582362e+01, 1.0e-3), // I4d2B_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(7.950493e+04, 1.0e-0), // I4d2B_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(1.584354e+01, 1.0e-3), // I4d2B_A30_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(7.956368e+04, 1.0e-0), // I4d2B_A30_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_3 */
-                    std::make_pair(-5.053028e-01, 1.0e-5), // I4d2C_A30_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(-1.346164, 1.0e-4),     // I4d2C_A30_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(-5.056541e-01, 1.0e-5), // I4d2C_A30_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(-1.347099, 1.0e-4),     // I4d2C_A30_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A30_3pt_phi_bar_bar_3(sigma_0, 5.0)
@@ -1357,13 +1357,13 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3d1A phi_bar_4 */
                     std::make_pair(-5.617073, 1.0e-4),    // I3d1A_A30_3pt_phi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(8.487305e-01, 1.0e-5), // I3d1A_A30_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(8.491356e-01, 1.0e-5), // I3d1A_A30_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(1.003257e+01, 1.0e-3), // I3d1A_A30_3pt_phi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(3.524377e+01, 1.0e-3), // I3d1A_A30_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_4 */
-                    std::make_pair(7.313425e+01, 1.0e-3), // I3d1B_A30_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(2.744687e+04, 1.0e-0), // I3d1B_A30_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(7.314271e+01, 1.0e-3), // I3d1B_A30_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.744985e+04, 1.0e-0), // I3d1B_A30_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_4 */
                     std::make_pair(9.193938, 1.0e-4),     // I3d1C_A30_3pt_phi_bar_4(sigma_0, 0.1, 5.0)
@@ -1377,13 +1377,13 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3d1A phi_bar_bar_4 */
                     std::make_pair(-3.567862, 1.0e-4),    // I3d1A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-9.761052, 1.0e-4),    // I3d1A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-9.760852, 1.0e-4),    // I3d1A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(2.6398e+1, 1.0e-3),    // I3d1A_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(7.824982e+01, 1.0e-3), // I3d1A_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_bar_4 */
-                    std::make_pair(-3.35957e+01, 1.0e-3),  // I3d1B_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-2.750324e+04, 1.0e-0), // I3d1B_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-3.359854e+01, 1.0e-3), // I3d1B_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-2.750521e+04, 1.0e-0), // I3d1B_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A30_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
@@ -1396,14 +1396,14 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(8.18403e+01, 1.0e-3),  // I4_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_4 */
-                    std::make_pair(2.4891e-02, 1.0e-6),   // I4d1A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.039777e+01, 1.0e-3), // I4d1A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.507238e-02, 1.0e-6), // I4d1A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(1.039886e+01, 1.0e-3), // I4d1A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(3.702034e+02, 1.0e-2), // I4d1A_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.0682e+3, 1.0e-1),    // I4d1A_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_4 */
-                    std::make_pair(-1.38745e+02, 1.0e-2),  // I4d1B_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-1.135842e+05, 1.0e+1), // I4d1B_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.387646e+02, 1.0e-2), // I4d1B_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-1.135986e+05, 1.0e+1), // I4d1B_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A30_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
@@ -1412,16 +1412,16 @@ class LCSRFormFactorsTest : public TestCase
                     /* I_4d2A phi_bar_bar_4 */
                     std::make_pair(-4.62107e+02, 1.0e-2),  // I4d2A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(-1.435755e+03, 1.0e-1), // I4d2A_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-5.303067e+02, 1.0e-2), // I4d2A_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-5.302967e+02, 1.0e-2), // I4d2A_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-1.17894e+03, 1.0e-1),  // I4d2A_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_4 */
-                    std::make_pair(2.769297e+03, 1.0e-1),  // I4d2B_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.769706e+03, 1.0e-1),  // I4d2B_A30_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
                     std::make_pair(-1.187762e+06, 1.0e+2), // I4d2B_A30_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_4 */
-                    std::make_pair(-2.746265e+01, 1.0e-3), // I4d2C_A30_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-7.31625e+01, 1.0e-3),  // I4d2C_A30_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-2.745813e+01, 1.0e-3), // I4d2C_A30_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-7.315046e+01, 1.0e-3), // I4d2C_A30_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A30_3pt_phi_bar_bar_4(sigma_0, 5.0)
@@ -1445,12 +1445,12 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-1.568858e+01, 1.0e-3), // I3d1A_A30_3pt_psi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B psi_bar_4 */
-                    std::make_pair(-7.458442e+01, 1.0e-3), // I3d1B_A30_3pt_psi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-8.923483e+03, 1.0e-1), // I3d1B_A30_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-7.458814e+01, 1.0e-3), // I3d1B_A30_3pt_psi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-8.923928e+03, 1.0e-1), // I3d1B_A30_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C psi_bar_4 */
-                    std::make_pair(-4.80271, 1.0e-4),  // I3d1C_A30_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-2.012978, 1.0e-4), // I3d1C_A30_3pt_psi_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-4.802421, 1.0e-4), // I3d1C_A30_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-2.012857, 1.0e-4), // I3d1C_A30_3pt_psi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_2 chi_bar_4 */
                     std::make_pair(-1.021013e-01, 1.0e-5), // I2_A30_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
@@ -1459,24 +1459,24 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-3.311336e-01, 1.0e-5), // I2_A30_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 chi_bar_4 */
-                    std::make_pair(1.3647, 1.0e-4),       // I3_A30_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.617396, 1.0e-4),    // I3_A30_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.364572, 1.0e-4),     // I3_A30_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.617624, 1.0e-4),    // I3_A30_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(1.578634e+01, 1.0e-3), // I3_A30_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(3.228363, 1.0e-4),     // I3_A30_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(3.227904, 1.0e-4),     // I3_A30_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A chi_bar_4 */
                     std::make_pair(1.8873e+1, 1.0e-3),    // I3d1A_A30_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(2.07626e-01, 1.0e-5),  // I3d1A_A30_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.067383e-01, 1.0e-5), // I3d1A_A30_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(2.688028e+02, 1.0e-2), // I3d1A_A30_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.007437e+02, 1.0e-2), // I3d1A_A30_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B chi_bar_4 */
-                    std::make_pair(4.267482e+02, 1.0e-2), // I3d1B_A30_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(5.105732e+04, 1.0e-0), // I3d1B_A30_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(4.267767e+02, 1.0e-2), // I3d1B_A30_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(5.106073e+04, 1.0e-0), // I3d1B_A30_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C chi_bar_4 */
-                    std::make_pair(-22.96525, 1.0e-3), // I3d1C_A30_3pt_chi_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-9.625512, 1.0e-4), // I3d1C_A30_3pt_chi_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-22.9666, 1.0e-3),  // I3d1C_A30_3pt_chi_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-9.626079, 1.0e-4), // I3d1C_A30_3pt_chi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* V */
 
@@ -1492,22 +1492,22 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-1.640698e-1, 1.0e-6), // I1_V_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 phi_bar */
-                    std::make_pair(1.028393e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.028393e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.028393e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.029107e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.029107e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.029107e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.297823e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.297823e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.297823e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.298724e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.298724e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.298724e-02, 1.0e-6), // I2_V_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2d1 phi_bar */
-                    std::make_pair(1.3919108e-01, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.3919108e-01, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.3919108e-01, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.3928764e-01, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.3928764e-01, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.3928764e-01, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.217702e-02, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.217702e-02, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.217702e-02, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.218547e-02, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.218547e-02, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.218547e-02, 1.0e-6), // I2d1_V_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_+ */
                     std::make_pair(-2.349792e-2, 1.0e-6), // I2_V_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
@@ -1528,31 +1528,31 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-1.075191, 1.0e-6), // I2d1_V_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3 g_+ */
-                    std::make_pair(7.591060e-04, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(7.591060e-04, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(7.591060e-04, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(7.601596e-04, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(7.601596e-04, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(7.601596e-04, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.237092e-03, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.237092e-03, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(2.237092e-03, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.240197e-03, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.240197e-03, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(2.240197e-03, 1.0e-6), // I3_V_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_+ */
-                    std::make_pair(3.225934e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.225934e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.225934e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(3.230412e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.230412e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.230412e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(3.867612e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(3.867612e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(3.867612e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(3.872980e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(3.872980e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(3.872980e-02, 1.0e-6), // I3d1_V_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d2 g_+ */
-                    std::make_pair(4.1352138e-01, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(4.1352138e-01, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(4.1352138e-01, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(4.1409531e-01, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(4.1409531e-01, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(4.1409531e-01, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-3.407949e-02, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-3.407949e-02, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-3.407949e-02, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-3.412679e-02, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-3.412679e-02, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-3.412679e-02, 1.0e-6), // I3d2_V_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4 g_bar */
                     std::make_pair(2.316503e-05, 1.0e-6), // I4_V_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
@@ -1564,31 +1564,31 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.612173e-04, 1.0e-6), // I4_V_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d1 g_bar */
-                    std::make_pair(1.656082e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.656082e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.656082e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.659531e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.659531e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.659531e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(5.496814e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(5.496814e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(5.496814e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(5.508261e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(5.508261e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(5.508261e-03, 1.0e-6), // I4d1_V_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d2 g_bar */
-                    std::make_pair(7.490131e-02, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(7.490131e-02, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(7.490131e-02, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(7.505730e-02, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(7.505730e-02, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(7.505730e-02, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.1278769e-01, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.1278769e-01, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.1278769e-01, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.1302258e-01, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.1302258e-01, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.1302258e-01, 1.0e-6), // I4d2_V_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d3 g_bar */
-                    std::make_pair(1.317701, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.317701, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.317701, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.320445, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.320445, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.320445, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(6.625124e-01, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(6.625124e-01, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(6.625124e-01, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(6.638922e-01, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(6.638922e-01, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(6.638922e-01, 1.0e-4), // I4d3_V_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* 3 particle */
 
@@ -1626,38 +1626,38 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(0.0, 1.0e-4), // I3d1C_V_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_3 */
-                    std::make_pair(-5.622589e-04, 1.0e-8), // I4_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.955637e-03, 1.0e-7), // I4_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-1.52058e-02, 1.0e-6),  // I4_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-4.356152e-02, 1.0e-6), // I4_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-5.630466e-04, 1.0e-8), // I4_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.958373e-03, 1.0e-7), // I4_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-1.52269e-02, 1.0e-6),  // I4_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-4.362196e-02, 1.0e-6), // I4_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_3 */
-                    std::make_pair(7.015171e-03, 1.0e-7),  // I4d1A_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(2.070757e-02, 1.0e-6),  // I4d1A_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-4.682563e-03, 1.0e-7), // I4d1A_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-1.948502e-02, 1.0e-6), // I4d1A_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(7.024919e-03, 1.0e-7),  // I4d1A_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(2.073632e-02, 1.0e-6),  // I4d1A_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-4.689115e-03, 1.0e-7), // I4d1A_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-1.951219e-02, 1.0e-6), // I4d1A_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_3 */
-                    std::make_pair(4.451221e-02, 1.0e-6), // I4d1B_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(5.005338e+01, 1.0e-3), // I4d1B_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(4.457504e-02, 1.0e-6), // I4d1B_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(5.012337e+01, 1.0e-3), // I4d1B_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_V_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_V_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_3 */
-                    std::make_pair(-1.067697e-02, 1.0e-6), // I4d2A_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-4.568728e-03, 1.0e-7), // I4d2A_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(5.011646e-02, 1.0e-6),  // I4d2A_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(1.156877e-01, 1.0e-5),  // I4d2A_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-1.069131e-02, 1.0e-6), // I4d2A_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-4.574023e-03, 1.0e-7), // I4d2A_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(5.018561e-02, 1.0e-6),  // I4d2A_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(1.158472e-01, 1.0e-5),  // I4d2A_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_3 */
-                    std::make_pair(-1.964543, 1.0e-4),     // I4d2B_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-5.804013e+02, 1.0e-2), // I4d2B_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.967299, 1.0e-4),     // I4d2B_V_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-5.812123e+02, 1.0e-2), // I4d2B_V_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_3 */
-                    std::make_pair(6.597566e-03, 1.0e-7), // I4d2C_V_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(1.75764e-02, 1.0e-6),  // I4d2C_V_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(6.606556e-03, 1.0e-7), // I4d2C_V_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(1.760035e-02, 1.0e-6), // I4d2C_V_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_V_3pt_phi_bar_bar_3(sigma_0, 5.0)
@@ -1676,7 +1676,7 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3 phi_bar_4 */
                     std::make_pair(-2.535243e-01, 1.0e-5), // I3_V_3pt_phi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-8.412799e-01, 1.0e-5), // I3_V_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-8.412920e-01, 1.0e-5), // I3_V_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-1.0929, 1.0e-4),       // I3_V_3pt_phi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-2.639519, 1.0e-4),     // I3_V_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
@@ -1684,69 +1684,69 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.486081, 1.0e-4),     // I3d1A_V_3pt_phi_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(2.605217, 1.0e-4),     // I3d1A_V_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(3.901457e-01, 1.0e-5), // I3d1A_V_3pt_phi_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.44011e-01, 1.0e-5),  // I3d1A_V_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(2.439652e-01, 1.0e-5), // I3d1A_V_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_4 */
-                    std::make_pair(-1.704284, 1.0e-4),     // I3d1B_V_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-6.396084e+02, 1.0e-2), // I3d1B_V_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.705497, 1.0e-4),     // I3d1B_V_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-6.400590e+02, 1.0e-2), // I3d1B_V_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_4 */
                     std::make_pair(-1.270497, 1.0e-4), // I3d1C_V_3pt_phi_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(-2.66254, 1.0e-4),  // I3d1C_V_3pt_phi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_3 phi_bar_bar_4 */
-                    std::make_pair(1.510277e-04, 1.0e-8), // I3_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(2.011744e-03, 1.0e-7), // I3_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(7.331484e-04, 1.0e-8), // I3_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(9.765805e-03, 1.0e-7), // I3_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(1.511332e-04, 1.0e-8), // I3_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(2.013149e-03, 1.0e-7), // I3_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(7.336553e-04, 1.0e-8), // I3_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(9.772556e-03, 1.0e-7), // I3_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A phi_bar_bar_4 */
-                    std::make_pair(-6.66038e-04, 1.0e-8), // I3d1A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-8.87187e-03, 1.0e-7), // I3d1A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.68393e-03, 1.0e-7),  // I3d1A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.243057e-02, 1.0e-6), // I3d1A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-6.664918e-04, 1.0e-8), // I3d1A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-8.877914e-03, 1.0e-7), // I3d1A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.685095e-03, 1.0e-7),  // I3d1A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.244607e-02, 1.0e-6),  // I3d1A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_bar_4 */
-                    std::make_pair(1.565039e-01, 1.0e-5), // I3d1B_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(1.281224e+02, 1.0e-2), // I3d1B_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(1.566161e-01, 1.0e-5), // I3d1B_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(1.282127e+02, 1.0e-2), // I3d1B_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I3d1C_V_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I3d1C_V_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_4 */
-                    std::make_pair(4.38015e-03, 1.0e-7),  // I4_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(4.555364e-02, 1.0e-6), // I4_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(4.054276e-02, 1.0e-6), // I4_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.724982e-01, 1.0e-5), // I4_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(4.384132e-03, 1.0e-7), // I4_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(4.558874e-02, 1.0e-6), // I4_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(4.058865e-02, 1.0e-6), // I4_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.727381e-01, 1.0e-5), // I4_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_4 */
-                    std::make_pair(-3.488997e-02, 1.0e-6), // I4d1A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.966146e-01, 1.0e-5), // I4d1A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.752144e-02, 1.0e-6),  // I4d1A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(1.612178e-01, 1.0e-5),  // I4d1A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-3.492534e-02, 1.0e-6), // I4d1A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.968521e-01, 1.0e-5), // I4d1A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.753925e-02, 1.0e-6),  // I4d1A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(1.613539e-01, 1.0e-5),  // I4d1A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_4 */
-                    std::make_pair(3.08929, 1.0e-4),      // I4d1B_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(2.529058e+03, 1.0e-1), // I4d1B_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(3.091443, 1.0e-4),     // I4d1B_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.530787e+03, 1.0e-1), // I4d1B_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_V_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_V_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_4 */
-                    std::make_pair(-9.301129e-02, 1.0e-6), // I4d2A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.55713, 1.0e-4),      // I4d2A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-1.1972e-01, 1.0e-5),   // I4d2A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-6.659879e-01, 1.0e-5), // I4d2A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-9.305935e-02, 1.0e-6), // I4d2A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.558199, 1.0e-4),     // I4d2A_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-1.198603e-01, 1.0e-5), // I4d2A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-6.665748e-01, 1.0e-5), // I4d2A_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_4 */
-                    std::make_pair(-9.113234e+01, 1.0e-3), // I4d2B_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-2.736618e+04, 1.0e+0), // I4d2B_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-9.119409e+01, 1.0e-3), // I4d2B_V_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-2.738482e+04, 1.0e+0), // I4d2B_V_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_4 */
-                    std::make_pair(-9.541902e-01, 1.0e-5), // I4d2C_V_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-2.542032, 1.0e-4),     // I4d2C_V_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-9.548626e-01, 1.0e-5), // I4d2C_V_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-2.543824, 1.0e-4),     // I4d2C_V_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_V_3pt_phi_bar_bar_4(sigma_0, 5.0)
@@ -1764,17 +1764,17 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.76988, 1.0e-4),      // I3_V_3pt_psi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A psi_bar_4 */
-                    std::make_pair(-4.018758, 1.0e-4),    // I3d1A_V_3pt_psi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.54098, 1.0e-4),     // I3d1A_V_3pt_psi_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-1.53895, 1.0e-4),     // I3d1A_V_3pt_psi_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-4.23078e-01, 1.0e-5), // I3d1A_V_3pt_psi_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-4.018758, 1.0e-4),     // I3d1A_V_3pt_psi_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.54098, 1.0e-4),      // I3d1A_V_3pt_psi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-1.53895, 1.0e-4),      // I3d1A_V_3pt_psi_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-4.230449e-01, 1.0e-5), // I3d1A_V_3pt_psi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B psi_bar_4 */
                     std::make_pair(1.085687e+01, 1.0e-3), // I3d1B_V_3pt_psi_bar_4(sigma_0, 1.0, 5.0)
                     std::make_pair(1.298946e+03, 1.0e-1), // I3d1B_V_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C psi_bar_4 */
-                    std::make_pair(8.896766e-01, 1.0e-5), // I3d1C_V_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(8.896950e-01, 1.0e-5), // I3d1C_V_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(3.728935e-01, 1.0e-5), // I3d1C_V_3pt_psi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_2 chi_bar_4 */
@@ -1808,22 +1808,22 @@ class LCSRFormFactorsTest : public TestCase
                     /* 2 particle */
 
                     /* I_1 phi_+ */
-                    std::make_pair(-0.64609968, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-0.64609968, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-0.64609968, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-0.64611043, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-0.64611043, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-0.64611043, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-0.81734076, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-0.81734076, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-0.81734076, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-0.81735493, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-0.81735493, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-0.81735493, 1.0e-6), // I1_T1_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 phi_bar */
-                    std::make_pair(5.340287e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(5.340287e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(5.340287e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(5.344081e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(5.344081e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(5.344081e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(6.465322e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(6.465322e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(6.465322e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(6.469919e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(6.469919e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(6.469919e-02, 1.0e-6), // I2_T1_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_+ */
                     std::make_pair(-1.190950e-1, 1.0e-6), // I2_T1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
@@ -1835,22 +1835,22 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-3.223354e-1, 1.0e-6), // I2_T1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3 g_+ */
-                    std::make_pair(3.941920e-03, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.941920e-03, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.941920e-03, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(3.947457e-03, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.947457e-03, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.947457e-03, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.114445e-02, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.114445e-02, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.114445e-02, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.116011e-02, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.116011e-02, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.116011e-02, 1.0e-6), // I3_T1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_+ */
-                    std::make_pair(1.6351008e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.6351008e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.6351008e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.6373981e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.6373981e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.6373981e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.8086075e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.8086075e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.8086075e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.8111512e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.8111512e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.8111512e-01, 1.0e-6), // I3d1_T1_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_bar */
                     std::make_pair(-1.842692e-3, 1.0e-6), // I2_T1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
@@ -1871,40 +1871,40 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(3.970279e-04, 1.0e-6), // I3_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_bar */
-                    std::make_pair(4.193727e-03, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(4.193727e-03, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(4.193727e-03, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(4.199548e-03, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(4.199548e-03, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(4.199548e-03, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.310539e-02, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.310539e-02, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.310539e-02, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.312357e-02, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.312357e-02, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.312357e-02, 1.0e-6), // I3d1_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4 g_bar */
                     std::make_pair(1.202924e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
                     std::make_pair(1.202924e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
                     std::make_pair(1.202924e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(8.031305e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(8.031305e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(8.031305e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(8.048170e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(8.048170e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(8.048170e-04, 1.0e-6), // I4_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d1 g_bar */
-                    std::make_pair(8.477479e-03, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(8.477479e-03, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(8.477479e-03, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(8.495277e-03, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(8.495277e-03, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(8.495277e-03, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.653214e-02, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.653214e-02, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(2.653214e-02, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.658787e-02, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.658787e-02, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(2.658787e-02, 1.0e-6), // I4d1_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d2 g_bar */
-                    std::make_pair(3.7146434e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.7146434e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.7146434e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(3.7224443e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.7224443e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.7224443e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(5.0382964e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(5.0382964e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(5.0382964e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(5.0488868e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(5.0488868e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(5.0488868e-01, 1.0e-6), // I4d2_T1_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* 3 particle */
 
@@ -1934,65 +1934,65 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3d1B phi_bar_3 */
                     std::make_pair(-1.145689e+02, 1.0e-2), // I3d1B_A1_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-5.90599e+04, 1.0e-0),  // I3d1B_A1_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-5.90618e+04, 1.0e-0),  // I3d1B_A1_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_3 */
-                    std::make_pair(-3.393843e-02, 1.0e-6), // I3d1C_A1_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(-7.112371e-02, 1.0e-6), // I3d1C_A1_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(-3.396125e-02, 1.0e-6), // I3d1C_A1_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(-7.117154e-02, 1.0e-6), // I3d1C_A1_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_3 phi_bar_bar_3 */
                     std::make_pair(3.1911e-04, 1.0e-6),   // I3_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(4.250605e-03, 1.0e-7), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.127766e-03, 1.0e-7), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.834262e-02, 1.0e-6), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(4.253578e-03, 1.0e-7), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.129240e-03, 1.0e-7), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.836225e-02, 1.0e-6), // I3_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A phi_bar_bar_3 */
-                    std::make_pair(-1.752217e-03, 1.0e-7), // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.334016e-02, 1.0e-6), // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.587077e-03, 1.0e-7),  // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(3.44608e-02, 1.0e-5),   // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-1.753418e-03, 1.0e-7), // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.335616e-02, 1.0e-6), // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.588869e-03, 1.0e-7),  // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(3.44847e-02, 1.0e-5),   // I3d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_bar_3 */
-                    std::make_pair(3.306762e-01, 1.0e-5), // I3d1B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(3.71841e+02, 1.0e-2),  // I3d1B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(3.309138e-01, 1.0e-5), // I3d1B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(3.721032e+02, 1.0e-2), // I3d1B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_3 */
-                    std::make_pair(-2.740711e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-9.480037e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-7.422915e-02, 1.0e-6), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-2.122784e-01, 1.0e-5), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-2.744551e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-9.493263e-03, 1.0e-7), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-7.433221e-02, 1.0e-6), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-2.125729e-01, 1.0e-5), // I4_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_3 */
-                    std::make_pair(3.72068e-02, 1.0e-6),  // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.111459e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(5.749142e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(1.359098e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(3.725856e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(1.113002e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(5.757096e-02, 1.0e-6), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(1.360984e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_3 */
-                    std::make_pair(2.229396e-01, 1.0e-5), // I4d1B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(2.506926e+02, 1.0e-2), // I4d1B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(2.232584e-01, 1.0e-5), // I4d1B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.510477e+02, 1.0e-2), // I4d1B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_3 */
-                    std::make_pair(-1.264983e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.446812e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.944192e-01, 1.0e-5),  // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(7.735332e-01, 1.0e-5),  // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-1.266719e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.450183e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.948268e-01, 1.0e-5),  // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(7.746055e-01, 1.0e-5),  // I4d2A_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_3 */
-                    std::make_pair(-1.02126e+01, 1.0e-3),  // I4d2B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-3.410186e+03, 1.0e-1), // I4d2B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.022705e+01, 1.0e-3), // I4d2B_A1_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-3.414988e+03, 1.0e-1), // I4d2B_A1_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_3 */
-                    std::make_pair(3.14008e-02, 1.0e-6),  // I4d2C_A1_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(8.365404e-02, 1.0e-6), // I4d2C_A1_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(3.144306e-02, 1.0e-6), // I4d2C_A1_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(8.376661e-02, 1.0e-6), // I4d2C_A1_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A1_3pt_phi_bar_bar_3(sigma_0, 5.0)
@@ -2022,8 +2022,8 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.515409e+01, 1.0e-3), // I3d1A_A1_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_4 */
-                    std::make_pair(-8.535915, 1.0e-4),     // I3d1B_A1_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-3.203481e+03, 1.0e-1), // I3d1B_A1_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-8.542146, 1.0e-4),     // I3d1B_A1_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-3.205797e+03, 1.0e-1), // I3d1B_A1_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_4 */
                     std::make_pair(-6.200138, 1.0e-4),     // I3d1C_A1_3pt_phi_bar_4(sigma_0, 0.1, 5.0)
@@ -2036,7 +2036,7 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(2.7612e-1, 1.0e-5),    // I2_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 phi_bar_bar_4 */
-                    std::make_pair(9.984945e-02, 1.0e-6), // I3_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(9.985099e-02, 1.0e-6), // I3_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(3.49714e-01, 1.0e-5),  // I3_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(1.9623, 1.0e-4),       // I3_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(5.633974, 1.0e-4),     // I3_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
@@ -2056,38 +2056,38 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(0.0, 1.0e-4), // I3d1C_A1_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_4 */
-                    std::make_pair(1.635907e-02, 1.0e-6), // I4_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(2.04854e-01, 1.0e-5),  // I4_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(9.9090e-02, 1.0e-5),   // I4_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(1.046862, 1.0e-4),     // I4_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(1.637146e-02, 1.0e-6), // I4_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(2.050008e-01, 1.0e-5), // I4_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(9.91767e-02, 1.0e-5),  // I4_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(1.04764, 1.0e-4),      // I4_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_4 */
-                    std::make_pair(-1.225294e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.474656, 1.0e-4),     // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(4.274342e-03, 1.0e-7),  // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-3.11889e-01, 1.0e-5),  // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-1.226245e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.475704, 1.0e-4),     // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(4.302629e-03, 1.0e-7),  // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-3.120226e-01, 1.0e-5), // I4d1A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_4 */
-                    std::make_pair(1.547272e+01, 1.0e-3), // I4d1B_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(1.26668e+04, 1.0e-0),  // I4d1B_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(1.548379e+01, 1.0e-3), // I4d1B_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(1.26757e+04, 1.0e-0),  // I4d1B_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_A1_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_4 */
-                    std::make_pair(-3.844656e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-5.105487, 1.0e-4),     // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-2.826142e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-3.614071, 1.0e-4),     // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-3.847375e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-5.109074, 1.0e-4),     // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-2.828134e-01, 1.0e-5), // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-3.616525, 1.0e-4),     // I4d2A_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_4 */
-                    std::make_pair(-4.962239e+02, 1.0e-2), // I4d2B_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-1.651298e+05, 1.0e+1), // I4d2B_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-4.965746e+02, 1.0e-2), // I4d2B_A1_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-1.652458e+05, 1.0e+1), // I4d2B_A1_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_4 */
-                    std::make_pair(-4.541424, 1.0e-4), // I4d2C_A1_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-12.09868, 1.0e-3), // I4d2C_A1_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-4.544547, 1.0e-4), // I4d2C_A1_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-12.10701, 1.0e-3), // I4d2C_A1_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_A1_3pt_phi_bar_bar_4(sigma_0, 5.0)
@@ -2112,7 +2112,7 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3d1B psi_bar_4 */
                     std::make_pair(5.437667e+01, 1.0e-3), // I3d1B_A1_3pt_psi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(6.505774e+03, 1.0e-1), // I3d1B_A1_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(6.505659e+03, 1.0e-1), // I3d1B_A1_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C psi_bar_4 */
                     std::make_pair(4.234375, 1.0e-4), // I3d1C_A1_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
@@ -2131,9 +2131,9 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(3.05729, 1.0e-4),     // I3_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A chi_bar_4 */
-                    std::make_pair(5.56765e-01, 1.0e-5),  // I3d1A_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(5.568584e-01, 1.0e-5), // I3d1A_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(1.081873, 1.0e-4),     // I3d1A_A1_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(7.084537e-01, 1.0e-5), // I3d1A_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(7.083864e-01, 1.0e-5), // I3d1A_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.610069, 1.0e-4),     // I3d1A_A1_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B chi_bar_4 */
@@ -2149,22 +2149,22 @@ class LCSRFormFactorsTest : public TestCase
                     /* 2 particle */
 
                     /* I_1 phi_+ */
-                    std::make_pair(-0.64609968, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-0.64609968, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-0.64609968, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-0.64611043, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-0.64611043, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-0.64611043, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-0.81734076, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-0.81734076, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-0.81734076, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-0.81735493, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-0.81735493, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-0.81735493, 1.0e-6), // I1_T23A_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 phi_bar */
-                    std::make_pair(8.643694e-02, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(5.340287e-02, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(2.036880e-02, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(8.647488e-02, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(5.344081e-02, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(2.040674e-02, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.4803063e-01, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(6.465322e-02, 1.0e-6),  // I2_T23A_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-1.872420e-02, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.4807661e-01, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(6.469919e-02, 1.0e-6),  // I2_T23A_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-1.867823e-02, 1.0e-6), // I2_T23A_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_+ */
                     std::make_pair(-1.190950e-1, 1.0e-6), // I2_T23A_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
@@ -2176,22 +2176,22 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-3.223354e-1, 1.0e-6), // I2_T23A_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3 g_+ */
-                    std::make_pair(3.941920e-03, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.941920e-03, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(3.941920e-03, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(3.947457e-03, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.947457e-03, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(3.947457e-03, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.114445e-02, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.114445e-02, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.114445e-02, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.116011e-02, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.116011e-02, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.116011e-02, 1.0e-6), // I3_T23A_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_+ */
-                    std::make_pair(1.6351008e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.6351008e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.6351008e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.6373981e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.6373981e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.6373981e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.8086075e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.8086075e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.8086075e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.8111512e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.8111512e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.8111512e-01, 1.0e-6), // I3d1_T23A_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_bar */
                     std::make_pair(-1.842692e-3, 1.0e-6), // I2_T23A_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
@@ -2212,46 +2212,46 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(2.088017e-02, 1.0e-6),  // I3_T23A_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_bar */
-                    std::make_pair(-1.423754e-01, 1.0e-6), // I3d1_T23A_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(4.193727e-03, 1.0e-6),  // I3d1_T23A_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.5076285e-01, 1.0e-6), // I3d1_T23A_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-1.4236958e-01, 1.0e-6), // I3d1_T23A_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(4.199548e-03, 1.0e-6),   // I3d1_T23A_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.5076867e-01, 1.0e-6),  // I3d1_T23A_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-9.1905653e-01, 1.0e-6), // I3d1_T23A_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.310539e-02, 1.0e-6),   // I3d1_T23A_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(9.452673e-01, 1.0e-6),   // I3d1_T23A_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-9.1903834e-01, 1.0e-6), // I3d1_T23A_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.312357e-02, 1.0e-6),   // I3d1_T23A_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(9.452855e-01, 1.0e-6),   // I3d1_T23A_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4 g_bar */
                     std::make_pair(1.947032e-04, 1.0e-6), // I4_T23A_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
                     std::make_pair(1.202924e-04, 1.0e-6), // I4_T23A_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
                     std::make_pair(4.588167e-05, 1.0e-6), // I4_T23A_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.838855e-03, 1.0e-6),  // I4_T23A_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(8.031305e-04, 1.0e-6),  // I4_T23A_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.841979e-03, 1.0e-6),  // I4_T23A_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(8.048170e-04, 1.0e-6),  // I4_T23A_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
                     std::make_pair(-2.325944e-04, 1.0e-6), // I4_T23A_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d1 g_bar */
-                    std::make_pair(1.565742e-02, 1.0e-6), // I4d1_T23A_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(8.477479e-03, 1.0e-6), // I4d1_T23A_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.297539e-03, 1.0e-6), // I4d1_T23A_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.568518e-02, 1.0e-6), // I4d1_T23A_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(8.495277e-03, 1.0e-6), // I4d1_T23A_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.305373e-03, 1.0e-6), // I4d1_T23A_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(7.479245e-02, 1.0e-6),  // I4d1_T23A_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.653214e-02, 1.0e-6),  // I4d1_T23A_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-2.172817e-02, 1.0e-6), // I4d1_T23A_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(7.491516e-02, 1.0e-6),  // I4d1_T23A_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.658787e-02, 1.0e-6),  // I4d1_T23A_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-2.173942e-02, 1.0e-6), // I4d1_T23A_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d2 g_bar */
-                    std::make_pair(8.7804598e-01, 1.0e-6), // I4d2_T23A_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(3.7146434e-01, 1.0e-6), // I4d2_T23A_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-1.351173e-01, 1.0e-6), // I4d2_T23A_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(8.7952917e-01, 1.0e-6), // I4d2_T23A_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(3.7224443e-01, 1.0e-6), // I4d2_T23A_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-1.350403e-01, 1.0e-6), // I4d2_T23A_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.11126702, 1.0e-6),    // I4d2_T23A_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(5.0382964e-01, 1.0e-6), // I4d2_T23A_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-1.10360775, 1.0e-6),   // I4d2_T23A_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.11455705, 1.0e-6),    // I4d2_T23A_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(5.0488868e-01, 1.0e-6), // I4d2_T23A_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-1.1047797, 1.0e-6),    // I4d2_T23A_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* 3 particle */
 
                     /* I_2 phi_3 */
                     std::make_pair(1.0142e-2, 1.0e-6),    // I2_T23A_3pt_phi_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.962644e-02, 1.0e-6), // I2_T23A_3pt_phi_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.962529e-02, 1.0e-6), // I2_T23A_3pt_phi_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(1.7208e-3, 1.0e-7),    // I2_T23A_3pt_phi_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(3.542898e-03, 1.0e-7), // I2_T23A_3pt_phi_3(sigma_0, 3.0, 0.5, 5.0)
 
@@ -2263,7 +2263,7 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3 phi_bar_3 */
                     std::make_pair(4.900491e-01, 1.0e-5), // I3_T23A_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(9.949402e-01, 1.0e-5), // I3_T23A_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(9.949213e-01, 1.0e-5), // I3_T23A_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(3.2872, 1.0e-4),       // I3_T23A_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(6.839237, 1.0e-4),     // I3_T23A_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
@@ -2275,65 +2275,65 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3d1B phi_bar_3 */
                     std::make_pair(-1.262334e+02, 1.0e-2), // I3d1B_T23A_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-6.507295e+04, 1.0e+0), // I3d1B_T23A_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-6.507584e+04, 1.0e+0), // I3d1B_T23A_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_3 */
-                    std::make_pair(-6.72166e-02, 1.0e-6),  // I3d1C_T23A_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(-1.408637e-01, 1.0e-5), // I3d1C_T23A_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(-6.726171e-02, 1.0e-6), // I3d1C_T23A_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(-1.409583e-01, 1.0e-5), // I3d1C_T23A_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_3 phi_bar_bar_3 */
-                    std::make_pair(3.191057e-04, 1.0e-8), // I3_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(4.250605e-03, 1.0e-7), // I3_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.127766e-03, 1.0e-7), // I3_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.834262e-02, 1.0e-6), // I3_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(3.193290e-04, 1.0e-8), // I3_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(4.253578e-03, 1.0e-7), // I3_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.129240e-03, 1.0e-7), // I3_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.836225e-02, 1.0e-6), // I3_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A phi_bar_bar_3 */
-                    std::make_pair(-1.752217e-03, 1.0e-7), // I3d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.334016e-02, 1.0e-6), // I3d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.587077e-03, 1.0e-7),  // I3d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(3.44608e-02, 1.0e-6),   // I3d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-1.753418e-03, 1.0e-7), // I3d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.335616e-02, 1.0e-6), // I3d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.588869e-03, 1.0e-7),  // I3d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(3.448469e-02, 1.0e-6),  // I3d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_bar_3 */
-                    std::make_pair(3.306762e-01, 1.0e-5), // I3d1B_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(3.71841e+02, 1.0e-2),  // I3d1B_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(3.309138e-01, 1.0e-5), // I3d1B_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(3.721032e+02, 1.0e-2), // I3d1B_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I3d1C_T23A_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I3d1C_T23A_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_3 */
-                    std::make_pair(-3.257557e-03, 1.0e-7), // I4_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-1.63646e-02, 1.0e-6),  // I4_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-7.767542e-02, 1.0e-6), // I4_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-2.58184e-01, 1.0e-5),  // I4_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-3.261750e-03, 1.0e-7), // I4_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-1.638254e-02, 1.0e-6), // I4_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-7.778082e-02, 1.0e-6), // I4_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-2.585096e-01, 1.0e-5), // I4_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_3 */
-                    std::make_pair(3.258715e-02, 1.0e-6),  // I4d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(4.961046e-02, 1.0e-6),  // I4d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(3.574242e-03, 1.0e-7),  // I4d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-5.822866e-01, 1.0e-5), // I4d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(3.263561e-02, 1.0e-6),  // I4d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(4.972083e-02, 1.0e-6),  // I4d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(3.616623e-03, 1.0e-7),  // I4d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-5.825930e-01, 1.0e-5), // I4d1A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_3 */
-                    std::make_pair(-3.126463e-01, 1.0e-5), // I4d1B_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-3.515665e+02, 1.0e-2), // I4d1B_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-3.127041e-01, 1.0e-5), // I4d1B_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-3.516269e+02, 1.0e-2), // I4d1B_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_T23A_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_T23A_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_3 */
-                    std::make_pair(-3.869038e-02, 1.0e-6), // I4d2A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(9.249519e-01, 1.0e-5),  // I4d2A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(6.297366e-02, 1.0e-6),  // I4d2A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-2.309406, 1.0e-4),     // I4d2A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-3.880447e-02, 1.0e-6), // I4d2A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(9.254076e-01, 1.0e-5),  // I4d2A_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(6.322161e-02, 1.0e-6),  // I4d2A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-2.31046, 1.0e-4),      // I4d2A_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_3 */
-                    std::make_pair(-1.022837e+01, 1.0e-3), // I4d2B_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(-1.494642e+04, 1.0e-0), // I4d2B_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.024314e+01, 1.0e-3), // I4d2B_T23A_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(-1.495941e+04, 1.0e-0), // I4d2B_T23A_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_3 */
-                    std::make_pair(1.10785e-01, 1.0e-5),  // I4d2C_T23A_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(2.951391e-01, 1.0e-5), // I4d2C_T23A_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(1.108791e-01, 1.0e-5), // I4d2C_T23A_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(2.953901e-01, 1.0e-5), // I4d2C_T23A_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_T23A_3pt_phi_bar_bar_3(sigma_0, 5.0)
@@ -2363,8 +2363,8 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.379345e+01, 1.0e-3), // I3d1A_T23A_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_4 */
-                    std::make_pair(-1.878918e+01, 1.0e-3), // I3d1B_T23A_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-7.051473e+03, 1.0e-1), // I3d1B_T23A_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-1.879545e+01, 1.0e-3), // I3d1B_T23A_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-7.053776e+03, 1.0e-1), // I3d1B_T23A_3pt_phi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_4 */
                     std::make_pair(-6.438812, 1.0e-4),     // I3d1C_T23A_3pt_phi_bar_4(sigma_0, 0.1, 5.0)
@@ -2390,7 +2390,7 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_3d1B phi_bar_bar_4 */
                     std::make_pair(-2.813453, 1.0e-4),     // I3d1B_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-2.303244e+03, 1.0e-1), // I3d1B_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-2.303134e+03, 1.0e-1), // I3d1B_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I3d1C_T23A_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
@@ -2398,19 +2398,19 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_4 phi_bar_bar_4 */
                     std::make_pair(-2.311496e-01, 1.0e-5), // I4_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-6.560254e-01, 1.0e-5), // I4_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-6.559025e-01, 1.0e-5), // I4_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-4.774056, 1.0e-4),     // I4_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-1.29137e+01, 1.0e-3),  // I4_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_4 */
-                    std::make_pair(1.282762e-01, 1.0e-5),  // I4d1A_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.22774, 1.0e-4),      // I4d1A_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.281847e-01, 1.0e-5),  // I4d1A_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.228798, 1.0e-4),     // I4d1A_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-5.735943e+01, 1.0e-3), // I4d1A_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-1.665926e+02, 1.0e-2), // I4d1A_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_4 */
-                    std::make_pair(3.506718e+01, 1.0e-3), // I4d1B_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(2.870787e+04, 1.0e+0), // I4d1B_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(3.507903e+01, 1.0e-3), // I4d1B_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.871720e+04, 1.0e+0), // I4d1B_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_T23A_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
@@ -2423,12 +2423,12 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(5.022265e+02, 1.0e-2), // I4d2A_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_4 */
-                    std::make_pair(-9.11784e+02, 1.0e-2), // I4d2B_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(1.663555e+04, 1.0e+0), // I4d2B_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-9.121487e+02, 1.0e-2), // I4d2B_T23A_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(1.652045e+04, 1.0e+0),  // I4d2B_T23A_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_4 */
-                    std::make_pair(1.13276, 1.0e-3), // I4d2C_T23A_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(3.01776, 1.0e-3), // I4d2C_T23A_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(1.12966, 1.0e-3), // I4d2C_T23A_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(3.00949, 1.0e-3), // I4d2C_T23A_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_T23A_3pt_phi_bar_bar_4(sigma_0, 5.0)
@@ -2466,20 +2466,20 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(8.46595e-01, 1.0e-5),  // I2_T23A_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 chi_bar_4 */
-                    std::make_pair(5.189423e-01, 1.0e-5), // I3_T23A_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(5.189640e-01, 1.0e-5), // I3_T23A_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(1.850187, 1.0e-4),     // I3_T23A_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-1.526144, 1.0e-4),    // I3_T23A_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(1.887025, 1.0e-4),     // I3_T23A_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A chi_bar_4 */
                     std::make_pair(-2.869711, 1.0e-4),     // I3d1A_T23A_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.280737e-01, 1.0e-5), // I3d1A_T23A_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-2.279238e-01, 1.0e-5), // I3d1A_T23A_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-4.24554e+01, 1.0e-3),  // I3d1A_T23A_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-1.628605e+01, 1.0e-3), // I3d1A_T23A_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B chi_bar_4 */
-                    std::make_pair(-2.56165e+02, 1.0e-2),  // I3d1B_T23A_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-3.064829e+04, 1.0e-0), // I3d1B_T23A_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-2.56176e+02, 1.0e-2),  // I3d1B_T23A_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-3.064959e+04, 1.0e-0), // I3d1B_T23A_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C chi_bar_4 */
                     std::make_pair(17.12576, 1.0e-3), // I3d1C_T23A_3pt_chi_bar_4(sigma_0, 0.1, 5.0)
@@ -2490,13 +2490,13 @@ class LCSRFormFactorsTest : public TestCase
                     /* 2 particle */
 
                     /* I_1 phi_+ */
-                    std::make_pair(1.078169e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.078169e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.078169e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.077094e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.077094e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.077094e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(4.886570e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(4.886570e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(4.886570e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(4.885152e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(4.885152e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(4.885152e-02, 1.0e-6), // I1_T23B_2pt_phi_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_1 phi_bar */
                     std::make_pair(-3.303407e-3, 1.0e-6), // I1_T23B_2pt_phi_bar(sigma = 0.04, q2 = -5 GeV^2)
@@ -2512,9 +2512,9 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(8.744870e-02, 1.0e-6),  // I2_T23B_2pt_phi_bar(sigma = 0.04, q2 =  0 GeV^2)
                     std::make_pair(7.161987e-02, 1.0e-6),  // I2_T23B_2pt_phi_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(2.4786466e-01, 1.0e-6), // I2_T23B_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.0980106e-01, 1.0e-6), // I2_T23B_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(1.7173746e-01, 1.0e-6), // I2_T23B_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(2.4786291e-01, 1.0e-6), // I2_T23B_2pt_phi_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.0979931e-01, 1.0e-6), // I2_T23B_2pt_phi_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(1.7173570e-01, 1.0e-6), // I2_T23B_2pt_phi_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_+ */
                     std::make_pair(4.962290e-3, 1.0e-6), // I2_T23B_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
@@ -2535,13 +2535,13 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-6.662840e-04, 1.0e-6), // I3_T23B_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_+ */
-                    std::make_pair(-6.803128e-03, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-6.803128e-03, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-6.803128e-03, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-6.809780e-03, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-6.809780e-03, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-6.809780e-03, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-2.332983e-02, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-2.332983e-02, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-2.332983e-02, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-2.335886e-02, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-2.335886e-02, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-2.335886e-02, 1.0e-6), // I3d1_T23B_2pt_g_p(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_2 g_bar */
                     std::make_pair(-1.689134e-3, 1.0e-6), // I2_T23B_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
@@ -2562,40 +2562,40 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-4.284650e-02, 1.0e-6), // I3_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_3d1 g_bar */
-                    std::make_pair(-4.5359527e-01, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(-3.8419733e-01, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(-3.147994e-01, 1.0e-6),  // I3d1_T23B_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(-4.5359011e-01, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(-3.8419218e-01, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(-3.1479424e-01, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(-2.7368391, 1.0e-6),  // I3d1_T23B_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(-2.32338708, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(-1.90993506, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(-2.73682538, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(-2.32337336, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(-1.90992134, 1.0e-6), // I3d1_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4 g_bar */
                     std::make_pair(2.326374e-04, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
                     std::make_pair(1.969822e-04, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
                     std::make_pair(1.613271e-04, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(3.079006e-03, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(2.606175e-03, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(2.133345e-03, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(3.083258e-03, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(2.609771e-03, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(2.136284e-03, 1.0e-6), // I4_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d1 g_bar */
-                    std::make_pair(2.212730e-02, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.872729e-02, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.532727e-02, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(2.215796e-02, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.875322e-02, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.534848e-02, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(1.3971684e-01, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(1.182968e-01, 1.0e-6),  // I4d1_T23B_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(9.687676e-02, 1.0e-6),  // I4d1_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(1.3990939e-01, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(1.1845962e-01, 1.0e-6), // I4d1_T23B_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(9.700985e-02, 1.0e-6),  // I4d1_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* I_4d2 g_bar */
-                    std::make_pair(1.52553798, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
-                    std::make_pair(1.29067578, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
-                    std::make_pair(1.05581358, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
+                    std::make_pair(1.52764396, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.04, q2 = -5 GeV^2)
+                    std::make_pair(1.29245579, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.04, q2 =  0 GeV^2)
+                    std::make_pair(1.05726762, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.04, q2 = +5 GeV^2)
 
-                    std::make_pair(4.43392056, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
-                    std::make_pair(3.75843886, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
-                    std::make_pair(3.08295717, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
+                    std::make_pair(4.44001657, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.08, q2 = -5 GeV^2)
+                    std::make_pair(3.76359736, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.08, q2 =  0 GeV^2)
+                    std::make_pair(3.08717815, 1.0e-6), // I4d2_T23B_2pt_g_bar(sigma = 0.08, q2 = +5 GeV^2)
 
                     /* 3 particle */
 
@@ -2613,83 +2613,83 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_2 phi_bar_3 */
                     std::make_pair(-3.211508e-02, 1.0e-6), // I2_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-6.9682e-02, 1.0e-6),   // I2_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-6.968457e-02, 1.0e-6), // I2_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-2.126868e-01, 1.0e-5), // I2_T23B_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-4.494035e-01, 1.0e-5), // I2_T23B_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 phi_bar_3 */
                     std::make_pair(-1.11903e-01, 1.0e-5),  // I3_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.171026e-01, 1.0e-5), // I3_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-7.56792e-01, 1.0e-5),  // I3_T23B_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-2.170858e-01, 1.0e-5), // I3_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-7.567789e-01, 1.0e-5), // I3_T23B_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-1.559044, 1.0e-4),     // I3_T23B_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A phi_bar_3 */
-                    std::make_pair(-7.48486e-01, 1.0e-5),  // I3d1A_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-7.485067e-01, 1.0e-5), // I3d1A_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(-1.52037, 1.0e-4),      // I3d1A_T23B_3pt_phi_bar_3(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(-1.0117e+1, 1.0e-3),    // I3d1A_T23B_3pt_phi_bar_3(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(-2.112843e+01, 1.0e-3), // I3d1A_T23B_3pt_phi_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_3 */
-                    std::make_pair(3.089652e+01, 1.0e-3), // I3d1B_T23B_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(1.592706e+04, 1.0e+0), // I3d1B_T23B_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(3.089883e+01, 1.0e-3), // I3d1B_T23B_3pt_phi_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(1.592814e+04, 1.0e+0), // I3d1B_T23B_3pt_phi_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_3 */
-                    std::make_pair(3.652185e-02, 1.0e-6), // I3d1C_T23B_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(7.65377e-02, 1.0e-6),  // I3d1C_T23B_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(3.654620e-02, 1.0e-6), // I3d1C_T23B_3pt_phi_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(7.658874e-02, 1.0e-6), // I3d1C_T23B_3pt_phi_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_3 phi_bar_bar_3 */
-                    std::make_pair(2.674212e-04, 1.0e-8), // I3_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(3.562148e-03, 1.0e-7), // I3_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.783139e-03, 1.0e-7), // I3_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.375206e-02, 1.0e-6), // I3_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(2.676090e-04, 1.0e-8), // I3_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(3.564650e-03, 1.0e-7), // I3_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.784379e-03, 1.0e-7), // I3_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.376857e-02, 1.0e-6), // I3_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A phi_bar_bar_3 */
-                    std::make_pair(-2.214182e-03, 1.0e-7), // I3d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.94937e-02, 1.0e-6),  // I3d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(-2.80464e-03, 1.0e-7),  // I3d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(-3.735884e-02, 1.0e-6), // I3d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-2.215713e-03, 1.0e-7), // I3d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.95141e-02, 1.0e-6),  // I3d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(-2.806564e-03, 1.0e-7), // I3d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(-3.738445e-02, 1.0e-6), // I3d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_bar_3 */
-                    std::make_pair(2.771177e-01, 1.0e-5), // I3d1B_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(3.11615e+02, 1.0e-2),  // I3d1B_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(2.773175e-01, 1.0e-5), // I3d1B_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(3.118357e+02, 1.0e-2), // I3d1B_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I3d1C_T23B_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I3d1C_T23B_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4 phi_bar_bar_3 */
-                    std::make_pair(1.322058e-03, 1.0e-7), // I4_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.542153e-02, 1.0e-6), // I4_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.334673e-02, 1.0e-6), // I4_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(1.149012e-01, 1.0e-5), // I4_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(1.323126e-03, 1.0e-7), // I4_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(1.543272e-02, 1.0e-6), // I4_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.336000e-02, 1.0e-6), // I4_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(1.149917e-01, 1.0e-5), // I4_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_3 */
-                    std::make_pair(8.811878e-03, 1.0e-7), // I4d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.169305e-01, 1.0e-5), // I4d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.88774e-01, 1.0e-5),  // I4d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(1.658211, 1.0e-4),     // I4d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(8.818372e-03, 1.0e-7), // I4d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(1.170156e-01, 1.0e-5), // I4d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.889616e-01, 1.0e-5), // I4d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(1.659523, 1.0e-4),     // I4d1A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_3 */
-                    std::make_pair(1.12194, 1.0e-4),      // I4d1B_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(1.261606e+03, 1.0e-1), // I4d1B_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(1.122724, 1.0e-4),     // I4d1B_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(1.262472e+03, 1.0e-1), // I4d1B_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_T23B_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
                     std::make_pair(0.0, 1.0e-4), // I4d1C_T23B_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2A phi_bar_bar_3 */
-                    std::make_pair(-2.757665e-01, 1.0e-5), // I4d2A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.959724, 1.0e-4),     // I4d2A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(2.864517e-01, 1.0e-5),  // I4d2A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(3.581063, 1.0e-4),      // I4d2A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-2.760045e-01, 1.0e-5), // I4d2A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.9619, 1.0e-4),       // I4d2A_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(2.866709e-01, 1.0e-5),  // I4d2A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(3.583647, 1.0e-4),      // I4d2A_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d2B phi_bar_bar_3 */
-                    std::make_pair(-2.169206, 1.0e-4),    // I4d2B_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
-                    std::make_pair(2.142405e+04, 1.0e-0), // I4d2B_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
+                    std::make_pair(-2.170057, 1.0e-4),    // I4d2B_T23B_3pt_phi_bar_bar_3(sigma_0, 1.0, 5.0)
+                    std::make_pair(2.143903e+04, 1.0e-0), // I4d2B_T23B_3pt_phi_bar_bar_3(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_3 */
-                    std::make_pair(-1.71512e-01, 1.0e-5),  // I4d2C_T23B_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
-                    std::make_pair(-4.569205e-01, 1.0e-5), // I4d2C_T23B_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
+                    std::make_pair(-1.716272e-01, 1.0e-5), // I4d2C_T23B_3pt_phi_bar_bar_3(sigma_0, 0.1, 5.0)
+                    std::make_pair(-4.572274e-01, 1.0e-5), // I4d2C_T23B_3pt_phi_bar_bar_3(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_3 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_T23B_3pt_phi_bar_bar_3(sigma_0, 5.0)
@@ -2713,10 +2713,10 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(1.237008, 1.0e-4),     // I3_T23B_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A phi_bar_4 */
-                    std::make_pair(9.70337e-01, 1.0e-5), // I3d1A_T23B_3pt_phi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(5.792512, 1.0e-4),    // I3d1A_T23B_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(5.883923, 1.0e-4),    // I3d1A_T23B_3pt_phi_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(1.65659e+01, 1.0e-3), // I3d1A_T23B_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(9.703484e-01, 1.0e-5), // I3d1A_T23B_3pt_phi_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(5.792512, 1.0e-4),     // I3d1A_T23B_3pt_phi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(5.883923, 1.0e-4),     // I3d1A_T23B_3pt_phi_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(1.65659e+01, 1.0e-3),  // I3d1A_T23B_3pt_phi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B phi_bar_4 */
                     std::make_pair(2.21712e+01, 1.0e-3), // I3d1B_T23B_3pt_phi_bar_4(sigma_0, 1.0, 5.0)
@@ -2759,14 +2759,14 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(2.9167e+1, 1.0e-3),    // I4_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1A phi_bar_bar_4 */
-                    std::make_pair(-1.015084, 1.0e-4),    // I4d1A_T23B_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(-2.12286e-01, 1.0e-5), // I4d1A_T23B_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(1.10624e+02, 1.0e-2),  // I4d1A_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(3.20124e+02, 1.0e-2),  // I4d1A_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(-1.015084, 1.0e-4),     // I4d1A_T23B_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(-2.121144e-01, 1.0e-5), // I4d1A_T23B_3pt_phi_bar_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(1.10624e+02, 1.0e-2),   // I4d1A_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(3.20124e+02, 1.0e-2),   // I4d1A_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_4d1B phi_bar_bar_4 */
-                    std::make_pair(-4.232477e+01, 1.0e-3), // I4d1B_T23B_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-3.464933e+04, 1.0e+0), // I4d1B_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-4.232674e+01, 1.0e-3), // I4d1B_T23B_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-3.465048e+04, 1.0e+0), // I4d1B_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d1C phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d1C_T23B_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
@@ -2780,11 +2780,11 @@ class LCSRFormFactorsTest : public TestCase
 
                     /* I_4d2B phi_bar_bar_4 */
                     std::make_pair(9.511857e+02, 1.0e-2),  // I4d2B_T23B_3pt_phi_bar_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-3.347672e+05, 1.0e+1), // I4d2B_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-3.347849e+05, 1.0e+1), // I4d2B_T23B_3pt_phi_bar_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_4d2C phi_bar_bar_4 */
                     std::make_pair(-11.5178, 1.0e-3),  // I4d2C_T23B_3pt_phi_bar_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-30.68426, 1.0e-3), // I4d2C_T23B_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-30.68323, 1.0e-3), // I4d2C_T23B_3pt_phi_bar_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_4d2D phi_bar_bar_4 */
                     std::make_pair(0.0, 1.0e-4), // I4d2D_T23B_3pt_phi_bar_bar_4(sigma_0, 5.0)
@@ -2808,38 +2808,38 @@ class LCSRFormFactorsTest : public TestCase
                     std::make_pair(-9.139238, 1.0e-4),     // I3d1A_T23B_3pt_psi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B psi_bar_4 */
-                    std::make_pair(-5.942396, 1.0e-4),     // I3d1B_T23B_3pt_psi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(-7.109644e+02, 1.0e-2), // I3d1B_T23B_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(-5.943399, 1.0e-4),     // I3d1B_T23B_3pt_psi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(-7.110844e+02, 1.0e-2), // I3d1B_T23B_3pt_psi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C psi_bar_4 */
-                    std::make_pair(-2.46595e-01, 1.0e-5),  // I3d1C_T23B_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-1.033563e-01, 1.0e-5), // I3d1C_T23B_3pt_psi_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-2.465318e-01, 1.0e-5), // I3d1C_T23B_3pt_psi_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-1.033298e-01, 1.0e-5), // I3d1C_T23B_3pt_psi_bar_4(sigma_0, 0.5, 5.0)
 
                     /* I_2 chi_bar_4 */
                     std::make_pair(2.07632e-01, 1.0e-5),  // I2_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(4.85239e-02, 1.0e-6),  // I2_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(4.853014e-02, 1.0e-6), // I2_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(1.502059, 1.0e-4),     // I2_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(5.699796e-01, 1.0e-5), // I2_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(5.699896e-01, 1.0e-5), // I2_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3 chi_bar_4 */
-                    std::make_pair(8.322161e-01, 1.0e-5), // I3_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
-                    std::make_pair(1.774797e-01, 1.0e-5), // I3_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
-                    std::make_pair(6.0724, 1.0e-4),       // I3_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
-                    std::make_pair(2.280003, 1.0e-4),     // I3_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
+                    std::make_pair(8.321769e-01, 1.0e-5), // I3_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(1.774322e-01, 1.0e-5), // I3_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
+                    std::make_pair(6.072189, 1.0e-4),     // I3_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
+                    std::make_pair(2.279866, 1.0e-4),     // I3_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1A chi_bar_4 */
-                    std::make_pair(5.28352, 1.0e-4),      // I3d1A_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
+                    std::make_pair(5.28373, 1.0e-4),      // I3d1A_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.1, 5.0)
                     std::make_pair(2.046933e-01, 1.0e-5), // I3d1A_T23B_3pt_chi_bar_4(sigma_0, 1.0, 0.5, 5.0)
                     std::make_pair(8.315578e+01, 1.0e-3), // I3d1A_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.1, 5.0)
                     std::make_pair(3.174308e+01, 1.0e-3), // I3d1A_T23B_3pt_chi_bar_4(sigma_0, 3.0, 0.5, 5.0)
 
                     /* I_3d1B chi_bar_4 */
-                    std::make_pair(6.269821e+01, 1.0e-3), // I3d1B_T23B_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
-                    std::make_pair(7.501385e+03, 1.0e-1), // I3d1B_T23B_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
+                    std::make_pair(6.270231e+01, 1.0e-3), // I3d1B_T23B_3pt_chi_bar_4(sigma_0, 1.0, 5.0)
+                    std::make_pair(7.501876e+03, 1.0e-1), // I3d1B_T23B_3pt_chi_bar_4(sigma_0, 3.0, 5.0)
 
                     /* I_3d1C chi_bar_4 */
-                    std::make_pair(-1.797142, 1.0e-4), // I3d1C_T23B_3pt_chi_bar_4(sigma_0, 0.1, 5.0)
-                    std::make_pair(-0.75324, 1.0e-3),  // I3d1C_T23B_3pt_chi_bar_4(sigma_0, 0.5, 5.0)
+                    std::make_pair(-1.79743, 1.0e-4), // I3d1C_T23B_3pt_chi_bar_4(sigma_0, 0.1, 5.0)
+                    std::make_pair(-0.75324, 1.0e-3), // I3d1C_T23B_3pt_chi_bar_4(sigma_0, 0.5, 5.0)
 
                 };
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -3046,33 +3046,33 @@ class LCSRFormFactorsTest : public TestCase
 
                 std::shared_ptr<FormFactors<PToV>> ff = FormFactorFactory<PToV>::create("B->D^*::B-LCSR", p, o);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->v(-5.0), 0.869241, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->v(0.0), 1.018506, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->v(+5.0), 1.224378, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->v(-5.0), 0.869452, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->v(0.0), 1.018753, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->v(+5.0), 1.224672, eps);
 
                 TEST_CHECK_RELATIVE_ERROR(ff->a_0(-5.0), 0.731886, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_0(0.0), 0.870854, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_0(+5.0), 1.057637, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->a_1(-5.0), 0.768108, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_1(-5.0), 0.768193, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_1(0.0), 0.801444, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_1(+5.0), 0.837638, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->a_2(-5.0), 0.646269, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->a_2(0.0), 0.716086, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_2(-5.0), 0.646397, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_2(0.0), 0.716219, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_2(+5.0), 0.692013, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->t_1(-5.0), 0.741768, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_1(0.0), 0.86788, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_1(+5.0), 1.035828, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_1(-5.0), 0.741886, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_1(0.0), 0.868014, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_1(+5.0), 1.035979, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->t_2(-5.0), 0.850511, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_2(0.0), 0.86788, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_2(+5.0), 0.876962, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_2(-5.0), 0.850669, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_2(0.0), 0.868014, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_2(+5.0), 0.877055, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->t_3(-5.0), 0.425715, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_3(0.0), 0.468975, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_3(+5.0), 0.397688, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_3(-5.0), 0.425874, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_3(0.0), 0.469153, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_3(+5.0), 0.397781, eps);
             }
 
 
@@ -3190,11 +3190,11 @@ class LCSRFormFactorsTest : public TestCase
 
                 TEST_CHECK_RELATIVE_ERROR(ff->a_1(-5.0), 0.1735976, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_1(0.0), 0.189221, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->a_1(+5.0), 0.2080544, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_1(+5.0), 0.2080774, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->a_2(-5.0), 0.13085, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->a_2(0.0), 0.152528, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->a_2(+5.0), 0.176253, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_2(-5.0), 0.130864, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_2(0.0), 0.1525474, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_2(+5.0), 0.176282, eps);
 
                 TEST_CHECK_RELATIVE_ERROR(ff->t_1(-5.0), 0.1662925, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->t_1(0.0), 0.2071825, eps);
@@ -3206,7 +3206,7 @@ class LCSRFormFactorsTest : public TestCase
 
                 TEST_CHECK_RELATIVE_ERROR(ff->t_3(-5.0), 0.1077212, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->t_3(0.0), 0.1232793, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_3(+5.0), 0.1354965, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_3(+5.0), 0.1355135, eps);
             }
 
 
@@ -3248,33 +3248,33 @@ class LCSRFormFactorsTest : public TestCase
 
                 std::shared_ptr<FormFactors<PToV>> ff = FormFactorFactory<PToV>::create("B_s->D_s^*::B-LCSR", p, o);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->v(-5.0), 0.649059, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->v(0.0), 0.754049, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->v(+5.0), 0.862961, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->v(-5.0), 0.649235, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->v(0.0), 0.75426, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->v(+5.0), 0.86321, eps);
 
                 TEST_CHECK_RELATIVE_ERROR(ff->a_0(-5.0), 0.595501, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_0(0.0), 0.715335, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_0(+5.0), 0.869473, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->a_1(-5.0), 0.588607, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->a_1(0.0), 0.629032, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_1(-5.0), 0.588682, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_1(0.0), 0.629101, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_1(+5.0), 0.682359, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->a_2(-5.0), 0.469934, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->a_2(0.0), 0.517021, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_2(-5.0), 0.470025, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->a_2(0.0), 0.517111, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->a_2(+5.0), 0.480656, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->t_1(-5.0), 0.56718, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_1(0.0), 0.667546, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_1(+5.0), 0.790548, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_1(-5.0), 0.56728, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_1(0.0), 0.667665, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_1(+5.0), 0.790688, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->t_2(-5.0), 0.642347, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_2(0.0), 0.667546, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_2(+5.0), 0.694654, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_2(-5.0), 0.642479, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_2(0.0), 0.667665, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_2(+5.0), 0.694749, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(ff->t_3(-5.0), 0.276782, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_3(0.0), 0.283226, eps);
-                TEST_CHECK_RELATIVE_ERROR(ff->t_3(+5.0), 0.1499847, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_3(-5.0), 0.2768976, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_3(0.0), 0.283353, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff->t_3(+5.0), 0.1500203, eps);
             }
         }
 } kmo2006_form_factors_test;

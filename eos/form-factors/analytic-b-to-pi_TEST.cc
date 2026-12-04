@@ -80,19 +80,19 @@ class AnalyticFormFactorBToPiDKMMO2008Test : public TestCase
                     std::make_pair(-4.62757, eps),  // rho_1(s = 22.05, m_b = 4.16, mu = 4.16)
                     std::make_pair(+0.67764, eps),  // rho_1(s = 25.20, m_b = 4.16, mu = 4.16)
                     std::make_pair(0.22315, 1e-3),  // f_B
-                    std::make_pair(5.3305258, eps), // M_B for SVZ
+                    std::make_pair(5.3303921, eps), // M_B for SVZ
                     std::make_pair(1.00000, eps),   // rescale factor for f_+ at s =  0.0 GeV^2
-                    std::make_pair(1.0939602, eps), // rescale factor for f_+ at s = 10.0 GeV^2
+                    std::make_pair(1.0939273, eps), // rescale factor for f_+ at s = 10.0 GeV^2
                     std::make_pair(1.00000, eps),   // rescale factor for f_0 at s =  0.0 GeV^2
                     std::make_pair(1.1407346, eps), // rescale factor for f_0 at s = 10.0 GeV^2
                     std::make_pair(1.00000, eps),   // rescale factor for f_T at s =  0.0 GeV^2
-                    std::make_pair(1.0741594, eps), // rescale factor for f_T at s = 10.0 GeV^2
-                    std::make_pair(5.299388, eps),  // M_B for f_+ at s =  0.0 GeV^2
-                    std::make_pair(5.3189804, eps), // M_B for f_+ at s = 10.0 GeV^2
-                    std::make_pair(5.2993873, eps), // M_B for f_0 at s =  0.0 GeV^2
-                    std::make_pair(5.3573616, eps), // M_B for f_0 at s = 10.0 GeV^2
-                    std::make_pair(5.3005504, eps), // M_B for f_T at s =  0.0 GeV^2
-                    std::make_pair(5.3481567, eps), // M_B for f_T at s = 10.0 GeV^2
+                    std::make_pair(1.0740989, eps), // rescale factor for f_T at s = 10.0 GeV^2
+                    std::make_pair(5.2995098, eps), // M_B for f_+ at s =  0.0 GeV^2
+                    std::make_pair(5.3189951, eps), // M_B for f_+ at s = 10.0 GeV^2
+                    std::make_pair(5.299509, eps),  // M_B for f_0 at s =  0.0 GeV^2
+                    std::make_pair(5.3574237, eps), // M_B for f_0 at s = 10.0 GeV^2
+                    std::make_pair(5.300595, eps),  // M_B for f_T at s =  0.0 GeV^2
+                    std::make_pair(5.3480589, eps), // M_B for f_T at s = 10.0 GeV^2
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -144,7 +144,7 @@ class AnalyticFormFactorBToPiDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(0.0), 0.1593665, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(1.0), 0.1705658, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(5.0), 0.2302107, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(10.0), 0.362453, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(10.0), 0.3622947, eps);
 
                 // LO, tw3
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(-5.0), 0.1265178, eps);
@@ -152,7 +152,7 @@ class AnalyticFormFactorBToPiDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(0.0), 0.1750376, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(1.0), 0.1881084, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(5.0), 0.2586564, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(10.0), 0.422528, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(10.0), 0.422418, eps);
 
                 // LO, tw4
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw4(0.0), -0.0013, eps);
@@ -206,16 +206,16 @@ class AnalyticFormFactorBToPiDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(-1.0), 0.24101526293098, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(1e-5), 0.24673641533275, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(1.0), 0.25262453533567, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(5.0), 0.2788251366904, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(10.0), 0.3160804429974, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(5.0), 0.27871915962636, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(10.0), 0.31597065073868, 1. * eps);
 
                 // Ftil NLO, tw3
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(-10.0), -0.10771767419855, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(-1.0), -0.17829486842357, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(1e-5), -0.1919741092889, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(1.0), -0.20785758869993, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(5.0), -0.30492582960169, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(10.0), -0.6198206455887, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(1e-5), -0.19186153383631, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(1.0), -0.20773903915053, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(5.0), -0.30471390931613, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(10.0), -0.61923682539338, 1. * eps);
 
                 // f0 form factor @ mu = 3.0
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_0(-10.0), 0.2234, 10. * eps);
@@ -263,7 +263,7 @@ class AnalyticFormFactorBToPiDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(0.0), -0.0669482114943, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(1.0), -0.07444097600665, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(5.0), -0.1230475952896, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(10.0), -0.2910642280429, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(10.0), -0.29080855200007, 1. * eps);
 
                 // fT form factor @ mu = 3.0
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(-10.0), 0.17518051292768, 1. * eps);

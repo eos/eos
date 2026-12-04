@@ -121,11 +121,11 @@ class BToKstarGammaTest : public TestCase
 
                 const double eps = 1e-4;
 
-                TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), +5.41217e-05, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), +5.41558e-05, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::S_K^*gamma", p, Kinematics(), oo)->evaluate(), -3.96295e-02, eps);
+                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::S_K^*gamma", p, Kinematics(), oo)->evaluate(), -3.96159e-02, eps);
                 TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::C_K^*gamma", p, Kinematics(), oo)->evaluate(), 3.64319e-03, eps);
-                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::BR", p, Kinematics(), oo)->evaluate(), 5.43196e-05, eps);
+                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::BR", p, Kinematics(), oo)->evaluate(), 5.43538e-05, eps);
             }
 
             // Benchmark Point (CPV)
@@ -196,11 +196,11 @@ class BToKstarGammaTest : public TestCase
 
                 const double eps = 1e-4;
 
-                TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), +5.60808e-05, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), +5.61175e-05, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::S_K^*gamma", p, Kinematics(), oo)->evaluate(), +4.73910e-02, eps);
-                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::C_K^*gamma", p, Kinematics(), oo)->evaluate(), -4.10760e-01, eps);
-                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::BR", p, Kinematics(), oo)->evaluate(), 3.97522e-05, eps);
+                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::S_K^*gamma", p, Kinematics(), oo)->evaluate(), +4.73791e-02, eps);
+                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::C_K^*gamma", p, Kinematics(), oo)->evaluate(), -4.10875e-01, eps);
+                TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*gamma::BR", p, Kinematics(), oo)->evaluate(), 3.9775e-05, eps);
             }
         }
 } b_to_kstar_gamma_test;

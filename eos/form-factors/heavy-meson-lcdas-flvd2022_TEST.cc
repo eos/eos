@@ -104,7 +104,7 @@ class FLvD2022Test : public TestCase
                 Options    o;
 
                 p["B_u::mu_0@FLvD2022"]              = 1.0;
-                p["QCD::alpha_s(MZ)"]                = 0.11792594630565573; // reproduces the [BBJW:2018A] Table 1 coupling
+                p["QCD::alpha_s(MZ)"]                = 0.11787614652014768; // reproduces the [BBJW:2018A] Table 1 coupling
                 const double                mu       = 1.5;
                 const std::array<double, 3> omega_0  = { 0.20, 0.35, 0.50 };
                 const std::array<double, 3> expected = { 0.8436385005536671, 0.8852402260529723, 0.9128195337216359 };
