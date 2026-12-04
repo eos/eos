@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2020-2024 Danny van Dyk
+ * Copyright (c) 2020-2026 Danny van Dyk
  * Copyright (c) 2024 Matthew J. Kirk
  *
  * This file is part of the EOS project. EOS is free software;
@@ -150,8 +150,9 @@ namespace eos
         b[1] = 0.0;
         std::copy(_b_fp_I1.cbegin(), _b_fp_I1.cend(), b.begin() + 2);
 
+        // b[0] and b[1] vanish; skipping them avoids the complex pow(0, 0) = NaN for z0 = 0
         complex<double> sum = 0.0;
-        for (auto i = 0u; i < b.size(); i++)
+        for (auto i = 2u; i < b.size(); i++)
         {
             sum += b[i] * ((pow(-1, i) * i + pow(z0, i - 1)) * x_m1 - (pow(-1, i) + pow(z0, i - 1)) * xprime_m1);
         };
@@ -178,8 +179,9 @@ namespace eos
         b[1] = 0.0;
         std::copy(_b_fp_I1.cbegin(), _b_fp_I1.cend(), b.begin() + 2);
 
+        // b[0] and b[1] vanish; skipping them avoids the complex pow(0, 0) = NaN for z0 = 0
         complex<double> sum = 0.0;
-        for (auto i = 0u; i < b.size(); i++)
+        for (auto i = 2u; i < b.size(); i++)
         {
             sum += b[i] * (pow(-1, i) * i * x_m1 + (pow(-1, i + 1) + pow(z0, i)) * xprime_m1);
         };

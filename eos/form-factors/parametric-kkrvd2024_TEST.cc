@@ -125,5 +125,26 @@ class ParametricKKRvD2024Test : public TestCase
                     TEST_CHECK_NEARLY_EQUAL(ff.im_f_0(ir, +0.5, +0.1), ff.im_f_0(+0.5, +0.1), eps);
                 }
             }
+
+            // t0 = 0, for which z(0) = 0
+            {
+                Parameters p                        = Parameters::Defaults();
+                p["mass::pi^+"]                     = 0.13957;
+                p["0->pipi::t_0@KKRvD2024"]         = 0.0;
+                p["0->pipi::b_(+,1)^2@KKRvD2024"]   = -0.0182238;
+                p["0->pipi::b_(+,1)^3@KKRvD2024"]   = -0.0225337;
+                p["0->pipi::b_(+,1)^4@KKRvD2024"]   = -0.00731115;
+                p["0->pipi::b_(+,1)^5@KKRvD2024"]   = -0.00483614;
+                p["0->pipi::M_(+,1)@KKRvD2024"]     = 0.760895;
+                p["0->pipi::Gamma_(+,1)@KKRvD2024"] = 0.146155;
+
+                KKRvD2024FormFactors<VacuumToPiPi> ff(p, Options{});
+
+                TEST_CHECK(std::isfinite(ff.b_0()));
+                TEST_CHECK(std::isfinite(ff.b_1()));
+
+                TEST_CHECK_NEARLY_EQUAL(real(ff.f_p(0.0)), 1.0, eps);
+                TEST_CHECK_NEARLY_EQUAL(imag(ff.f_p(0.0)), 0.0, eps);
+            }
         }
 } parametric_KKRvD2024_test;
