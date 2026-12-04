@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010, 2011, 2012, 2013, 2014 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -26,6 +26,64 @@
 
 namespace eos
 {
+    namespace qcd_impl
+    {
+        /*
+         * RGE for a = alpha_s / pi with t = ln(mu^2 / mu_0^2), cf. [CKS:2000A], Eq. (1):
+         *
+         *   da/dt = beta(a) = -beta0 a^2 P(a),   P(a) = 1 + b1 a + b2 a^2 + b3 a^3.
+         *
+         * Its exact solution is t = int_{a_0}^{a} da' / beta(a'), which we solve for a by Newton's
+         * method, since d/da of the right-hand side is 1 / beta(a). Partial fractions give
+         *
+         *   1 / (a^2 P(a)) = 1 / a^2 - b1 / a + R(a),
+         *   R(a) = [(b1^2 - b2) + (b1 b2 - b3) a + b1 b3 a^2] / P(a),
+         *
+         * so the singular terms integrate in closed form, and R is regular for a > 0 below the
+         * Landau pole. We integrate R with an 8-point Gauss-Legendre rule, which is accurate to
+         * double precision for all values of a that occur in practice.
+         */
+        struct RunningCoupling
+        {
+                double beta0, b1, b2, b3;
+
+                inline double
+                polynomial(const double & a) const
+                {
+                    return 1.0 + a * (b1 + a * (b2 + a * b3));
+                }
+
+                inline double
+                beta(const double & a) const
+                {
+                    return -beta0 * a * a * polynomial(a);
+                }
+
+                inline double
+                remainder(const double & a) const
+                {
+                    return ((b1 * b1 - b2) + a * ((b1 * b2 - b3) + a * b1 * b3)) / polynomial(a);
+                }
+
+                double
+                integral(const double & a, const double & a_0) const
+                {
+                    static const std::array<double, 4> x{ 0.18343464249564980, 0.52553240991632899, 0.79666647741362674, 0.96028985649753623 };
+                    static const std::array<double, 4> w{ 0.36268378337836198, 0.31370664587788729, 0.22238103445337447, 0.10122853629037626 };
+
+                    const double center = 0.5 * (a + a_0), half_width = 0.5 * (a - a_0);
+
+                    double r = 0.0;
+                    for (unsigned i = 0; i < 4; ++i)
+                    {
+                        r += w[i] * (remainder(center - half_width * x[i]) + remainder(center + half_width * x[i]));
+                    }
+
+                    return (1.0 / a - 1.0 / a_0 + b1 * std::log(a / a_0) - half_width * r) / beta0;
+                }
+        };
+    } // namespace qcd_impl
+
     const double QCD::casimir_f = 4.0 / 3.0;
 
     /* 6 flavor QCD constants */
@@ -104,33 +162,40 @@ namespace eos
             throw InternalError("QCD::alpha_s: loop order " + stringify(loop_order) + " not yet implemented");
         }
 
-        double                a = alpha_s_0 / M_PI;
         std::array<double, 4> switches;
         std::generate(switches.begin(), switches.end(), [i = 0u, l = loop_order]() mutable { return (i++ < l) ? 1.0 : 0.0; });
 
         // Adjust for a different convention on beta function coefficients
-        double beta0 = beta[0] / 4.0;
-        double beta1 = switches[1] * beta[1] / 16.0;
-        double beta2 = switches[2] * beta[2] / 64.0;
-        double beta3 = switches[3] * beta[3] / 256.0;
-        double b1    = beta1 / beta0;
-        double b2    = beta2 / beta0;
-        double b3    = beta3 / beta0;
+        const double                    beta0 = beta[0] / 4.0;
+        const qcd_impl::RunningCoupling rc{ beta0, switches[1] * beta[1] / 16.0 / beta0, switches[2] * beta[2] / 64.0 / beta0, switches[3] * beta[3] / 256.0 / beta0 };
 
-        // cf. [CKS:2000A], Eq. (4), p. 3
-        double ln_lambda2 = 2.0 * log(mu_0)
-                            - (1.0 / a + b1 * log(a) + (b2 - b1 * b1) * a + (b3 / 2.0 - b1 * b2 + b1 * b1 * b1 / 2.0) * a * a) / beta0
-                            // Use C for MSbar definition
-                            - b1 / beta0 * log(beta0);
+        const double a_0 = alpha_s_0 / M_PI;
+        const double t   = 2.0 * std::log(mu / mu_0);
 
-        double L = 2.0 * log(mu) - ln_lambda2, lnL = log(L);
-        double denom = beta0 * L, denom2 = denom * denom, denom3 = denom2 * denom, denom4 = denom2 * denom2;
+        // start from the one-loop solution
+        if (1.0 + rc.beta0 * a_0 * t <= 0.0)
+        {
+            throw InternalError("QCD::alpha_s: Cannot run alpha_s across the Landau pole");
+        }
+        double a = a_0 / (1.0 + rc.beta0 * a_0 * t);
 
-        // cf. [CKS:2000A], Eq. (5), p. 3
-        double result = 1.0 / denom - b1 * lnL / denom2 + (b1 * b1 * (lnL * lnL - lnL - 1.0) + b2) / denom3
-                        + (b1 * b1 * b1 * (-1.0 * lnL * lnL * lnL + 5.0 / 2.0 * lnL * lnL + 2.0 * lnL - 0.5) - 3.0 * b1 * b2 * lnL + b3 / 2.0) / denom4;
+        for (unsigned i = 0; i < 50; ++i)
+        {
+            const double delta  = (rc.integral(a, a_0) - t) * rc.beta(a);
+            a                  -= delta;
 
-        return M_PI * result;
+            if (! (a > 0.0))
+            {
+                break;
+            }
+
+            if (std::abs(delta) < 1.0e-14 * a)
+            {
+                return M_PI * a;
+            }
+        }
+
+        throw InternalError("QCD::alpha_s: No perturbative solution for mu = " + stringify(mu));
     }
 
     double

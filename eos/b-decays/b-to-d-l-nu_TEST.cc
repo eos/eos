@@ -301,7 +301,7 @@ class BToDLeptonNeutrinoTest : public TestCase
                 {
                     BToPseudoscalarLeptonNeutrino d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.normalized_integrated_branching_ratio(0.011164, 11.62), 2615.77, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.normalized_integrated_branching_ratio(0.011164, 11.62), 2625.61, eps);
                     TEST_CHECK_RELATIVE_ERROR(d.integrated_a_fb_leptonic(0.011164, 11.62), -0.621944, eps);
 
                     auto k = Kinematics{

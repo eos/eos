@@ -60,7 +60,7 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
                 p["B->gamma::M^2@FLvD2022QCDF"]   = 1.25;
 
                 auto model = Model::make("SM"_ov, p, Options());
-                TEST_CHECK_NEARLY_EQUAL(model->m_b_pole(1), 4.8, 1e-6);
+                TEST_CHECK_NEARLY_EQUAL(model->m_b_pole(1), 4.79971586, 1e-6);
 
                 // Positional access into the diagnostics of AnalyticFormFactorPToGammaQCDF. The
                 // indices used below are, in the order in which diagnostics() emits them:
@@ -430,12 +430,12 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
 
                 // Complete twist-3--6 soft correction at E_gamma = 2 GeV. With the BBJW Table 1
                 // setup used throughout this block but EOS's threshold-crossing alpha_s and GMOR
-                // condensate, these values exceed the dashed curves in Fig. 6 by 31--36%.
+                // condensate, these values exceed the dashed curves in Fig. 6 by about 30%.
                 // BBJW instead use fixed-n_f=4 alpha_s(1 GeV)=0.348929 and a slightly smaller
                 // condensate. The deterministic result is pinned tightly and the test fails if the
                 // twist-5,6 term is removed.
                 for (const auto & [lambda_B, expected] : std::array<std::pair<double, double>, 3>{
-                         { { 0.20, +0.006630321674412021 }, { 0.35, +0.004272383522116230 }, { 0.50, +0.003003337577852400 } }
+                         { { 0.20, +0.006534348406056822 }, { 0.35, +0.004217541654484736 }, { 0.50, +0.002964948270510359 } }
                 })
                 {
                     p["B_u::omega_0@FLvD2022"] = lambda_B;
@@ -469,7 +469,7 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
                 p["B->gamma::M^2@FLvD2022QCDF"]   = 1.35;
                 p["decay-constant::B_u"]          = 0.129;
                 p["mass::B_u"]                    = 5.27929;
-                p["mass::b(MSbar)"]               = 4.45432371854873; // fix m_b_pole@1-loop to 4.8
+                p["mass::b(MSbar)"]               = 4.45470022069619; // fix m_b_pole@1-loop to 4.8
                 p["mass::rho^+"]                  = 0.7;
                 p["B::lambda_E^2"]                = 0.0625;
                 p["B::lambda_H^2"]                = 0.125;
@@ -500,12 +500,12 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
                     std::make_pair(10.4492075178413 + -10.4781709714967 + 6.58190087562423 + -8.92720937287174,
                                    1e-3), // L0_incomplete_effective(3.0, 8.0); numerical reference is imprecise
                     std::make_pair(0.101195623867872 + -0.188854545332271 + 0.334217768087141 + -0.315849218854024, 1e-6), // lapltr_effective_incomplete(3.0, 8.0, 4.0)
-                    std::make_pair(0.856077632552228, 1e-8),                                                               // C at Egamma=2.16
-                    std::make_pair(1.04437026215851, 1e-8),                                                                // K_inv at Egamma=2.16
-                    std::make_pair(0.948778129043308, 1e-8),                                                               // U at Egamma=2.16
-                    std::make_pair(0.303055287938432, 1e-8),                                                               // F_leading_power(2.16)
-                    std::make_pair(-0.0261633822, 1e-5),                                                                   // xi(2.16)
-                    std::make_pair(0.013380027478431 + 0.002539709, 1e-6), // delta_xi(2.16); the second term is Delta_xi^soft_(tw-5,6)
+                    std::make_pair(0.856367646637052, 1e-8),                                                               // C at Egamma=2.16
+                    std::make_pair(1.04426998271711, 1e-8),                                                                // K_inv at Egamma=2.16
+                    std::make_pair(0.954057447466067, 1e-8),                                                               // U at Egamma=2.16
+                    std::make_pair(0.304811347934801, 1e-8),                                                               // F_leading_power(2.16)
+                    std::make_pair(-0.0265728021, 1e-5),                                                                   // xi(2.16)
+                    std::make_pair(0.013380027478431 + 0.002494000, 1e-6), // delta_xi(2.16); the second term is Delta_xi^soft_(tw-5,6)
                     // Active contributions for the default options, i.e. lcda-model=FLvD2022 and
                     // contributions=all. That model defines phi_-^WW, so the twist-5,6 term is on;
                     // it does not parametrise the three-particle LCDAs that Xi_1 and Xi_2 need, so
@@ -531,20 +531,20 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
                 auto obs_F_V = Observable::make("B->gamma::F_V(E_gamma)", p, k, o);
                 auto obs_F_A = Observable::make("B->gamma::F_A(E_gamma)", p, k, o);
 
-                TEST_CHECK_NEARLY_EQUAL(ff.F_V(k["E_gamma"]), 0.292811641821400, 1e-8);
-                TEST_CHECK_NEARLY_EQUAL(obs_F_V->evaluate(), 0.292811641821400, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_V(k["E_gamma"]), 0.294112573416258, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(obs_F_V->evaluate(), 0.294112573416258, 1e-8);
 
-                TEST_CHECK_NEARLY_EQUAL(ff.F_A(k["E_gamma"]), 0.260972168867438, 1e-8);
-                TEST_CHECK_NEARLY_EQUAL(obs_F_A->evaluate(), 0.260972168867438, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_A(k["E_gamma"]), 0.262364518348107, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(obs_F_A->evaluate(), 0.262364518348107, 1e-8);
 
 
                 // Math integrity test: cross-check complete form factors against the corrected implementation
 
-                TEST_CHECK_NEARLY_EQUAL(ff.F_V(4.0), 0.154216592881089, 1e-8);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_V(12.0), 0.046511232564673, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_V(4.0), 0.155567689355495, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_V(12.0), 0.047212765454862, 1e-8);
 
-                TEST_CHECK_NEARLY_EQUAL(ff.F_A(4.0), 0.150371157254392, 1e-8);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_A(12.0), 0.048711476280875, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_A(4.0), 0.15174872504971, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_A(12.0), 0.049415860508848, 1e-8);
 
 
                 // The same generic coefficients under lcda-model=FLvD2022+profile, i.e. with the
@@ -562,8 +562,8 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
                                                                         { "lcda-model"_ok, "FLvD2022+profile"_ov }
                 });
 
-                TEST_CHECK_NEARLY_EQUAL(ff_profile.F_V(k["E_gamma"]), 0.295761908079351, 1e-8);
-                TEST_CHECK_NEARLY_EQUAL(ff_profile.F_A(k["E_gamma"]), 0.260663359999444, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff_profile.F_V(k["E_gamma"]), 0.297062878240627, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff_profile.F_A(k["E_gamma"]), 0.26205574804653, 1e-8);
 
                 // FLvD2022 itself is unchanged, and the entire difference is the twist-3,4 term.
                 AnalyticFormFactorPToGammaQCDF<BToGamma> ff_profile_tw_3_4(p,
@@ -592,7 +592,7 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
                 p["B->gamma::M^2@FLvD2022QCDF"]   = 1.35;
                 p["decay-constant::B_u"]          = 0.129;
                 p["mass::B_u"]                    = 5.27929;
-                p["mass::b(MSbar)"]               = 4.45432371854873; // fix m_b_pole@1-loop to 4.8
+                p["mass::b(MSbar)"]               = 4.45470022069619; // fix m_b_pole@1-loop to 4.8
                 p["mass::rho^+"]                  = 0.7;
                 p["B::lambda_E^2"]                = 0.0625;
                 p["B::lambda_H^2"]                = 0.125;
@@ -627,10 +627,10 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
                     std::make_pair(0.101195623867872 + -0.188854545332271 + 0.334217768087141 + -0.315849218854024, 1e-6), // lapltr_effective_incomplete(3.0, 8.0, 4.0)
                     std::make_pair(1.0, 1e-14),                            // C at Egamma=2.16: no O(alpha_s(mu_h1)) matching correction at LL
                     std::make_pair(1.0, 1e-14),                            // K_inv at Egamma=2.16: K = 1 identically at LL
-                    std::make_pair(0.968013353629127, 1e-8),               // U at Egamma=2.16
-                    std::make_pair(0.345608964545694, 1e-8),               // F_leading_power(2.16)
-                    std::make_pair(-0.0335807458, 1e-5),                   // xi(2.16)
-                    std::make_pair(0.013380027478431 + 0.002539709, 1e-6), // delta_xi(2.16); the second term is Delta_xi^soft_(tw-5,6); does not depend on "evolution-order"
+                    std::make_pair(0.972490060149351, 1e-8),               // U at Egamma=2.16
+                    std::make_pair(0.347207279175579, 1e-8),               // F_leading_power(2.16)
+                    std::make_pair(-0.0338808089, 1e-5),                   // xi(2.16)
+                    std::make_pair(0.013380027478431 + 0.002494000, 1e-6), // delta_xi(2.16); the second term is Delta_xi^soft_(tw-5,6); does not depend on "evolution-order"
                     // Active contributions; "contributions" is at its default "all" here, and the
                     // twist switches are off because this block uses the default lcda-model=FLvD2022.
                     std::make_pair(1.0, 1e-15), // switch_ht
@@ -652,11 +652,11 @@ class AnalyticFormFactorBToGammaQCDFTest : public TestCase
                 auto obs_F_V = Observable::make("B->gamma::F_V(E_gamma)", p, k, o);
                 auto obs_F_A = Observable::make("B->gamma::F_A(E_gamma)", p, k, o);
 
-                TEST_CHECK_NEARLY_EQUAL(ff.F_V(k["E_gamma"]), 0.327947957642603, 1e-8);
-                TEST_CHECK_NEARLY_EQUAL(obs_F_V->evaluate(), 0.327947957642603, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_V(k["E_gamma"]), 0.32920049779755, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(obs_F_V->evaluate(), 0.32920049779755, 1e-8);
 
-                TEST_CHECK_NEARLY_EQUAL(ff.F_A(k["E_gamma"]), 0.296108484688641, 1e-8);
-                TEST_CHECK_NEARLY_EQUAL(obs_F_A->evaluate(), 0.296108484688641, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_A(k["E_gamma"]), 0.297452442729399, 1e-8);
+                TEST_CHECK_NEARLY_EQUAL(obs_F_A->evaluate(), 0.297452442729399, 1e-8);
             }
         }
 } analytic_b_to_gamma_qcdf_test;

@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2021-2025 Danny van Dyk
+ * Copyright (c) 2021-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -68,11 +68,11 @@ class BToKDineutrinoTest : public TestCase
 
                 const double eps = 1e-4;
 
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.00, 8.00), 2.05845e-06, eps);
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(8.00, 16.00), 1.68211e-06, eps);
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(16.00, 22.90), 0.59978e-06, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.00, 8.00), 2.058797e-06, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(8.00, 16.00), 1.682385e-06, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(16.00, 22.90), 5.99877e-07, eps);
 
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.00, 22.90), 4.34034e-06, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.00, 22.90), 4.34106e-06, eps);
             }
         }
 } b_to_k_nu_nu_test;
