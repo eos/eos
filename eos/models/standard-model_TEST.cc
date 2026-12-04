@@ -124,6 +124,25 @@ class AlphaSTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(model.alpha_s(0.7), 0.77072201, eps);
             TEST_CHECK_NEARLY_EQUAL(model.alpha_s(0.6), 1.45699433, eps);
             TEST_CHECK_THROWS(InternalError, model.alpha_s(0.5));
+
+            // fixed number of flavors; agrees with alpha_s(mu) in the natural ranges
+            TEST_CHECK_EQUAL(model.alpha_s(200.0, 6), model.alpha_s(200.0));
+            TEST_CHECK_EQUAL(model.alpha_s(91.1876, 5), model.alpha_s(91.1876));
+            TEST_CHECK_EQUAL(model.alpha_s(3.0, 4), model.alpha_s(3.0));
+            TEST_CHECK_EQUAL(model.alpha_s(1.0, 3), model.alpha_s(1.0));
+
+            // fixed number of flavors outside the natural ranges; RunDec's AlphasExact, DecAsDownSI and DecAsUpOS, cf. [CKS:2000A]
+            TEST_CHECK_RELATIVE_ERROR(model.alpha_s(91.1876, 6), 0.1165637734708808, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.alpha_s(200.0, 5), 0.1052051159219368, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.alpha_s(1.0, 5), 0.4013994236192882, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.alpha_s(91.1876, 4), 0.1121873173436126, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.alpha_s(4.563, 4), 0.2170743122328519, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.alpha_s(1.0, 4), 0.4541393039430079, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.alpha_s(4.2, 3), 0.2136985469223733, 1e-8);
+            TEST_CHECK_RELATIVE_ERROR(model.alpha_s(1.5, 3), 0.3433055497766984, 1e-8);
+            TEST_CHECK_THROWS(InternalError, model.alpha_s(4.2, 2));
+            TEST_CHECK_THROWS(InternalError, model.alpha_s(4.2, 7));
+            TEST_CHECK_THROWS(InternalError, model.alpha_s(0.5, 4));
         }
 } sm_alpha_s_test;
 
