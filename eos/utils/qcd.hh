@@ -131,6 +131,21 @@ namespace eos
             static double m_q_kin(const double & m_q, const double & alpha_s, const double & mu, const BetaFunction & beta);
 
             /*!
+             * Calculate the b-quark mass in the kinetic scheme from its MSbar mass, including the effects of the charm-quark mass.
+             *
+             * Calculation according to [FSS:2020A], scheme B, up to O(alpha_s^3).
+             *
+             * @param m_b_msbar   b-quark mass in the MSbar scheme at the scale mu_s
+             * @param alpha_s_4   alpha_s with four active flavors at the scale mu_s
+             * @param mu_s        renormalization scale of the MSbar mass and of alpha_s
+             * @param m_c_msbar   c-quark mass in the MSbar scheme at the scale mu_c
+             * @param mu_c        renormalization scale of the charm-quark mass
+             * @param mu          Wilsonian cutoff of the kinetic scheme
+             */
+            static double m_b_kin_with_charm(const double & m_b_msbar, const double & alpha_s_4, const double & mu_s, const double & m_c_msbar, const double & mu_c,
+                                             const double & mu, unsigned int loop_order = 3);
+
+            /*!
              * The quadratic casimir operator for the fundamental representation of SU(3).
              */
             static const double casimir_f;
