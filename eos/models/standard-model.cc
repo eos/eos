@@ -273,6 +273,16 @@ namespace eos
     }
 
     double
+    SMComponent<components::QCD>::m_b_kin_with_charm(const double & mu_kin) const
+    {
+        static const double mu_c = 3.0;
+
+        const double m_b_MSbar = _m_b_MSbar__qcd();
+
+        return QCD::m_b_kin_with_charm(m_b_MSbar, this->alpha_s(m_b_MSbar, 4), m_b_MSbar, this->m_c_msbar(mu_c), mu_c, mu_kin);
+    }
+
+    double
     SMComponent<components::QCD>::m_b_msbar(const double & mu) const
     {
         double m_b_MSbar  = _m_b_MSbar__qcd();

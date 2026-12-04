@@ -278,6 +278,7 @@ BINDINGS_TESTS = {
     ('Model', 'ckm_ud'):                         (),
     ('Model', 'ckm_us'):                         (),
     ('Model', 'm_b_kin'):                        (1.0,),
+    ('Model', 'm_b_kin_with_charm'):             (1.0,),
     ('Model', 'm_b_msbar'):                      (4.2,),
     ('Model', 'm_b_pole'):                       (),
     ('Model', 'm_c_kin'):                        (1.0,),
