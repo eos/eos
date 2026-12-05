@@ -1349,13 +1349,13 @@ groups:
           max:      33.956283
           latex:    't_+^{B\to\eta}'
           comment:  '(mB + meta)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->eta::t0@SE' :
           central:  10.0
           min:      10.0
           max:      10.0
           latex:   't_0^{B\to\eta}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B->eta' for [BFW:2010A] parametrization
       'B->eta_prime::a^%1%_%2%@SE' :
           central:  0.
@@ -1372,13 +1372,13 @@ groups:
           max:      38.901666
           latex:    't_+^{B\to\eta^\prime}'
           comment:  '(mB + meta)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->eta_prime::t0@SE' :
           central:  10.0
           min:      10.0
           max:      10.0
           latex:   't_0^{B\to\eta^\prime}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B->K for [BFW:2010A] parametrization
       'B->K::a^%1%_%2%@SE' :
           central:  0.
@@ -1395,13 +1395,13 @@ groups:
           max:      33.304441
           latex:    't_+^{B\to K}'
           comment:  '(mB + mK)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->K::t0@SE' :
           central:  14.7
           min:      14.7
           max:      14.7
           latex:   't_0^{B\to K}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B->K for [G:2026A] parametrization
       'B->K::a^%1%_%2%@G2026' :
           central:  0.
@@ -1774,7 +1774,7 @@ groups:
           min:      14.7
           max:      14.7
           latex:   't_0^{B_s\to K}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B_s->K::tp@SE' :
           central:  34.346398
           min:      34.346398
@@ -3111,20 +3111,20 @@ groups:
           max:      34.880836
           latex:    't_+^{A, B\to K^*}'
           comment:  '(mB + mK + mpi)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->K^*::tp_v@SE' :
           central:  33.304441
           min:      33.304441
           max:      33.304441
           latex:    't_+^{V, B\to K^*}'
           comment:  '(mB + mK)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->K^*::t0@SE' :
           central:  11.5
           min:      11.5
           max:      11.5
           latex:    't_0^{B\to K^*}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B->K^* for [G:2026A] parametrization
       'B->K^*::a^%1%_%2%@G2026' :
           central:  0.
@@ -4585,20 +4585,20 @@ groups:
           max:      34.880836
           latex:    't_+^{A, B_s\to\phi}'
           comment:  '(mB + mK + mpi)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B_s->phi::tp_v@SE' :
           central:  33.304441
           min:      33.304441
           max:      33.304441
           latex:    't_+^{V, B_s\to\phi}'
           comment:  '(mB + mK)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B_s->phi::t0@SE' :
           central:  11.5
           min:      11.5
           max:      11.5
           latex:    't_0^{B_s\to\phi}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B_s->D_s^* inspired by [BSZ:2015A]
       'B_s->D_s^*::alpha^%1%_%2%@BSZ2015' :
           central:  0.0
@@ -6079,14 +6079,14 @@ groups:
           min:      5.56488
           max:      5.56488
           latex:    't_+^{D\to K^*}'
-          comment:  '(mB + mK)^2'
-          unit:     'GeV'
+          comment:  '(mD + mK)^2'
+          unit:     'GeV^2'
       'D->K::t0@SE' :
           central:  1.04
           min:      1.04
           max:      1.04
           latex:   't_0^{D\to K}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for D->K inspired by [BSZ:2015A]
       'D->K::alpha^%1%_%2%@BSZ2015' :
           central:  0.0
