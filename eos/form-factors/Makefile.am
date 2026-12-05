@@ -139,6 +139,7 @@ TESTS = \
 	parametric-kmpw2010_TEST \
 	parametric-se-b-to-k_TEST \
 	parametric-se-b-to-kstar_TEST \
+	parametric-se-d-to-pi_TEST \
 	parametric-se-lambdab-to-lambda_TEST \
 	parametric-se-lambdab-to-lambda1520_TEST \
 	parametric-sse-b-to-pi_TEST \
@@ -227,6 +228,8 @@ parametric_kmpw2010_TEST_SOURCES = parametric-kmpw2010_TEST.cc
 parametric_se_b_to_k_TEST_SOURCES = parametric-se-b-to-k_TEST.cc
 
 parametric_se_b_to_kstar_TEST_SOURCES = parametric-se-b-to-kstar_TEST.cc
+
+parametric_se_d_to_pi_TEST_SOURCES = parametric-se-d-to-pi_TEST.cc
 
 parametric_se_lambdab_to_lambda_TEST_SOURCES = parametric-se-lambdab-to-lambda_TEST.cc
 
