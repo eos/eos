@@ -1415,6 +1415,13 @@ DDS:2014A:
     id: oai:arXiv.org:1405.3719
   inspire-id: Duraisamy:2014sna
   title: Azimuthal $B \to D^{*} \tau^{-} \bar{\nu_\tau}$ angular distribution with tensor operators
+DGHHKvT:2025A:
+  authors: Du, M.-L. and Guo, F.-K. and Hanhart, C. and Herren, F. and Kubis, B. and van Tonder, R.
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2509.12133
+  inspire-id: Du:2025beb
+  title: Discovering the $D_0^*(2100)$ in B semileptonic decays
 DGHKM:2020A:
   authors: Du, Meng-Lin and Guo, Feng-Kun and Hanhart, Christoph and Kubis, Bastian and Meissner, Ulf-G.
   eprint:
@@ -1753,7 +1760,6 @@ G:2026A:
     archive: arXiv
     id: oai:arXiv.org:2605.26213
   inspire-id: Gubernari:2026sqc
-  journal: JHEP 10 (2026) 067
   title: Unitarity bounds and form factor predictions for $B$-meson decays
 GHM:2021A:
   authors: Golz, Marcel and Hiller, Gudrun and Magorsch, Tom
@@ -1874,6 +1880,13 @@ HFLAV:2024A:
     id: oai:arXiv.org:2411.18639
   inspire-id: HeavyFlavorAveragingGroupHFLAV:2024ctg
   title: Averages of $b$-hadron, $c$-hadron, and $\tau$-lepton properties as of 2023
+HKRvD:2023A:
+  authors: Hanhart, Christoph and K{\"u}rten, Stephan and Reboud, M{\'e}ril and van Dyk, Danny
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2312.00619
+  inspire-id: Hanhart:2023fud
+  title: Analysis of the ${\psi (3770)}$ resonance in line with unitarity and analyticity constraints
 HKvT:2025A:
   authors: Herren, F. and Kubis, B. and van Tonder, R.
   eprint:
