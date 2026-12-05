@@ -104,7 +104,7 @@ namespace eos
 
                                                            make_observable("D->pilnu::width",
                                                                            R"(\Gamma(D\to \pi\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::GeV(),
                                                                            &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "pi"_ov } }
@@ -112,7 +112,7 @@ namespace eos
 
                                                            make_observable("D->pilnu::P(q2_min,q2_max)",
                                                                            R"(P(D\to \pi\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::InverseGeV2(),
                                                                            &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "pi"_ov } }
@@ -159,7 +159,7 @@ namespace eos
 
                                                            make_observable("D->Klnu::width",
                                                                            R"(\Gamma(D\to K\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::GeV(),
                                                                            &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "K"_ov } }
@@ -167,7 +167,7 @@ namespace eos
 
                                                            make_observable("D->Klnu::P(q2_min,q2_max)",
                                                                            R"(P(D\to K\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::InverseGeV2(),
                                                                            &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "K"_ov } }
@@ -214,7 +214,7 @@ namespace eos
 
                                                            make_observable("D->etalnu::width",
                                                                            R"(\Gamma(D\to\eta\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::GeV(),
                                                                            &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{       { "P"_ok, "eta"_ov } }
@@ -222,7 +222,7 @@ namespace eos
 
                                                            make_observable("D->etalnu::P(q2_min,q2_max)",
                                                                            R"(P(D\to\eta\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::InverseGeV2(),
                                                                            &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{       { "P"_ok, "eta"_ov } }
@@ -262,7 +262,7 @@ namespace eos
 
                                                            make_observable("D->eta_primelnu::width",
                                                                            R"(\Gamma(D\to\eta'\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::GeV(),
                                                                            &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "eta_prime"_ov } }
@@ -270,7 +270,7 @@ namespace eos
 
                                                            make_observable("D->eta_primelnu::P(q2_min,q2_max)",
                                                                            R"(P(D\to\eta'\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::InverseGeV2(),
                                                                            &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "eta_prime"_ov } }
@@ -325,7 +325,7 @@ namespace eos
 
                                                            make_observable("D_s->Klnu::width",
                                                                            R"(\Gamma(D_s\to K\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::GeV(),
                                                                            &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "K"_ov }, { "q"_ok, "s"_ov } }
@@ -333,7 +333,7 @@ namespace eos
 
                                                            make_observable("D_s->Klnu::P(q2_min,q2_max)",
                                                                            R"(P(D_s\to K\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::InverseGeV2(),
                                                                            &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "K"_ov }, { "q"_ok, "s"_ov } }
