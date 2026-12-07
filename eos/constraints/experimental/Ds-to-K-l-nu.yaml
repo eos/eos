@@ -1,0 +1,37 @@
+# vim: set fdm=marker :
+
+##########
+# BESIII #
+##########
+# {{{
+# Shape from the produced yields; per-bin systematic uncertainties set to the 6% branching-ratio systematic, correlated as in the paper
+D_s^+->K^0e^+nu::normalizedwidth@BESIII:2024A:
+  type: 'MultivariateGaussian(Covariance)'
+  observables:  [ 'D_s->Klnu::P(q2_min,q2_max)', 'D_s->Klnu::P(q2_min,q2_max)' ]
+  kinematics:
+    - {q2_min: +5.0e-06, q2_max: +0.45}
+    - {q2_min: +0.45, q2_max: +0.9}
+  options:      [ {l: 'e'},                      {l: 'e'}                      ]
+  means:        [ +0.8847091605712296,           +0.6339254615116684           ]
+  covariance: [ [ +0.037763183448818634,         -0.030669434780370902         ],
+                [ -0.030669434780370902,         +0.052255801670792610         ]
+              ]
+  references: ['BESIII:2024A']
+
+D_s^+->K^0e^+nu::normalizedwidth@BESIII:2024B:
+  type: 'MultivariateGaussian(Covariance)'
+  observables:  [ 'D_s->Klnu::P(q2_min,q2_max)', 'D_s->Klnu::P(q2_min,q2_max)', 'D_s->Klnu::P(q2_min,q2_max)', 'D_s->Klnu::P(q2_min,q2_max)' ]
+  kinematics:
+    - {q2_min: +5.0e-06, q2_max: +0.35}
+    - {q2_min: +0.35, q2_max: +0.7}
+    - {q2_min: +0.7, q2_max: +1.05}
+    - {q2_min: +1.05, q2_max: +1.4}
+  options:      [ {l: 'e'},                      {l: 'e'},                      {l: 'e'},                      {l: 'e'}                      ]
+  means:        [ +0.7753161728584637,           +0.6030150753768845,           +0.5647284039243838,           +0.5120842306771956           ]
+  covariance: [ [ +0.0099717086644296000,        -0.0033558351690010564,        -0.0024374013757322713,        -0.0019127010470672960        ],
+                [ -0.0033558351690010572,        +0.0091286869868305520,        -0.0025608816102746850,        -0.0015142894564610725        ],
+                [ -0.0024374013757322717,        -0.0025608816102746846,        +0.0084297218342965720,        -0.0019914197454170847        ],
+                [ -0.0019127010470672960,        -0.0015142894564610720,        -0.0019914197454170843,        +0.0071853454199312565        ]
+              ]
+  references: ['BESIII:2024B']
+# }}}
