@@ -390,6 +390,30 @@ BESIII:2023C:
     id: oai:arXiv.org:2304.12159
   inspire-id: BESIII:2023zjq
   title: First Experimental Study of the Purely Leptonic Decay $D_s^{*+} \to e^+ \nu_e$
+BESIII:2024A:
+  authors: Ablikim, M. and others
+  collaboration: BESIII
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2406.01332
+  inspire-id: BESIII:2024mot
+  title: Measurements of the branching fractions of semileptonic $D^{+}_s$ decays via $e^+e^-\to D_s^{*+}D_s^{*-}$
+BESIII:2024B:
+  authors: Ablikim, M. and others
+  collaboration: BESIII
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2406.19190
+  inspire-id: BESIII:2024zft
+  title: Improved measurement of the semileptonic decay $D^+_{s}\to K^0 e^+\nu_e$
+BESIII:2024C:
+  authors: Ablikim, M. and others
+  collaboration: BESIII
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2410.13515
+  inspire-id: BESIII:2024mgg
+  title: Observation of a rare beta decay of the charmed baryon with a Graph Neural Network
 BESIII:2026A:
   authors: Ablikim, M. and others
   collaboration: BESIII
@@ -1251,6 +1275,14 @@ CLEO:2008A:
     id: oai:arXiv.org:0801.3418
   inspire-id: CLEO:2008ojp
   title: Measurement of Charm Production Cross Sections in $e^+ e^-$ Annihilation at Energies between 3.97 and 4.26 GeV
+CLEO:2009A:
+  authors: Besson, D. and others
+  collaboration: CLEO
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:0906.2983
+  inspire-id: CLEO:2009svp
+  title: Improved measurements of D meson semileptonic decays to pi and K mesons
 CLEO:2018A:
   authors: Xiao, T. and Dobbs, S. and Tomaradze, A. and Seth, Kamal K. and Bonvicini, G.
   collaboration: CLEO
