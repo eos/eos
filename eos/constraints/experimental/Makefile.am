@@ -36,6 +36,7 @@ CONSTRAINTS_FILES = \
 	K-to-pi-l-nu.yaml \
 	Lb-to-L-ll.yaml \
 	Lc-to-L-l-nu.yaml \
+	Lc-to-N-l-nu.yaml \
 	miscellaneous.yaml \
 	tau-to-K-nu.yaml \
 	tau-to-pi-pi-nu.yaml \
