@@ -1,0 +1,16 @@
+# vim: set fdm=marker :
+
+##########
+# BESIII #
+##########
+# {{{
+Lambda_c->ne^+nu::BR[0.0,q2max]@BESIII:2024C:
+  type: 'Gaussian'
+  observable: 'Lambda_c->Neutronlnu::BR'
+  kinematics: {q2_min: +5.0e-05, q2_max: +1.81}
+  options: {l: 'e'}
+  mean: +3.57e-03
+  sigma-stat: {hi: +3.4e-04, lo: +3.4e-04}
+  sigma-sys: {hi: +1.4e-04, lo: +1.4e-04}
+  references: ['BESIII:2024C']
+# }}}
