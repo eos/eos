@@ -63,14 +63,15 @@ namespace eos
     */
 
     // Two-body channel in the partial wave l_
-    template <unsigned nchannels_, unsigned nresonances_, unsigned l_> struct PartialWaveChannel : public KMatrix<nchannels_, nresonances_>::Channel
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_, unsigned l_>
+    struct PartialWaveChannel : public KMatrix<nchannels_, nresonances_, npvectors_>::Channel
     {
             PartialWaveChannel(std::string name, Parameter m1, Parameter m2, Parameter q0, std::array<Parameter, nresonances_> g0s) :
-                KMatrix<nchannels_, nresonances_>::Channel(name, m1, m2, l_, q0, g0s)
+                KMatrix<nchannels_, nresonances_, npvectors_>::Channel(name, m1, m2, l_, q0, g0s)
             {
             }
 
-            using KMatrix<nchannels_, nresonances_>::Channel::_q0;
+            using KMatrix<nchannels_, nresonances_, npvectors_>::Channel::_q0;
 
             complex<double>
             rho(const complex<double> & s)
@@ -134,25 +135,33 @@ namespace eos
     };
 
     // e^+e^- channel
-    template <unsigned nchannels_, unsigned nresonances_> using EEChannel = PartialWaveChannel<nchannels_, nresonances_, 0>;
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> using EEChannel = PartialWaveChannel<nchannels_, nresonances_, npvectors_, 0>;
 
     // Effective channel
-    template <unsigned nchannels_, unsigned nresonances_> using EffChannel = PartialWaveChannel<nchannels_, nresonances_, 1>;
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> using EffChannel = PartialWaveChannel<nchannels_, nresonances_, npvectors_, 1>;
 
     // V -> PP channel
-    template <unsigned nchannels_, unsigned nresonances_> using PWavePPChannel = PartialWaveChannel<nchannels_, nresonances_, 1>;
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> using PWavePPChannel = PartialWaveChannel<nchannels_, nresonances_, npvectors_, 1>;
 
     // V -> VP channel, e.g. D^* Dbar + h.c.
-    template <unsigned nchannels_, unsigned nresonances_> using PWaveVPChannel = PartialWaveChannel<nchannels_, nresonances_, 1>;
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> using PWaveVPChannel = PartialWaveChannel<nchannels_, nresonances_, npvectors_, 1>;
 
     // V -> VV channels in the P and F waves
-    template <unsigned nchannels_, unsigned nresonances_> using PWaveVVChannel = PartialWaveChannel<nchannels_, nresonances_, 1>;
-    template <unsigned nchannels_, unsigned nresonances_> using FWaveVVChannel = PartialWaveChannel<nchannels_, nresonances_, 3>;
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> using PWaveVVChannel = PartialWaveChannel<nchannels_, nresonances_, npvectors_, 1>;
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> using FWaveVVChannel = PartialWaveChannel<nchannels_, nresonances_, npvectors_, 3>;
 
-    template <unsigned nchannels_, unsigned nresonances_> struct CharmoniumResonance : public KMatrix<nchannels_, nresonances_>::Resonance
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> struct CharmoniumResonance : public KMatrix<nchannels_, nresonances_, npvectors_>::Resonance
     {
             CharmoniumResonance(std::string name, Parameter m) :
-                KMatrix<nchannels_, nresonances_>::Resonance(name, m)
+                KMatrix<nchannels_, nresonances_, npvectors_>::Resonance(name, m)
+            {
+            }
+    };
+
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> struct EEPVector : public KMatrix<nchannels_, nresonances_, npvectors_>::PVector
+    {
+            EEPVector(std::string name, std::array<Parameter, nresonances_> alpha0s) :
+                KMatrix<nchannels_, nresonances_, npvectors_>::PVector(name, alpha0s)
             {
             }
     };
@@ -162,14 +171,15 @@ namespace eos
         public:
             static const long unsigned nchannels   = 18;
             static const long unsigned nresonances = 5;
+            static const long unsigned npvectors   = 0;
 
             struct IntermediateResult : public CacheableObservable::IntermediateResult
             {
-                    std::shared_ptr<KMatrix<nchannels, nresonances>> K;
+                    std::shared_ptr<KMatrix<nchannels, nresonances, npvectors>> K;
                     // Amplitude on the first RS
-                    std::array<complex<double>, nchannels>           tmatrix_row_0;
+                    std::array<complex<double>, nchannels>                      tmatrix_row_0;
                     // Amplitude on the second RS
-                    std::array<complex<double>, nchannels>           tmatrix2_row_0;
+                    std::array<complex<double>, nchannels>                      tmatrix2_row_0;
 
                     complex<double> E;
                     complex<double> s;

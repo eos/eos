@@ -106,8 +106,14 @@ namespace eos
             // Channels barrier factors scales
             std::array<UsedParameter, EEToCCBar::nchannels> q;
 
+            // Production Channel-Resonance couplings
+            std::array<std::array<UsedParameter, EEToCCBar::npvectors>, EEToCCBar::nresonances> alpha0;
+
             // Non resonant contributions to the K matrix
             std::array<std::array<UsedParameter, EEToCCBar::nchannels>, EEToCCBar::nchannels> bkgcst;
+
+            // Non resonant contributions to the P vectors
+            std::array<std::array<UsedParameter, EEToCCBar::nchannels>, EEToCCBar::npvectors> bkgcstpvec;
 
             // R_uds
             UsedParameter Rconstant;
@@ -115,7 +121,7 @@ namespace eos
             // Normalization of the exclusive channels
             UsedParameter exclusive_norm;
 
-            std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances>> K;
+            std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>> K;
 
             using IntermediateResult = EEToCCBar::IntermediateResult;
             IntermediateResult _intermediate_result;
@@ -298,6 +304,7 @@ namespace eos
                 g0(_g0_matrix(p, u, std::make_index_sequence<EEToCCBar::nresonances>(), std::make_index_sequence<EEToCCBar::nchannels>())),
                 q(_channel_effective_momentum(p, u, std::make_index_sequence<EEToCCBar::nchannels>())),
                 bkgcst(_c_matrix(p, u, std::make_index_sequence<EEToCCBar::nchannels>(), std::make_index_sequence<EEToCCBar::nchannels>())),
+                bkgcstpvec({}),
                 Rconstant(p["ee->ccbar::Rconstant"], u),
                 exclusive_norm(p["ee->ccbar::exclusive_norm"], u)
             {
@@ -308,19 +315,19 @@ namespace eos
                                                              "The option 'assume-isospin' is ignored; use 'assume-symmetry=isospin' or 'assume-symmetry=su3f' instead");
                 }
 
-                std::array<std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances>::Resonance>, EEToCCBar::nresonances> resonance_array;
+                std::array<std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>::Resonance>, EEToCCBar::nresonances> resonance_array;
                 for (unsigned i = 0; i < EEToCCBar::nresonances; i++)
                 {
-                    resonance_array[i] = std::make_shared<CharmoniumResonance<EEToCCBar::nchannels, EEToCCBar::nresonances>>(resonance_names[i], m[i]);
+                    resonance_array[i] = std::make_shared<CharmoniumResonance<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(resonance_names[i], m[i]);
                 }
 
-                std::array<std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances>::Channel>, EEToCCBar::nchannels> channel_array;
+                std::array<std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>::Channel>, EEToCCBar::nchannels> channel_array;
                 for (unsigned i = 0; i < EEToCCBar::nchannels; i++)
                 {
                     switch (Channels(i))
                     {
                         case ee:
-                            channel_array[i] = std::make_shared<EEChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<EEChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_e,
                                     m_e,
@@ -332,7 +339,7 @@ namespace eos
                         case eff3770:
                         case eff4040:
                         case eff4160:
-                            channel_array[i] = std::make_shared<EffChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<EffChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_eff,
                                     m_eff,
@@ -340,7 +347,7 @@ namespace eos
                                     _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
                             break;
                         case D0Dbar0:
-                            channel_array[i] = std::make_shared<PWavePPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<PWavePPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_D0,
                                     m_D0,
@@ -348,7 +355,7 @@ namespace eos
                                     _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
                             break;
                         case DpDm:
-                            channel_array[i] = std::make_shared<PWavePPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<PWavePPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Dp,
                                     m_Dp,
@@ -356,7 +363,7 @@ namespace eos
                                     _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
                             break;
                         case Dst0D0bar:
-                            channel_array[i] = std::make_shared<PWaveVPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<PWaveVPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Dst0,
                                     m_D0,
@@ -364,7 +371,7 @@ namespace eos
                                     _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
                             break;
                         case DstpDm:
-                            channel_array[i] = std::make_shared<PWaveVPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<PWaveVPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Dstp,
                                     m_Dp,
@@ -372,7 +379,7 @@ namespace eos
                                     _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
                             break;
                         case DsDs:
-                            channel_array[i] = std::make_shared<PWavePPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<PWavePPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Ds,
                                     m_Ds,
@@ -381,7 +388,7 @@ namespace eos
                             break;
                         case Dst0Dst0bar1P1:
                         case Dst0Dst0bar5P1:
-                            channel_array[i] = std::make_shared<PWaveVVChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<PWaveVVChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Dst0,
                                     m_Dst0,
@@ -389,7 +396,7 @@ namespace eos
                                     _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
                             break;
                         case Dst0Dst0bar5F1:
-                            channel_array[i] = std::make_shared<FWaveVVChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<FWaveVVChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Dst0,
                                     m_Dst0,
@@ -398,7 +405,7 @@ namespace eos
                             break;
                         case DstpDstm1P1:
                         case DstpDstm5P1:
-                            channel_array[i] = std::make_shared<PWaveVVChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<PWaveVVChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Dstp,
                                     m_Dstp,
@@ -406,7 +413,7 @@ namespace eos
                                     _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
                             break;
                         case DstpDstm5F1:
-                            channel_array[i] = std::make_shared<FWaveVVChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<FWaveVVChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Dstp,
                                     m_Dstp,
@@ -414,7 +421,7 @@ namespace eos
                                     _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
                             break;
                         case DstsDs:
-                            channel_array[i] = std::make_shared<PWaveVPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances>>(
+                            channel_array[i] = std::make_shared<PWaveVPChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                                     channel_names[i],
                                     m_Dsts,
                                     m_Ds,
@@ -426,11 +433,20 @@ namespace eos
                     }
                 }
 
-                K = std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances>>(new KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances>(
-                        channel_array,
-                        resonance_array,
-                        _get_bkgcst_matrix(std::make_index_sequence<EEToCCBar::nchannels>(), std::make_index_sequence<EEToCCBar::nchannels>()),
-                        "e^+e^-->ccbar"));
+                std::array<std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>::PVector>, EEToCCBar::npvectors> pvector_array;
+                // for (unsigned i = 0; i < EEToCCBar::npvectors; i++)
+                // {
+                //     pvector_array[i] = std::make_shared<pvector<EEToCCBar::nchannels, EEToCCBar::nresonances>>(resonance_names[i], m[i]);
+                // }
+
+                K = std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
+                        new KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>(
+                                channel_array,
+                                resonance_array,
+                                pvector_array,
+                                _get_bkgcst_matrix(std::make_index_sequence<EEToCCBar::nchannels>(), std::make_index_sequence<EEToCCBar::nchannels>()),
+                                {},
+                                "e^+e^-->ccbar"));
             }
 
             const IntermediateResult *

@@ -2,6 +2,7 @@
  * Copyright (c) 2019 Stephan Kürten
  * Copyright (c) 2019-2026 Danny van Dyk
  * Copyright (c) 2021-2023 Méril Reboud
+ * Copyright (c) 2026 Simon Mutke
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -37,16 +38,19 @@
 
 namespace eos
 {
-    template <unsigned nchannels_, unsigned nresonances_> class KMatrix
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> class KMatrix
     {
         public:
             struct Channel;
             struct Resonance;
+            struct PVector;
 
             std::array<std::shared_ptr<KMatrix::Channel>, nchannels_>     _channels;
             std::array<std::shared_ptr<KMatrix::Resonance>, nresonances_> _resonances;
+            std::array<std::shared_ptr<KMatrix::PVector>, npvectors_>     _pvectors;
             // The non-resonant contribution is described with a set of constants
             std::array<std::array<Parameter, nchannels_>, nchannels_>     _bkgcst;
+            std::array<std::array<Parameter, nchannels_>, npvectors_>     _bkgcstpvec;
 
             const std::string & _prefix;
 
@@ -56,15 +60,20 @@ namespace eos
             // That is defined as T = (1-i*rho*K)^(-1)*K
             gsl_matrix_complex * _That;
 
+            // Phat contains the P-vector entries
+            gsl_vector_complex * _Phat;
+            // Ahat is defined as A = (1-i*rho*K)^(-1)*P
+            gsl_vector_complex * _Ahat;
+
             // Two temporary matrices and a permutation are needed to evaluate That
             gsl_matrix_complex * _tmp_1;
             gsl_matrix_complex * _tmp_2;
-            gsl_matrix_complex * _tmp_3;
             gsl_permutation *    _perm;
 
             // Constructor
             KMatrix(std::array<std::shared_ptr<KMatrix::Channel>, nchannels_> channels, std::array<std::shared_ptr<KMatrix::Resonance>, nresonances_> resonances,
-                    std::array<std::array<Parameter, nchannels_>, nchannels_> bkgcst, const std::string & prefix);
+                    std::array<std::shared_ptr<KMatrix::PVector>, npvectors_> pvectors, std::array<std::array<Parameter, nchannels_>, nchannels_> bkgcst,
+                    std::array<std::array<Parameter, nchannels_>, npvectors_> bkgcstpvec, const std::string & prefix);
 
             // Destructor
             ~KMatrix();
@@ -78,6 +87,11 @@ namespace eos
             // on the second Riemann sheet
             std::array<complex<double>, nchannels_> tmatrix_row(unsigned rowindex, const complex<double> s, RiemannSheet<nchannels_> second_sheet = {}) const;
 
+            // Return the production amplitude corresponding to a P-vector on the first Riemann sheet, i.e. A = n * (1 - i * K * rho * n * n)^(-1) * P
+            // pvecindex corresponds to the production channel
+            // For each channel, second_sheet determines the Riemann sheet. If the i-th entry is set to true, the value of the i-th channel's Chew-Mandelstam function is calculated
+            // on the second Riemann sheet
+            std::array<complex<double>, nchannels_> prod_ampl(unsigned pvecindex, const complex<double> s, RiemannSheet<nchannels_> second_sheet = {}) const;
 
             // Return the K matrix partial and total widths of a resonance.
             // Note that these widths do not necessarily correspond to the experimental ones.
@@ -89,7 +103,7 @@ namespace eos
             double spectral_function(unsigned resonance, const double & s) const;
     };
 
-    template <unsigned nchannels_, unsigned nresonances_> struct KMatrix<nchannels_, nresonances_>::Channel
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> struct KMatrix<nchannels_, nresonances_, npvectors_>::Channel
     {
             std::string _name;
             // Masses of the two final state particles
@@ -130,7 +144,7 @@ namespace eos
             virtual complex<double> chew_mandelstam_disc(const complex<double> & s) = 0;
     };
 
-    template <unsigned nchannels_, unsigned nresonances_> struct KMatrix<nchannels_, nresonances_>::Resonance
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> struct KMatrix<nchannels_, nresonances_, npvectors_>::Resonance
     {
             std::string _name;
 
@@ -145,6 +159,19 @@ namespace eos
                 {
                     throw InternalError("Mass of resonance '" + _name + "' must be positive");
                 }
+            }
+    };
+
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_> struct KMatrix<nchannels_, nresonances_, npvectors_>::PVector
+    {
+            std::string _name;
+
+            std::array<Parameter, nresonances_> _alpha0s;
+
+            PVector(std::string name, std::array<Parameter, nresonances_> alpha0s) :
+                _name(name),
+                _alpha0s(alpha0s)
+            {
             }
     };
 

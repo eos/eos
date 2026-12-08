@@ -75,8 +75,8 @@ class eetoccbarTest : public TestCase
                 p["mass::D^+"]       = 1.86965;
 
                 // Build K Matrix
-                auto psi2S   = std::make_shared<CharmoniumResonance<3, 2>>("psi2S", p["mass::psi(2S)"]);
-                auto psi3770 = std::make_shared<CharmoniumResonance<3, 2>>("psi3770", p["mass::psi(3770)"]);
+                auto psi2S   = std::make_shared<CharmoniumResonance<3, 2, 0>>("psi2S", p["mass::psi(2S)"]);
+                auto psi3770 = std::make_shared<CharmoniumResonance<3, 2, 0>>("psi3770", p["mass::psi(3770)"]);
 
                 std::array<std::array<Parameter, 3>, 3> bkgcst{
                     p["ee->ccbar::c(e^+e^-,e^+e^-)"],    p["ee->ccbar::c(e^+e^-,D^0Dbar^0)"],    p["ee->ccbar::c(e^+e^-,D^+D^-)"],
@@ -94,11 +94,11 @@ class eetoccbarTest : public TestCase
                     { p["ee->ccbar::g0(psi(2S),D^+D^-)"], p["ee->ccbar::g0(psi(3770),D^+D^-)"] }
                 };
 
-                auto ee      = std::make_shared<EEChannel<3, 2>>("ee", p["mass::e"], p["mass::e"], p["ee->ccbar::q_0"], ee_g0s);
-                auto D0Dbar0 = std::make_shared<PWavePPChannel<3, 2>>("D0Dbar0", p["mass::D^0"], p["mass::D^0"], p["ee->ccbar::q_0"], D0Dbar0_g0s);
-                auto DpDm    = std::make_shared<PWavePPChannel<3, 2>>("DpDm", p["mass::D^+"], p["mass::D^+"], p["ee->ccbar::q_0"], DpDm_g0s);
+                auto ee      = std::make_shared<EEChannel<3, 2, 0>>("ee", p["mass::e"], p["mass::e"], p["ee->ccbar::q_0"], ee_g0s);
+                auto D0Dbar0 = std::make_shared<PWavePPChannel<3, 2, 0>>("D0Dbar0", p["mass::D^0"], p["mass::D^0"], p["ee->ccbar::q_0"], D0Dbar0_g0s);
+                auto DpDm    = std::make_shared<PWavePPChannel<3, 2, 0>>("DpDm", p["mass::D^+"], p["mass::D^+"], p["ee->ccbar::q_0"], DpDm_g0s);
 
-                KMatrix<3, 2> KMatrix32({ ee, D0Dbar0, DpDm }, { psi2S, psi3770 }, bkgcst, "ee->ccbar");
+                KMatrix<3, 2, 0> KMatrix32({ ee, D0Dbar0, DpDm }, { psi2S, psi3770 }, {}, bkgcst, {}, "ee->ccbar");
 
                 TEST_CHECK_RELATIVE_ERROR(std::abs(ee->rho(20)), 0.0198944, eps);
                 TEST_CHECK_RELATIVE_ERROR(std::abs(DpDm->rho(20)), 0.0109126, eps);
@@ -169,8 +169,8 @@ class eetoccbarTest : public TestCase
                 p["mass::D^+"]     = 1.86965;
 
                 // Build K Matrix
-                auto psi2S   = std::make_shared<CharmoniumResonance<5, 2>>("psi2S", p["mass::psi(2S)"]);
-                auto psi3770 = std::make_shared<CharmoniumResonance<5, 2>>("psi3770", p["mass::psi(3770)"]);
+                auto psi2S   = std::make_shared<CharmoniumResonance<5, 2, 0>>("psi2S", p["mass::psi(2S)"]);
+                auto psi3770 = std::make_shared<CharmoniumResonance<5, 2, 0>>("psi3770", p["mass::psi(3770)"]);
 
                 std::array<std::array<Parameter, 5>, 5> bkgcst{
                     p["ee->ccbar::c(e^+e^-,e^+e^-)"],       p["ee->ccbar::c(e^+e^-,D^0Dbar^0)"],    p["ee->ccbar::c(e^+e^-,D^+D^-)"],       p["ee->ccbar::c(e^+e^-,eff(2S))"],
@@ -198,13 +198,13 @@ class eetoccbarTest : public TestCase
                     { p["ee->ccbar::g0(psi(2S),eff(3770))"], p["ee->ccbar::g0(psi(3770),eff(3770))"] }
                 };
 
-                auto ee      = std::make_shared<EEChannel<5, 2>>("ee", p["mass::e"], p["mass::e"], p["ee->ccbar::q_0"], ee_g0s);
-                auto D0Dbar0 = std::make_shared<PWavePPChannel<5, 2>>("D0Dbar0", p["mass::D^0"], p["mass::D^0"], p["ee->ccbar::q_0"], D0Dbar0_g0s);
-                auto DpDm    = std::make_shared<PWavePPChannel<5, 2>>("DpDm", p["mass::D^+"], p["mass::D^+"], p["ee->ccbar::q_0"], DpDm_g0s);
-                auto eff2S   = std::make_shared<EffChannel<5, 2>>("eff(2S)", p["ee->ccbar::effective_mass"], p["ee->ccbar::effective_mass"], p["ee->ccbar::q_0"], eff2S_g0s);
-                auto eff3770 = std::make_shared<EffChannel<5, 2>>("eff(3770)", p["ee->ccbar::effective_mass"], p["ee->ccbar::effective_mass"], p["ee->ccbar::q_0"], eff3770_g0s);
+                auto ee      = std::make_shared<EEChannel<5, 2, 0>>("ee", p["mass::e"], p["mass::e"], p["ee->ccbar::q_0"], ee_g0s);
+                auto D0Dbar0 = std::make_shared<PWavePPChannel<5, 2, 0>>("D0Dbar0", p["mass::D^0"], p["mass::D^0"], p["ee->ccbar::q_0"], D0Dbar0_g0s);
+                auto DpDm    = std::make_shared<PWavePPChannel<5, 2, 0>>("DpDm", p["mass::D^+"], p["mass::D^+"], p["ee->ccbar::q_0"], DpDm_g0s);
+                auto eff2S   = std::make_shared<EffChannel<5, 2, 0>>("eff(2S)", p["ee->ccbar::effective_mass"], p["ee->ccbar::effective_mass"], p["ee->ccbar::q_0"], eff2S_g0s);
+                auto eff3770 = std::make_shared<EffChannel<5, 2, 0>>("eff(3770)", p["ee->ccbar::effective_mass"], p["ee->ccbar::effective_mass"], p["ee->ccbar::q_0"], eff3770_g0s);
 
-                KMatrix<5, 2> KMatrix32({ ee, D0Dbar0, DpDm, eff2S, eff3770 }, { psi2S, psi3770 }, bkgcst, "ee->ccbar");
+                KMatrix<5, 2, 0> KMatrix32({ ee, D0Dbar0, DpDm, eff2S, eff3770 }, { psi2S, psi3770 }, {}, bkgcst, {}, "ee->ccbar");
 
                 auto tMatrix32s0 = KMatrix32.tmatrix_row(0, 0.0001);
                 auto tMatrix32s1 = KMatrix32.tmatrix_row(0, 13.94);
@@ -320,8 +320,8 @@ class eetoccbarTest : public TestCase
                 p["mass::D_u^*"]     = 2.00685;
                 p["mass::D_d^*"]     = 2.01026;
 
-                auto psi2S   = std::make_shared<CharmoniumResonance<3, 2>>("psi2S", p["mass::psi(2S)"]);
-                auto psi3770 = std::make_shared<CharmoniumResonance<3, 2>>("psi3770", p["mass::psi(3770)"]);
+                auto psi2S   = std::make_shared<CharmoniumResonance<3, 2, 0>>("psi2S", p["mass::psi(2S)"]);
+                auto psi3770 = std::make_shared<CharmoniumResonance<3, 2, 0>>("psi3770", p["mass::psi(3770)"]);
 
                 std::array<std::array<Parameter, 3>, 3> bkgcst{
                     p["ee->ccbar::c(e^+e^-,e^+e^-)"],     p["ee->ccbar::c(e^+e^-,D^*0Dbar^0)"],     p["ee->ccbar::c(e^+e^-,D^*+D^-)"],
@@ -339,11 +339,11 @@ class eetoccbarTest : public TestCase
                     { p["ee->ccbar::g0(psi(2S),D^*+D^-)"], p["ee->ccbar::g0(psi(3770),D^*+D^-)"] }
                 };
 
-                auto ee        = std::make_shared<EEChannel<3, 2>>("ee", p["mass::e"], p["mass::e"], p["ee->ccbar::q_0"], ee_g0s);
-                auto Dst0D0bar = std::make_shared<PWaveVPChannel<3, 2>>("Dst0D0bar", p["mass::D_u^*"], p["mass::D^0"], p["ee->ccbar::q_0"], Dst0D0bar_g0s);
-                auto DstpDm    = std::make_shared<PWaveVPChannel<3, 2>>("DstpDm", p["mass::D_d^*"], p["mass::D^+"], p["ee->ccbar::q_0"], DstpDm_g0s);
+                auto ee        = std::make_shared<EEChannel<3, 2, 0>>("ee", p["mass::e"], p["mass::e"], p["ee->ccbar::q_0"], ee_g0s);
+                auto Dst0D0bar = std::make_shared<PWaveVPChannel<3, 2, 0>>("Dst0D0bar", p["mass::D_u^*"], p["mass::D^0"], p["ee->ccbar::q_0"], Dst0D0bar_g0s);
+                auto DstpDm    = std::make_shared<PWaveVPChannel<3, 2, 0>>("DstpDm", p["mass::D_d^*"], p["mass::D^+"], p["ee->ccbar::q_0"], DstpDm_g0s);
 
-                KMatrix<3, 2> KMatrix32({ ee, Dst0D0bar, DstpDm }, { psi2S, psi3770 }, bkgcst, "ee->ccbar");
+                KMatrix<3, 2, 0> KMatrix32({ ee, Dst0D0bar, DstpDm }, { psi2S, psi3770 }, {}, bkgcst, {}, "ee->ccbar");
 
                 // s = 20 lies above both thresholds, s = 14 below them
                 const auto rho_open     = Dst0D0bar->rho(20.0);
@@ -426,8 +426,8 @@ class eetoccbarTest : public TestCase
                 p["mass::e"]         = 5.10999e-4;
                 p["mass::D_u^*"]     = 2.00685;
 
-                auto psi2S   = std::make_shared<CharmoniumResonance<4, 2>>("psi2S", p["mass::psi(2S)"]);
-                auto psi3770 = std::make_shared<CharmoniumResonance<4, 2>>("psi3770", p["mass::psi(3770)"]);
+                auto psi2S   = std::make_shared<CharmoniumResonance<4, 2, 0>>("psi2S", p["mass::psi(2S)"]);
+                auto psi3770 = std::make_shared<CharmoniumResonance<4, 2, 0>>("psi3770", p["mass::psi(3770)"]);
 
                 std::array<std::array<Parameter, 4>, 4> bkgcst{
                     p["ee->ccbar::c(e^+e^-,e^+e^-)"],
@@ -461,12 +461,12 @@ class eetoccbarTest : public TestCase
                     { p["ee->ccbar::g0(psi(2S),D^*0Dbar^*0(5F1))"], p["ee->ccbar::g0(psi(3770),D^*0Dbar^*0(5F1))"] }
                 };
 
-                auto ee             = std::make_shared<EEChannel<4, 2>>("ee", p["mass::e"], p["mass::e"], p["ee->ccbar::q_0"], ee_g0s);
-                auto Dst0Dst0bar1P1 = std::make_shared<PWaveVVChannel<4, 2>>("Dst0Dst0bar1P1", p["mass::D_u^*"], p["mass::D_u^*"], p["ee->ccbar::q_0"], Dst0Dst0bar1P1_g0s);
-                auto Dst0Dst0bar5P1 = std::make_shared<PWaveVVChannel<4, 2>>("Dst0Dst0bar5P1", p["mass::D_u^*"], p["mass::D_u^*"], p["ee->ccbar::q_0"], Dst0Dst0bar5P1_g0s);
-                auto Dst0Dst0bar5F1 = std::make_shared<FWaveVVChannel<4, 2>>("Dst0Dst0bar5F1", p["mass::D_u^*"], p["mass::D_u^*"], p["ee->ccbar::q_0"], Dst0Dst0bar5F1_g0s);
+                auto ee             = std::make_shared<EEChannel<4, 2, 0>>("ee", p["mass::e"], p["mass::e"], p["ee->ccbar::q_0"], ee_g0s);
+                auto Dst0Dst0bar1P1 = std::make_shared<PWaveVVChannel<4, 2, 0>>("Dst0Dst0bar1P1", p["mass::D_u^*"], p["mass::D_u^*"], p["ee->ccbar::q_0"], Dst0Dst0bar1P1_g0s);
+                auto Dst0Dst0bar5P1 = std::make_shared<PWaveVVChannel<4, 2, 0>>("Dst0Dst0bar5P1", p["mass::D_u^*"], p["mass::D_u^*"], p["ee->ccbar::q_0"], Dst0Dst0bar5P1_g0s);
+                auto Dst0Dst0bar5F1 = std::make_shared<FWaveVVChannel<4, 2, 0>>("Dst0Dst0bar5F1", p["mass::D_u^*"], p["mass::D_u^*"], p["ee->ccbar::q_0"], Dst0Dst0bar5F1_g0s);
 
-                KMatrix<4, 2> KMatrix42({ ee, Dst0Dst0bar1P1, Dst0Dst0bar5P1, Dst0Dst0bar5F1 }, { psi2S, psi3770 }, bkgcst, "ee->ccbar");
+                KMatrix<4, 2, 0> KMatrix42({ ee, Dst0Dst0bar1P1, Dst0Dst0bar5P1, Dst0Dst0bar5F1 }, { psi2S, psi3770 }, {}, bkgcst, {}, "ee->ccbar");
 
                 // s = 20 lies above both thresholds, s = 14 below them
                 const auto rho_open     = Dst0Dst0bar1P1->rho(20.0);
@@ -868,6 +868,116 @@ class eetoccbarTest : public TestCase
 
                 p["ee->ccbar::c(D^0Dbar^0,eff(3770))"] = 0.4;
                 TEST_CHECK(std::abs(c.sigma_eetoDsDs(c.prepare(4.3)) / sigma - 1.0) > 1.0e-6);
+            }
+
+            {
+                Parameters::declare("ee->ccbar::alpha0(psi(2S),e^+e^-)", "ee->ccbar::alpha0(psi(2S),e^+e^-)", Unit::None(), 0.0);
+                Parameters::declare("ee->ccbar::alpha0(psi(3770),e^+e^-)", "ee->ccbar::alpha0(psi(3770),e^+e^-)", Unit::None(), 0.0);
+
+                Parameters::declare("ee->ccbar::b(e^+e^-,D^0Dbar^0)", "ee->ccbar::b(e^+e^-,D^0Dbar^0)", Unit::None(), 0.0);
+                Parameters::declare("ee->ccbar::b(e^+e^-,D^+D^-)", "ee->ccbar::b(e^+e^-,D^+D^-)", Unit::None(), 0.0);
+
+                Parameters p                             = Parameters::Defaults();
+                p["ee->ccbar::alpha0(psi(2S),e^+e^-)"]   = 10.0;
+                p["ee->ccbar::alpha0(psi(3770),e^+e^-)"] = 12.0;
+                p["ee->ccbar::g0(psi(2S),D^0Dbar^0)"]    = 0.3;
+                p["ee->ccbar::g0(psi(3770),D^0Dbar^0)"]  = 0.4;
+                p["ee->ccbar::g0(psi(2S),D^+D^-)"]       = 0.5;
+                p["ee->ccbar::g0(psi(3770),D^+D^-)"]     = 0.6;
+
+                // Set all cst to zero
+                p["ee->ccbar::b(e^+e^-,D^0Dbar^0)"]    = 0.0;
+                p["ee->ccbar::b(e^+e^-,D^+D^-)"]       = 0.0;
+                p["ee->ccbar::c(D^0Dbar^0,D^0Dbar^0)"] = 0.0;
+                p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"]    = 0.0;
+                p["ee->ccbar::c(D^+D^-,D^+D^-)"]       = 0.0;
+
+                // Channels effective momentum
+                p["ee->ccbar::q_0"] = 0.5;
+
+                // Masses
+                p["mass::psi(2S)"]   = 3.68610;
+                p["mass::psi(3770)"] = 3.7737;
+                p["mass::D^0"]       = 1.86483;
+                p["mass::D^+"]       = 1.86965;
+
+                // Build K Matrix
+                auto psi2S   = std::make_shared<CharmoniumResonance<2, 2, 1>>("psi2S", p["mass::psi(2S)"]);
+                auto psi3770 = std::make_shared<CharmoniumResonance<2, 2, 1>>("psi3770", p["mass::psi(3770)"]);
+
+                std::array<std::array<Parameter, 2>, 2> bkgcst{
+                    p["ee->ccbar::c(D^0Dbar^0,D^0Dbar^0)"],
+                    p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"],
+                    p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"],
+                    p["ee->ccbar::c(D^+D^-,D^+D^-)"],
+                };
+
+                std::array<std::array<Parameter, 2>, 1> bkgcstpvec{ p["ee->ccbar::b(e^+e^-,D^0Dbar^0)"], p["ee->ccbar::b(e^+e^-,D^+D^-)"] };
+
+                std::array<Parameter, 2> ee_alpha0s{
+                    { p["ee->ccbar::alpha0(psi(2S),e^+e^-)"], p["ee->ccbar::alpha0(psi(3770),e^+e^-)"] }
+                };
+                std::array<Parameter, 2> D0Dbar0_g0s{
+                    { p["ee->ccbar::g0(psi(2S),D^0Dbar^0)"], p["ee->ccbar::g0(psi(3770),D^0Dbar^0)"] }
+                };
+                std::array<Parameter, 2> DpDm_g0s{
+                    { p["ee->ccbar::g0(psi(2S),D^+D^-)"], p["ee->ccbar::g0(psi(3770),D^+D^-)"] }
+                };
+
+                auto ee      = std::make_shared<EEPVector<2, 2, 1>>("ee", ee_alpha0s);
+                auto D0Dbar0 = std::make_shared<PWavePPChannel<2, 2, 1>>("D0Dbar0", p["mass::D^0"], p["mass::D^0"], p["ee->ccbar::q_0"], D0Dbar0_g0s);
+                auto DpDm    = std::make_shared<PWavePPChannel<2, 2, 1>>("DpDm", p["mass::D^+"], p["mass::D^+"], p["ee->ccbar::q_0"], DpDm_g0s);
+
+                KMatrix<2, 2, 1> KMatrix221({ D0Dbar0, DpDm }, { psi2S, psi3770 }, { ee }, bkgcst, bkgcstpvec, "ee->ccbar");
+
+                TEST_CHECK_RELATIVE_ERROR(std::abs(DpDm->rho(20)), 0.0109126, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(DpDm->rho(complex<double>(20, 5))), 0.0119492, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->rho(complex<double>(20, 5))), 0.00272429, eps);
+
+                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(-20)), -0.0125291, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(2)), -0.0081324, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(20)), 0.00024738, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->chew_mandelstam(20)), 0.0093575, eps);
+
+                // above threshold, the discontinuity is twice the imaginary part of the Chew-Mandelstam function
+                TEST_CHECK_NEARLY_EQUAL(real(DpDm->chew_mandelstam_disc(20)), 0.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->chew_mandelstam_disc(20)), 2.0 * imag(DpDm->chew_mandelstam(20)), eps);
+
+                auto tMatrix221s0 = KMatrix221.tmatrix_row(0, 10.0);
+                auto tMatrix221s1 = KMatrix221.tmatrix_row(0, 13.94);
+                auto tMatrix221s2 = KMatrix221.tmatrix_row(0, 20.0);
+
+                auto avector221s0 = KMatrix221.prod_ampl(0, 10.0);
+                auto avector221s1 = KMatrix221.prod_ampl(0, 13.94);
+                auto avector221s2 = KMatrix221.prod_ampl(0, 20.0);
+
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s0[0].real(), 0.08431583, eps);
+                TEST_CHECK_NEARLY_EQUAL(tMatrix221s0[0].imag(), 0.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s1[1].real(), -9.71018371e-8, eps);
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s1[1].imag(), 1.32920626e-2, eps);
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s2[1].real(), -0.05583736, eps);
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s2[1].imag(), 7.50449528e-5, eps);
+
+                TEST_CHECK_RELATIVE_ERROR(avector221s0[0].real(), 2.27903833, eps);
+                TEST_CHECK_NEARLY_EQUAL(avector221s0[0].imag(), 0.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].real(), -1.54107763e-5, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].imag(), 2.05222504, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].real(), -1.87963322, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].imag(), 0.00252432, eps);
+
+                // Test the implentation of background constants
+                p["ee->ccbar::b(e^+e^-,D^+D^-)"] = 0.5;
+
+                avector221s0 = KMatrix221.prod_ampl(0, 10.0);
+                avector221s1 = KMatrix221.prod_ampl(0, 13.94);
+                avector221s2 = KMatrix221.prod_ampl(0, 20.0);
+
+                TEST_CHECK_RELATIVE_ERROR(avector221s0[0].real(), 2.27877316, eps);
+                TEST_CHECK_NEARLY_EQUAL(avector221s0[0].imag(), 0.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].real(), -1.54107164e-5, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].imag(), 2.15738199, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].real(), -1.41663846, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].imag(), 0.00208462, eps);
             }
         }
 } eetoccbar_test;
