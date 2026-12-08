@@ -231,6 +231,16 @@ class UniformPriorDescriptionTests(unittest.TestCase):
         self.assertEqual(desc.parameter, 'CKM::abs(V_ub)')
         self.assertEqual(desc.min, 3.0e-3)
         self.assertEqual(desc.max, 4.5e-3)
+        self.assertEqual(desc.periodic, False)
+        self.assertEqual(desc.type, 'uniform')
+
+    def test_from_dict_periodic(self):
+        desc = PriorDescription.from_dict(parameter='CKM::gamma', type='uniform', min=-3.0, max=3.0, periodic=True)
+        self.assertIsInstance(desc, UniformPriorDescription)
+        self.assertEqual(desc.parameter, 'CKM::gamma')
+        self.assertEqual(desc.min, -3.0)
+        self.assertEqual(desc.max, 3.0)
+        self.assertEqual(desc.periodic, True)
         self.assertEqual(desc.type, 'uniform')
 
 
