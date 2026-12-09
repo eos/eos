@@ -390,6 +390,39 @@ BESIII:2023C:
     id: oai:arXiv.org:2304.12159
   inspire-id: BESIII:2023zjq
   title: First Experimental Study of the Purely Leptonic Decay $D_s^{*+} \to e^+ \nu_e$
+BESIII:2024A:
+  authors: Ablikim, M. and others
+  collaboration: BESIII
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2406.01332
+  inspire-id: BESIII:2024mot
+  title: Measurements of the branching fractions of semileptonic $D^{+}_s$ decays via $e^+e^-\to D_s^{*+}D_s^{*-}$
+BESIII:2024B:
+  authors: Ablikim, M. and others
+  collaboration: BESIII
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2406.19190
+  inspire-id: BESIII:2024zft
+  title: Improved measurement of the semileptonic decay $D^+_{s}\to K^0 e^+\nu_e$
+BESIII:2024C:
+  authors: Ablikim, M. and others
+  collaboration: BESIII
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2410.13515
+  inspire-id: BESIII:2024mgg
+  title: Observation of a rare beta decay of the charmed baryon with a Graph Neural Network
+BESIII:2026A:
+  authors: Ablikim, M. and others
+  collaboration: BESIII
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2607.23945
+  inspire-id: BESIII:2026qqu
+  title: Precision measurements of semileptonic decays $D^0 \to \pi^-\ell^+\nu_\ell$ and
+    $D^+ \to \pi^0\ell^+\nu_\ell$ ($\ell = e,\mu$)
 BF:2001A:
   authors: Beneke, M. and Feldmann, T.
   eprint:
@@ -816,6 +849,15 @@ BaBar:2013A:
   inspire-id: Lees:2013nxa
   title: Measurement of the $B \to X_s \ell^+\ell^-$ branching fraction and search for direct
     CP violation from a sum of exclusive final states
+BaBar:2014A:
+  authors: Lees, J. P. and others
+  collaboration: BaBar
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:1412.5502
+  inspire-id: BaBar:2014xzf
+  title: Measurement of the $D^0 \to \pi^- e^+ \nu_e$ differential decay branching fraction
+    as a function of $q^2$ and study of form factor parameterizations
 Belle:2004A:
   authors: Nakao, M. et al.
   collaboration: Belle
@@ -1233,6 +1275,14 @@ CLEO:2008A:
     id: oai:arXiv.org:0801.3418
   inspire-id: CLEO:2008ojp
   title: Measurement of Charm Production Cross Sections in $e^+ e^-$ Annihilation at Energies between 3.97 and 4.26 GeV
+CLEO:2009A:
+  authors: Besson, D. and others
+  collaboration: CLEO
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:0906.2983
+  inspire-id: CLEO:2009svp
+  title: Improved measurements of D meson semileptonic decays to pi and K mesons
 CLEO:2018A:
   authors: Xiao, T. and Dobbs, S. and Tomaradze, A. and Seth, Kamal K. and Bonvicini, G.
   collaboration: CLEO
@@ -1725,7 +1775,7 @@ FNAL+MILC:2021A:
     id: oai:arXiv.org:2105.14019
   inspire-id: FermilabLattice:2021cdg
   title: Semileptonic form factors for $B\rightarrow D^*\ell \nu $ at nonzero recoil from $2+1$-flavor lattice QCD
-FNALMILC:2022A:
+FNAL+MILC:2022A:
   authors: Bazavov, Alexei and others
   collaboration: Fermilab Lattice, MILC
   eprint:
@@ -1909,6 +1959,15 @@ HLMW:2015A:
     id: oai:arXiv.org:1501.00367
   inspire-id: Horgan:2015vla
   title: Rare $B$ decays using lattice QCD form factors
+HPQCD:2011A:
+  authors: Na, Heechang and Davies, Christine T. H. and Follana, Eduardo and Koponen,
+    Jonna and Lepage, G. Peter and Shigemitsu, Junko
+  collaboration: HPQCD
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:1109.1501
+  inspire-id: Na:2011mc
+  title: $D \rightarrow \pi, l \nu$ Semileptonic Decays, $|V_{cd}|$ and 2nd Row Unitarity from Lattice QCD
 HPQCD:2013A:
   authors: Bouchard, Chris and Lepage, G. Peter and Monahan, Christopher and Na, Heechang and Shigemitsu, Junko
   collaboration: HPQCD

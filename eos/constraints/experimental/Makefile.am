@@ -25,7 +25,9 @@ CONSTRAINTS_FILES = \
 	B-to-Xs-ll.yaml \
 	Dq-to-dilepton.yaml \
 	Ds-to-eta-l-nu.yaml \
+	Ds-to-K-l-nu.yaml \
 	D-to-eta-l-nu.yaml \
+	D-to-pi-l-nu.yaml \
 	D-to-K-l-nu.yaml \
 	ee-to-ccbar.yaml \
 	ee-to-pipi.yaml \
@@ -34,6 +36,7 @@ CONSTRAINTS_FILES = \
 	K-to-pi-l-nu.yaml \
 	Lb-to-L-ll.yaml \
 	Lc-to-L-l-nu.yaml \
+	Lc-to-N-l-nu.yaml \
 	miscellaneous.yaml \
 	tau-to-K-nu.yaml \
 	tau-to-pi-pi-nu.yaml \

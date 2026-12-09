@@ -77,6 +77,61 @@ namespace eos
     // Semileptonic D -> P(seudoscalar) decays
     // {{{
 
+    // D -> pi l nu
+    // {{{
+    ObservableGroup
+    make_d_to_pi_l_nu_group()
+    {
+        auto imp = new Implementation<ObservableGroup>(R"(Observables in $D\to \pi \ell^+ \nu$ decays)",
+                                                       R"(The option "l" selects the charged lepton flavor. The option "q" selects the spectator quark flavor. )"
+                                                       R"(The option "form-factors" selects the form factor parametrization.)",
+                                                       {
+                                                           make_observable("D->pilnu::dBR/dq2",
+                                                                           R"(d\mathcal{B}(D\to \pi\ell^+ \nu)/dq^2)",
+                                                                           Unit::InverseGeV2(),
+                                                                           &DToPseudoscalarLeptonNeutrino::differential_branching_ratio,
+                                                                           std::make_tuple("q2"),
+                                                                           Options{ { "P"_ok, "pi"_ov } }
+                                                                           ),
+
+                                                           make_observable("D->pilnu::BR",
+                                                                           R"(\mathcal{B}(D\to \pi\ell^+ \nu))",
+                                                                           Unit::None(),
+                                                                           &DToPseudoscalarLeptonNeutrino::integrated_branching_ratio,
+                                                                           std::make_tuple("q2_min", "q2_max"),
+                                                                           Options{ { "P"_ok, "pi"_ov } }
+                                                                           ),
+
+                                                           make_observable("D->pilnu::width",
+                                                                           R"(\Gamma(D\to \pi\ell^+ \nu))",
+                                                                           Unit::GeV(),
+                                                                           &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
+                                                                           std::make_tuple("q2_min", "q2_max"),
+                                                                           Options{ { "P"_ok, "pi"_ov } }
+                                                                           ),
+
+                                                           make_observable("D->pilnu::P(q2_min,q2_max)",
+                                                                           R"(P(D\to \pi\ell^+ \nu))",
+                                                                           Unit::InverseGeV2(),
+                                                                           &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
+                                                                           std::make_tuple("q2_min", "q2_max"),
+                                                                           Options{ { "P"_ok, "pi"_ov } }
+                                                                           ),
+
+                                                           make_observable("D->pilnu::P(q2)",
+                                                                           R"(dP(D\to \pi\ell^+ \nu)/dq^2)",
+                                                                           Unit::InverseGeV2(),
+                                                                           &DToPseudoscalarLeptonNeutrino::differential_pdf_q2,
+                                                                           std::make_tuple("q2"),
+                                                                           Options{ { "P"_ok, "pi"_ov } }
+                                                                           ),
+        });
+
+        return ObservableGroup(imp);
+    }
+
+    // }}}
+
     // D -> K l nu
     // {{{
     ObservableGroup
@@ -104,7 +159,7 @@ namespace eos
 
                                                            make_observable("D->Klnu::width",
                                                                            R"(\Gamma(D\to K\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::GeV(),
                                                                            &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "K"_ov } }
@@ -112,7 +167,7 @@ namespace eos
 
                                                            make_observable("D->Klnu::P(q2_min,q2_max)",
                                                                            R"(P(D\to K\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::InverseGeV2(),
                                                                            &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "K"_ov } }
@@ -159,7 +214,7 @@ namespace eos
 
                                                            make_observable("D->etalnu::width",
                                                                            R"(\Gamma(D\to\eta\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::GeV(),
                                                                            &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{       { "P"_ok, "eta"_ov } }
@@ -167,7 +222,7 @@ namespace eos
 
                                                            make_observable("D->etalnu::P(q2_min,q2_max)",
                                                                            R"(P(D\to\eta\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::InverseGeV2(),
                                                                            &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{       { "P"_ok, "eta"_ov } }
@@ -207,7 +262,7 @@ namespace eos
 
                                                            make_observable("D->eta_primelnu::width",
                                                                            R"(\Gamma(D\to\eta'\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::GeV(),
                                                                            &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "eta_prime"_ov } }
@@ -215,7 +270,7 @@ namespace eos
 
                                                            make_observable("D->eta_primelnu::P(q2_min,q2_max)",
                                                                            R"(P(D\to\eta'\ell^+ \nu))",
-                                                                           Unit::None(),
+                                                                           Unit::InverseGeV2(),
                                                                            &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
                                                                            std::make_tuple("q2_min", "q2_max"),
                                                                            Options{ { "P"_ok, "eta_prime"_ov } }
@@ -240,6 +295,63 @@ namespace eos
 
         return ObservableGroup(imp);
     }
+
+    // }}}
+
+    // D_s -> K l nu
+    // {{{
+    ObservableGroup
+    make_ds_to_k_l_nu_group()
+    {
+        auto imp = new Implementation<ObservableGroup>(R"(Observables in $D_s\to K \ell^+ \nu$ decays)",
+                                                       R"(The option "l" selects the charged lepton flavor. )"
+                                                       R"(The option "form-factors" selects the form factor parametrization.)",
+                                                       {
+                                                           make_observable("D_s->Klnu::dBR/dq2",
+                                                                           R"(d\mathcal{B}(D_s\to K\ell^+ \nu)/dq^2)",
+                                                                           Unit::InverseGeV2(),
+                                                                           &DToPseudoscalarLeptonNeutrino::differential_branching_ratio,
+                                                                           std::make_tuple("q2"),
+                                                                           Options{ { "P"_ok, "K"_ov }, { "q"_ok, "s"_ov } }
+                                                                           ),
+
+                                                           make_observable("D_s->Klnu::BR",
+                                                                           R"(\mathcal{B}(D_s\to K\ell^+ \nu))",
+                                                                           Unit::None(),
+                                                                           &DToPseudoscalarLeptonNeutrino::integrated_branching_ratio,
+                                                                           std::make_tuple("q2_min", "q2_max"),
+                                                                           Options{ { "P"_ok, "K"_ov }, { "q"_ok, "s"_ov } }
+                                                                           ),
+
+                                                           make_observable("D_s->Klnu::width",
+                                                                           R"(\Gamma(D_s\to K\ell^+ \nu))",
+                                                                           Unit::GeV(),
+                                                                           &DToPseudoscalarLeptonNeutrino::normalized_integrated_decay_width,
+                                                                           std::make_tuple("q2_min", "q2_max"),
+                                                                           Options{ { "P"_ok, "K"_ov }, { "q"_ok, "s"_ov } }
+                                                                           ),
+
+                                                           make_observable("D_s->Klnu::P(q2_min,q2_max)",
+                                                                           R"(P(D_s\to K\ell^+ \nu))",
+                                                                           Unit::InverseGeV2(),
+                                                                           &DToPseudoscalarLeptonNeutrino::integrated_pdf_q2,
+                                                                           std::make_tuple("q2_min", "q2_max"),
+                                                                           Options{ { "P"_ok, "K"_ov }, { "q"_ok, "s"_ov } }
+                                                                           ),
+
+                                                           make_observable("D_s->Klnu::P(q2)",
+                                                                           R"(dP(D_s\to K\ell^+ \nu)/dq^2)",
+                                                                           Unit::InverseGeV2(),
+                                                                           &DToPseudoscalarLeptonNeutrino::differential_pdf_q2,
+                                                                           std::make_tuple("q2"),
+                                                                           Options{ { "P"_ok, "K"_ov }, { "q"_ok, "s"_ov } }
+                                                                           ),
+        });
+
+        return ObservableGroup(imp);
+    }
+
+    // }}}
 
     // }}}
 
@@ -313,8 +425,10 @@ namespace eos
                                                            make_dq_to_l_nu_group(),
 
                                                            // D -> P l^+ nu
+                                                           make_d_to_pi_l_nu_group(),
                                                            make_d_to_k_l_nu_group(),
                                                            make_d_to_eta_l_nu_group(),
+                                                           make_ds_to_k_l_nu_group(),
 
                                                            // Lc -> Baryon(1/2+) l^+ nu
                                                            make_lambdac_to_lambda_l_nu_group(),

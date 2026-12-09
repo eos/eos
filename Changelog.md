@@ -10,11 +10,22 @@
 - **Breaking:** Replace the option ``assume-isospin`` of the ``e^+e^- -> ccbar`` observables by ``assume-symmetry``, which takes the values ``none`` (default), ``isospin``, or ``su3f``; ``assume-isospin=true`` corresponds to ``assume-symmetry=isospin``. The option ``assume-isospin`` is ignored, and its use triggers a one-time warning (S. Mutke)
 - **Breaking:** Correct the spin factor of the ``e^+e^- -> ccbar`` cross sections to ``3/4``, i.e., the three polarisations of the intermediate ``1^--`` state over the four spin states of the unpolarised ``e^+e^-`` pair, in lieu of ``2l+1``. All P-wave cross sections, and therefore the resonant part of ``e^+e^-->ccbar::R(E)``, decrease by a factor of four, and ``e^+e^-->e^+e^-::sigma(E)`` by a factor of ``3/4``; since the ``e^+e^-`` couplings of the resonances are small, values fitted with a previous version must be multiplied by a factor of about two (S. Mutke)
 - Update the default masses of the ``D^0``, ``D^+``, ``D_s``, ``D^{*0}``, and ``D^{*+}`` mesons and of the ``psi(2S)``, ``psi(3770)``, ``psi(4040)``, and ``psi(4415)`` charmonia to the PDG's live values as of October 2026 (S. Mutke)
+- **Breaking:** Rename the reference ``FNALMILC:2022A`` to ``FNAL+MILC:2022A``, in line with the other Fermilab/MILC references, and accordingly the constraint ``D->K::f_++f_0@FNALMILC:2022A`` to ``D->K::f_++f_0@FNAL+MILC:2022A``; analysis files that use the old constraint name must be updated (J. Hieronymus)
 
 ### Added
 
 - Let a task declare more than one output (D. van Dyk)
 - Test ``f_plus_T`` for ``B->pi``, ``B->K``, ``B_s->K``, ``B->D``, and ``B_s->D_s``, and the helicity form factors for ``B->K^*``, ``B_s->K^*``, ``B_s->phi``, ``B->D^*``, and ``B_s->D_s^*`` in the G2026 parametrisation #1315 (M. Verzeletti)
+- Add the ``SE`` parametrization of the ``D->pi`` and ``D_s->K`` form factors, the pseudo observables ``D->pi::f_+(q2)``, ``D->pi::f_0(q2)``, ``D->pi::f_T(q2)``, ``D->pi::f_-(q2)``, and ``D->pi::Saturation[...]``, and their ``D_s->K`` counterparts (C. Bolognani)
+- Add the observables ``D->pilnu::dBR/dq2``, ``D->pilnu::BR``, ``D->pilnu::width``, ``D->pilnu::P(q2)``, and ``D->pilnu::P(q2_min,q2_max)``, and their ``D_s->Klnu`` counterparts (C. Bolognani)
+- Add the saturation observables of single c->d resonances, ``D_d0::Saturation[0^+_V]``, ``D_d::Saturation[0^-_A]``, ``D_d^*::Saturation[1^-_V]``, ``D_d1::Saturation[1^+_A]``, ``D_d^*::Saturation[1^-_T]``, and ``D_d1::Saturation[1^+_T5]``, together with the OPE parameters ``c->d::chiOPE[...]`` and the masses and decay constants of the excited ``D_d`` states they require (C. Bolognani)
+- Add the ``D->pi`` form factor constraints ``D->pi::f_++f_0@ETM:2017B``, ``D->pi::f_T@ETM:2018A``, ``D->pi::f_+@HPQCD:2011A``, and ``D->pi::f_++f_0@FNAL+MILC:2022A``, the ``D_s->K`` form factor constraint ``D_s->K::f_++f_0@FNAL+MILC:2022A``, and their correlated combination ``D->pi+D_s->K::f_++f_0@FNAL+MILC:2022A`` (J. Hieronymus, D. van Dyk)
+- Add the ``D->pilnu`` constraints on the normalized q2 spectra of ``D^0->pi^-l^+nu`` and ``D^+->pi^0l^+nu`` (l = e, mu) from BESIII:2026A, and of ``D^0->pi^-e^+nu`` from BaBar:2014A (J. Hieronymus)
+- Add the joint constraint ``D->pilnu::normalizedwidth@BESIII:2026A`` on the normalized q2 spectra of all four ``D->pilnu`` modes from BESIII:2026A, including their cross-mode correlations (D. van Dyk)
+- Add the ``D->pilnu`` constraints on the normalized q2 spectra and the branching ratios of ``D^0->pi^-e^+nu`` and ``D^+->pi^0e^+nu`` from CLEO:2009A (J. Hieronymus)
+- Add the ``D_s->Klnu`` constraints on the normalized q2 spectrum of ``D_s^+->K^0e^+nu`` from BESIII:2024A and BESIII:2024B (J. Hieronymus)
+- Add the ``Lambda_c->Neutronlnu`` constraint on the branching ratio of ``Lambda_c^+->n e^+nu`` from BESIII:2024C (J. Hieronymus)
+- Test the ``SE`` parametrization of the ``D->pi`` and ``D_s->K`` form factors, and the ``D->pilnu`` and ``D_s->Klnu`` observables against an independent implementation (D. van Dyk)
 
 ### Deprecated
 
@@ -24,6 +35,7 @@
 
 - Let ``Jpsi->eff::decay_width`` return the partial width of the ``J/psi`` into its own effective channel, rather than into the effective channel of the ``psi(2S)`` (D. van Dyk)
 - Declare the importance samples written by ``sample-nested`` and ``sample-pmc`` as outputs of these tasks, so that ``eos-data check`` no longer reports them as unclaimed (D. van Dyk)
+- Fix constructing the ``BSZ2015`` and ``SSE`` parametrizations of the ``D->pi`` and ``D_s->K`` form factors, which threw because their resonance masses were missing (J. Hieronymus)
 
 ## [v1.1.1] - 2026-11-10
 

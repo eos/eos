@@ -1349,13 +1349,13 @@ groups:
           max:      33.956283
           latex:    't_+^{B\to\eta}'
           comment:  '(mB + meta)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->eta::t0@SE' :
           central:  10.0
           min:      10.0
           max:      10.0
           latex:   't_0^{B\to\eta}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B->eta' for [BFW:2010A] parametrization
       'B->eta_prime::a^%1%_%2%@SE' :
           central:  0.
@@ -1372,13 +1372,13 @@ groups:
           max:      38.901666
           latex:    't_+^{B\to\eta^\prime}'
           comment:  '(mB + meta)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->eta_prime::t0@SE' :
           central:  10.0
           min:      10.0
           max:      10.0
           latex:   't_0^{B\to\eta^\prime}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B->K for [BFW:2010A] parametrization
       'B->K::a^%1%_%2%@SE' :
           central:  0.
@@ -1395,13 +1395,13 @@ groups:
           max:      33.304441
           latex:    't_+^{B\to K}'
           comment:  '(mB + mK)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->K::t0@SE' :
           central:  14.7
           min:      14.7
           max:      14.7
           latex:   't_0^{B\to K}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B->K for [G:2026A] parametrization
       'B->K::a^%1%_%2%@G2026' :
           central:  0.
@@ -1774,7 +1774,7 @@ groups:
           min:      14.7
           max:      14.7
           latex:   't_0^{B_s\to K}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B_s->K::tp@SE' :
           central:  34.346398
           min:      34.346398
@@ -3111,20 +3111,20 @@ groups:
           max:      34.880836
           latex:    't_+^{A, B\to K^*}'
           comment:  '(mB + mK + mpi)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->K^*::tp_v@SE' :
           central:  33.304441
           min:      33.304441
           max:      33.304441
           latex:    't_+^{V, B\to K^*}'
           comment:  '(mB + mK)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B->K^*::t0@SE' :
           central:  11.5
           min:      11.5
           max:      11.5
           latex:    't_0^{B\to K^*}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B->K^* for [G:2026A] parametrization
       'B->K^*::a^%1%_%2%@G2026' :
           central:  0.
@@ -4585,20 +4585,20 @@ groups:
           max:      34.880836
           latex:    't_+^{A, B_s\to\phi}'
           comment:  '(mB + mK + mpi)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B_s->phi::tp_v@SE' :
           central:  33.304441
           min:      33.304441
           max:      33.304441
           latex:    't_+^{V, B_s\to\phi}'
           comment:  '(mB + mK)^2'
-          unit:     'GeV'
+          unit:     'GeV^2'
       'B_s->phi::t0@SE' :
           central:  11.5
           min:      11.5
           max:      11.5
           latex:    't_0^{B_s\to\phi}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for B_s->D_s^* inspired by [BSZ:2015A]
       'B_s->D_s^*::alpha^%1%_%2%@BSZ2015' :
           central:  0.0
@@ -6005,11 +6005,79 @@ groups:
           unit:     'GeV^-2'
   # }}}
 
+  # Dispersive bounds in c -> d currents
+  # {{{
+  - title: 'Dispersive bounds in the OPE for c -> d currents'
+    description: ''
+    parameters:
+      # [BFW:2010A] using a reference mass mc = 1.275 GeV, update condensates, NNLO from [GHMS:2012A]
+      'c->d::chiOPE[0^+_V]' :
+          central:  1.94e-02
+          min:      1.94e-02
+          max:      1.94e-02
+          latex:    '\chi_V^{J=0}|{}_\textrm{OPE}'
+          unit:     '1'
+      'c->d::chiOPE[1^-_V]' :
+          central:  8.65e-03
+          min:      8.65e-03
+          max:      8.65e-03
+          latex:    '\chi_V^{J=1}|{}_\textrm{OPE}'
+          unit:     'GeV^-2'
+      'c->d::chiOPE[0^-_A]' :
+          central:  2.01e-02
+          min:      2.01e-02
+          max:      2.01e-02
+          latex:    '\chi_A^{J=0}|{}_\textrm{OPE}'
+          unit:     '1'
+      'c->d::chiOPE[1^+_A]' :
+          central:  8.43e-03
+          min:      8.43e-03
+          max:      8.43e-03
+          latex:    '\chi_A^{J=1}|{}_\textrm{OPE}'
+          unit:     'GeV^-2'
+      # Mind the factor of 1/4 due to the definition of the current
+      'c->d::chiOPE[1^-_T]' :
+          central:  6.41e-03
+          min:      6.41e-03
+          max:      6.41e-03
+          latex:    '\chi_T^{J=1}|{}_\textrm{OPE}'
+          unit:     'GeV^-2'
+      'c->d::chiOPE[1^+_T5]' :
+          central:  6.38e-03
+          min:      6.38e-03
+          max:      6.38e-03
+          latex:    '\chi_{T_5}^{J=1}|{}_\textrm{OPE}'
+          unit:     'GeV^-2'
+  # }}}
+
   # Parameters in D -> P Form Factor Parametrizations
   # {{{
   - title: 'Parameters in D\to P Form Factor Parametrizations'
     description: ''
     parameters:
+      # form factor parameters for D->pi for [BFW:2010A] parametrization
+      'D->pi::a^%1%_%2%@SE' :
+          central:  0.
+          min:     -1.0
+          max:     +1.0
+          unit:     '1'
+          latex:    'a_%2%^{%1%,D \to \pi,\mathrm{SE}}'
+          matrix:
+            - ["f+", "f0", "fT"]
+            - [0, 1, 2, 3, 4]
+      'D->pi::tp@SE' :
+          central:  4.02002
+          min:      4.02002
+          max:      4.02002
+          latex:    't_+^{D\to \pi^*}'
+          comment:  '(mD + mPi)^2'
+          unit:     'GeV^2'
+      'D->pi::t0@SE' :
+          central:  2.01
+          min:      2.01
+          max:      2.01
+          latex:   't_0^{D\to \pi}'
+          unit:     'GeV^2'
       # form factor parameters for D->pi inspired by [BSZ:2015A]
       'D->pi::alpha^%1%_%2%@BSZ2015' :
           central:  0.0
@@ -6037,6 +6105,29 @@ groups:
           unit:     '1'
           matrix:
             - ["1", "2"]
+      # form factor parameters for D_s->K for [BFW:2010A] parametrization
+      'D_s->K::a^%1%_%2%@SE' :
+          central:  0.
+          min:     -1.0
+          max:     +1.0
+          unit:     '1'
+          latex:    'a_%2%^{%1%,D_s \to K,\mathrm{SE}}'
+          matrix:
+            - ["f+", "f0", "fT"]
+            - [0, 1, 2, 3, 4]
+      'D_s->K::tp@SE' :
+          central:  4.02002
+          min:      4.02002
+          max:      4.02002
+          latex:    't_+^{D_s\to K^*}'
+          comment:  'lowest c -> d threshold (mD + mPi)^2, as for D->pi'
+          unit:     'GeV^2'
+      'D_s->K::t0@SE' :
+          central:  1.30
+          min:      1.30
+          max:      1.30
+          latex:   't_0^{D_s\to K}'
+          unit:     'GeV^2'
       # form factor parameters for D_s->K inspired by [BSZ:2015A]
       'D_s->K::alpha^%1%_%2%@BSZ2015' :
           central:  0.0
@@ -6079,14 +6170,14 @@ groups:
           min:      5.56488
           max:      5.56488
           latex:    't_+^{D\to K^*}'
-          comment:  '(mB + mK)^2'
-          unit:     'GeV'
+          comment:  '(mD + mK)^2'
+          unit:     'GeV^2'
       'D->K::t0@SE' :
           central:  1.04
           min:      1.04
           max:      1.04
           latex:   't_0^{D\to K}'
-          unit:     'GeV'
+          unit:     'GeV^2'
       # form factor parameters for D->K inspired by [BSZ:2015A]
       'D->K::alpha^%1%_%2%@BSZ2015' :
           central:  0.0
