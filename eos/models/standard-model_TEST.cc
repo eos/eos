@@ -396,7 +396,7 @@ class WilsonCoefficientsBToSTest : public TestCase
                 TEST_CHECK_RELATIVE_ERROR(real(wc.c7()), -0.334079673, eps);
                 TEST_CHECK_RELATIVE_ERROR(real(wc.c8()), -0.180751801, eps);
                 TEST_CHECK_RELATIVE_ERROR(real(wc.c9()), +4.254071605, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(wc.c10()), -4.160667276, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(wc.c10()), -4.161484385, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c1()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c2()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c3()), +0.0, eps);
@@ -429,7 +429,7 @@ class WilsonCoefficientsBToSTest : public TestCase
                 TEST_CHECK_RELATIVE_ERROR(real(wc.c7()), -0.33580836, eps);
                 TEST_CHECK_RELATIVE_ERROR(real(wc.c8()), -0.181843017, eps);
                 TEST_CHECK_RELATIVE_ERROR(real(wc.c9()), +4.27171566, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(wc.c10()), -4.16066727, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(wc.c10()), -4.16148438, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c1()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c2()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c3()), +0.0, eps);
@@ -469,6 +469,14 @@ class WilsonCoefficientsBToSTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(parameters["b->s::Im{c7}"], imag(wc.c7()), eps);
                 TEST_CHECK_NEARLY_EQUAL(parameters["b->smumu::Im{c9}"], imag(wc.c9()), eps);
                 TEST_CHECK_NEARLY_EQUAL(parameters["b->smumu::Im{c10}"], imag(wc.c10()), eps);
+            }
+
+            /* alpha_s with 5 active flavors, also below mu_b */
+            {
+                StandardModel model(reference_parameters());
+
+                TEST_CHECK_RELATIVE_ERROR(model.wilson_coefficients_b_to_s(3.0, LeptonFlavor::muon, false)._alpha_s, model.alpha_s(3.0, 5), 1e-14);
+                TEST_CHECK_RELATIVE_ERROR(model.wilson_coefficients_b_to_s(4.8, LeptonFlavor::muon, false)._alpha_s, model.alpha_s(4.8), 1e-14);
             }
         }
 } wilson_coefficients_b_to_s_test;

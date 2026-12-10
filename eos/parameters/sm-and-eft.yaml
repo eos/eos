@@ -1047,7 +1047,7 @@ groups:
           latex:    \mathrm{Im}\, \mathcal{C}_9^{(e)}
           comment:  'cf. @REF[BHvD:2012A]@, eqs. (2) and (3)'
       "b->see::Re{c10}" :
-          central: -4.166594445
+          central: -4.167475363
           min:     -15.0
           max:     +15.0
           unit:     '1'
@@ -1075,7 +1075,7 @@ groups:
           latex:    \mathrm{Im}\, \mathcal{C}_9^{(\mu)}
           comment:  'cf. @REF[BHvD:2012A]@, eqs. (2) and (3)'
       "b->smumu::Re{c10}" :
-          central: -4.166594445
+          central: -4.167475363
           min:     -15.0
           max:     +15.0
           unit:     '1'

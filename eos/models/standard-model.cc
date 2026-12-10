@@ -1254,7 +1254,6 @@ namespace eos
     SMComponent<components::DeltaBS1>::SMComponent(const Parameters & p, ParameterUser & u) :
         _alpha_s_Z__deltabs1(p["QCD::alpha_s(MZ)"], u),
         _mu_t__deltabs1(p["QCD::mu_t"], u),
-        _mu_b__deltabs1(p["QCD::mu_b"], u),
         _mu_c__deltabs1(p["QCD::mu_c"], u),
         _sw2__deltabs1(p["GSW::sin^2(theta)"], u),
         _m_t_pole__deltabs1(p["mass::t(pole)"], u),
@@ -1392,34 +1391,18 @@ namespace eos
         const double alpha_s_mu_0c = QCD::alpha_s(_mu_0c__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
         const double alpha_s_mu_0t = QCD::alpha_s(_mu_0t__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
 
-        double alpha_s = 0.0;
-        if (mu < _mu_b__deltabs1)
-        {
-            alpha_s = QCD::alpha_s(_mu_b__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-            alpha_s = QCD::alpha_s(mu, alpha_s, _mu_b__deltabs1, QCD::beta_function_nf_4);
-        }
-        else
-        {
-            alpha_s = QCD::alpha_s(mu, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-        }
+        const double alpha_s = QCD::alpha_s(mu, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
 
-        double alpha_s_m_t_pole = 0.0;
-        if (_mu_t__deltabs1 <= _m_t_pole__deltabs1)
-        {
-            alpha_s_m_t_pole = QCD::alpha_s(_mu_t__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs1, alpha_s_m_t_pole, _mu_t__deltabs1, QCD::beta_function_nf_6);
-        }
-        else
-        {
-            Log::instance()->message("sm_component<deltab1>.wc", ll_error) << "mu_t > m_t_pole!";
-
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-        }
+        // 6 active flavors in the pole-to-MSbar conversion, 5 active flavors in the running
+        const double alpha_s_mu_t = QCD::alpha_s(_mu_t__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
+        const double alpha_s_6_m_t_pole =
+                QCD::alpha_s(_m_t_pole__deltabs1, QCD::alpha_s_recouple_os(alpha_s_mu_t, _mu_t__deltabs1, _m_t_pole__deltabs1, 5.0), _mu_t__deltabs1, QCD::beta_function_nf_6);
+        const double alpha_s_5_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
 
         // calculate m_t at the matching scales in the MSbar scheme
-        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__deltabs1, alpha_s_m_t_pole, 5.0);
-        const double m_t_mu_0c          = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0c, QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
-        const double m_t_mu_0t          = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0t, QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__deltabs1, alpha_s_6_m_t_pole, 5.0);
+        const double m_t_mu_0c          = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0c, QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+        const double m_t_mu_0t          = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0t, QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
 
         // calculate dependent inputs
         const double log_c = 2.0 * std::log(_mu_0c__deltabs1 / _m_W__deltabs1), log_t = std::log(_mu_0t__deltabs1 / m_t_mu_0t);
