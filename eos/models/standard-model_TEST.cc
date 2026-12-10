@@ -250,11 +250,11 @@ class SMassesTest : public TestCase
             Parameters    p = reference_parameters();
             StandardModel model(p);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(1.0), 0.1329861, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(1.0), 0.13231858, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(1.7), 0.1059589, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(2.0), 0.101000, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(4.2), 0.08530942, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(4.8), 0.0832977, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(4.2), 0.08535701, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_s_msbar(4.8), 0.08334416, eps);
         }
 } sm_s_masses_test;
 

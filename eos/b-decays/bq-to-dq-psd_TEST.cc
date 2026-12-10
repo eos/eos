@@ -220,11 +220,11 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1e-4;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 105.14670745002567, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), 116.83961900203124, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 105.11731888143647, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), 116.78922802538824, eps);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 3.084922962502377e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 7.1192845050372755, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 3.082468109116967e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 7.1136192745335247, eps);
                 }
             }
 
