@@ -2038,9 +2038,9 @@ groups:
           unit:    'GeV'
         # Vector coefficients
       'sbnunu::Re{cVL}' :
-          central: 6.613661363280888
-          min:     6.613661363280888
-          max:     6.613661363280888
+          central: 6.614610288714351
+          min:     6.614610288714351
+          max:     6.614610288714351
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{s}b\bar{\nu}\nu}_{V_L}'
           unit:    '1'
       'sbnunu::Im{cVL}' :
