@@ -105,7 +105,7 @@ class WilsonCoefficientsBToSTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), -0.336928182, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c8()), -0.1826682432, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c9()), +4.270563043, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), -4.166594445, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), -4.167475363, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c1()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c2()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c3()), +0.0, eps);
@@ -163,7 +163,7 @@ class WilsonCoefficientsBToSTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), -0.336928182, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c8()), -0.1826682432, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c9()), +4.270563043, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), -4.166594445, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), -4.167475363, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c1()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c2()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c3()), +0.0, eps);
@@ -189,6 +189,16 @@ class WilsonCoefficientsBToSTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c10prime()), +0.006, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c9prime()), +0.01, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c10prime()), -M_PI + 0.01, eps);
+            }
+
+            /* alpha_s with 5 active flavors, also below mu_b */
+            {
+                Parameters p = Parameters::Defaults();
+                p["sb::mu"]  = 3.0;
+
+                WilsonScanModel model(p, Options{});
+
+                TEST_CHECK_RELATIVE_ERROR(model.wilson_coefficients_b_to_s(3.0, LeptonFlavor::muon, false)._alpha_s, model.alpha_s(3.0, 5), 1e-14);
             }
         }
 } wilson_coefficients_b_to_s_test;

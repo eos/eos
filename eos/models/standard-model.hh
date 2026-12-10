@@ -297,7 +297,6 @@ namespace eos
             /* QCD parameters */
             UsedParameter _alpha_s_Z__deltabs1;
             UsedParameter _mu_t__deltabs1;
-            UsedParameter _mu_b__deltabs1;
             UsedParameter _mu_c__deltabs1;
 
             /* GSW parameters */

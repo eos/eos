@@ -958,7 +958,6 @@ namespace eos
     /* b->s Wilson coefficients */
     WilsonScanComponent<components::DeltaBS1>::WilsonScanComponent(const Parameters & p, const Options &, ParameterUser & u) :
         _alpha_s_Z__deltabs1(p["QCD::alpha_s(MZ)"], u),
-        _mu_b__deltabs1(p["QCD::mu_b"], u),
         _m_Z__deltabs1(p["mass::Z"], u),
         _mu__deltabs1(p["sb::mu"], u),
         /* b->s */
@@ -1088,16 +1087,7 @@ namespace eos
             throw InternalError("WilsonScan presently only implements 'e' and 'mu' lepton flavors");
         }
 
-        double alpha_s = 0.0;
-        if (_mu__deltabs1 < _mu_b__deltabs1)
-        {
-            alpha_s = QCD::alpha_s(_mu_b__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-            alpha_s = QCD::alpha_s(_mu__deltabs1, alpha_s, _mu_b__deltabs1, QCD::beta_function_nf_4);
-        }
-        else
-        {
-            alpha_s = QCD::alpha_s(_mu__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-        }
+        const double alpha_s = QCD::alpha_s(_mu__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
 
         complex<double>          a_s = alpha_s / 4.0 / M_PI;
         WilsonCoefficients<BToS> result;

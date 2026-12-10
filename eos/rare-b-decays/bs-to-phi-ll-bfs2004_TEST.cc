@@ -66,7 +66,7 @@ class BsToPhiDileptonBFS2004NaiveTest : public TestCase
                 auto            amps = d.amplitudes(q2);
 
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.23992e-10, -2.9118e-16), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(7.0528e-12, -2.9118e-16), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(7.0666e-12, -2.9118e-16), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-5.56888e-11, 1.78336e-12), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(2.50162e-11, 1.78336e-12), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.86108e-11, -1.64376e-12), eps);
