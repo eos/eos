@@ -13,6 +13,11 @@
 - **Breaking:** Rename the reference ``FNALMILC:2022A`` to ``FNAL+MILC:2022A``, in line with the other Fermilab/MILC references, and accordingly the constraint ``D->K::f_++f_0@FNALMILC:2022A`` to ``D->K::f_++f_0@FNAL+MILC:2022A``; analysis files that use the old constraint name must be updated (J. Hieronymus)
 - Make ``mass::D^+`` and ``mass::D^0`` aliases of ``mass::D_d`` and ``mass::D_u``, respectively; changing either name of a pair now changes both (D. van Dyk)
 - Let ``eos-data check`` report absent, incomplete, and unclaimed outputs of ``create-constraint`` as errors (D. van Dyk)
+- Solve the renormalization group equation of ``alpha_s`` exactly by Newton iteration, in lieu of the truncated expansion in ``1/ln(mu^2/Lambda^2)``, and decouple ``alpha_s`` at the bottom- and charm-quark thresholds and recouple it at the top-quark threshold following [CKS:2000A]; predictions that depend on ``alpha_s`` far from ``mu = M_Z`` change accordingly, as do the default values of the ``b->s`` Wilson coefficients (D. van Dyk)
+- Run the MSbar masses of all quarks with ``alpha_s`` at a fixed number of active flavors in each step of the running, consistently with the decoupling of ``alpha_s``; the masses change by up to ``5e-3`` below ``QCD::mu_c`` and by about ``5e-4`` above ``QCD::mu_b`` (D. van Dyk)
+- Use ``alpha_s`` with a fixed number of active flavors in the SM and WET Wilson coefficients of the ``b->s``, ``b->snunu``, ``Delta B = 2``, and ``c->u`` sectors, including the conversion of the top-quark pole mass to the MSbar scheme; in the ``c->u`` sector, ``alpha_s`` is decoupled at ``uc::mu_b`` [dB:2017A], which the WET now uses in lieu of ``QCD::mu_b``. The default values of ``b->see::Re{c10}``, ``b->smumu::Re{c10}``, and ``sbnunu::Re{cVL}`` change accordingly (D. van Dyk)
+- Use ``alpha_s`` with a fixed number of active flavors in the evolution of the light-meson LCDAs and of the heavy-meson LCDAs [FLvD:2022A], and in the HQET ``b->c`` form factors, so that these no longer jump at the flavor thresholds (D. van Dyk)
+- Use ``alpha_s`` with a fixed number of active flavors in ``m_b_kin``, ``m_b_ps``, and ``m_c_kin``, so that these no longer jump when ``mass::b(MSbar)`` crosses ``QCD::mu_b`` (D. van Dyk)
 
 ### Added
 
@@ -31,6 +36,8 @@
 - Add the ``D_s->Klnu`` constraints on the normalized q2 spectrum of ``D_s^+->K^0e^+nu`` from BESIII:2024A and BESIII:2024B (J. Hieronymus)
 - Add the ``Lambda_c->Neutronlnu`` constraint on the branching ratio of ``Lambda_c^+->n e^+nu`` from BESIII:2024C (J. Hieronymus)
 - Test the ``SE`` parametrization of the ``D->pi`` and ``D_s->K`` form factors, and the ``D->pilnu`` and ``D_s->Klnu`` observables against an independent implementation (D. van Dyk)
+- Add ``alpha_s(mu, n_f)`` to the models, which returns ``alpha_s`` with a fixed number ``n_f`` of active flavors (D. van Dyk)
+- Add ``m_b_kin_with_charm(mu_kin)`` to the models, which returns the kinetic mass of the bottom quark including the effects of the charm-quark mass at ``O(alpha_s^3)`` [FSS:2020A] (D. van Dyk)
 
 ### Deprecated
 
@@ -52,6 +59,10 @@
 - Fix posteriors with several pyhf likelihoods in an analysis file, which previously evaluated each of these likelihoods using the workspace and parameter map of the last one; results obtained from such posteriors are affected. A constraint prior may now also cover parameters that are declared by any of the workspaces (D. van Dyk)
 - Let ``eos.Observable.make`` accept the aliases of a parameter, in addition to its canonical name (D. van Dyk)
 - Implement ``f_-`` for all parametrizations of the P->P form factors, so that the pseudo observables ``...::f_-(q2)`` no longer return NaN (D. van Dyk)
+- Correct two coefficients of the relation between the pole and the MSbar masses of a quark at ``O(alpha_s^2)`` and ``O(alpha_s^3)`` [MvR:1999A], which changes the MSbar mass of the top quark by about ``1e-5`` (D. van Dyk)
+- Set the default values of the ``c->u`` Wilson coefficients to their SM values at ``uc::mu = 1.3 GeV``, from which they differed by up to ``9%`` (D. van Dyk)
+- Use 4 light flavors in the relation between the PS and MSbar masses of the bottom quark [B:1998A], which raises ``m_b_ps(2 GeV)`` by about ``10 MeV`` (D. van Dyk)
+- Compute the pole masses of the bottom and charm quarks from ``m_b(m_b)`` and ``m_c(m_c)`` with ``alpha_s`` and coefficients for 4 and 3 light flavors, respectively [CERN:2003A]; at three loops, the default ``m_b_pole`` rises from ``4.73 GeV`` to ``4.93 GeV`` and ``m_c_pole`` from ``1.61 GeV`` to ``1.98 GeV``. ``B->X_sgamma::BR`` now uses the two-loop bottom-quark pole mass (D. van Dyk)
 
 ## [v1.1.1] - 2026-11-10
 
