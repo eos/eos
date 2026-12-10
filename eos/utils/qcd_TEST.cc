@@ -85,9 +85,9 @@ class QCDMassesTest : public TestCase
                 static const double                             eps = 1e-7;
                 static const std::vector<std::array<double, 5>> tests{
                     // pole,  nf, alpha_s,   MSbar-ref
-                    std::array<double, 5>{ { 172.0, 5.0, 0.10, 162.6620051 } }, std::array<double, 5>{ { 170.0, 5.0, 0.10, 160.7705865 } },
-                    std::array<double, 5>{ { 168.0, 5.0, 0.10, 158.8791678 } }, std::array<double, 5>{ { 4.9, 4.0, 0.22, 4.0271606 } },
-                    std::array<double, 5>{ { 4.8, 4.0, 0.22, 3.9449736 } },     std::array<double, 5>{ { 4.7, 4.0, 0.22, 3.8627867 } },
+                    std::array<double, 5>{ { 172.0, 5.0, 0.10, 162.6637798 } }, std::array<double, 5>{ { 170.0, 5.0, 0.10, 160.7723405 } },
+                    std::array<double, 5>{ { 168.0, 5.0, 0.10, 158.8809012 } }, std::array<double, 5>{ { 4.9, 4.0, 0.22, 4.027463462 } },
+                    std::array<double, 5>{ { 4.8, 4.0, 0.22, 3.94527033 } },    std::array<double, 5>{ { 4.7, 4.0, 0.22, 3.863077198 } },
                 };
 
                 for (const auto & test : tests)

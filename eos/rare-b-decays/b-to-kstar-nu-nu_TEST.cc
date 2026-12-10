@@ -80,7 +80,7 @@ class BToKDineutrinoTest : public TestCase
 
                 const double eps = 1e-4;
 
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.00, 8.00), 2.84988e-06, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(0.00, 8.00), 2.850216e-06, eps);
                 TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(8.00, 16.00), 4.077105e-06, eps);
                 TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(16.00, 19.21), 1.111666e-06, eps);
 

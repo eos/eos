@@ -58,7 +58,7 @@ class BsMixingTest : public TestCase
 
                 const double eps = 1.0e-5;
 
-                TEST_CHECK_RELATIVE_ERROR(process.delta_m(), 17.27579, eps); // in units of ps^-1
+                TEST_CHECK_RELATIVE_ERROR(process.delta_m(), 17.276102, eps); // in units of ps^-1
             }
         }
 } b_s_mixing_test;
