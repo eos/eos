@@ -373,23 +373,21 @@ namespace eos
     double
     SMComponent<components::QCD>::m_c_msbar(const double & mu) const
     {
-        double m_c_0       = _m_c_MSbar__qcd();
-        double alpha_s_mu0 = alpha_s(m_c_0);
+        double       m_c_0       = _m_c_MSbar__qcd();
+        const double alpha_s_mu0 = this->alpha_s(m_c_0, 4);
 
         if (mu >= _mu_c__qcd)
         {
             if (mu <= _mu_b__qcd)
             {
-                return QCD::m_q_msbar(m_c_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_c_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_b = alpha_s(_mu_b__qcd);
-            m_c_0            = QCD::m_q_msbar(m_c_0, alpha_s_mu0, alpha_s_b, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_b;
+            m_c_0 = QCD::m_q_msbar(m_c_0, alpha_s_mu0, this->alpha_s(_mu_b__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu <= _mu_t__qcd)
             {
-                return QCD::m_q_msbar(m_c_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+                return QCD::m_q_msbar(m_c_0, this->alpha_s(_mu_b__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_c_msbar: Running of m_c_MSbar to mu > mu_t not yet implemented");
