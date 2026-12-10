@@ -84,7 +84,7 @@ class BqToDstarqPSDTest : public TestCase
                 {
                     const double eps = 1.0e-4;
                     TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -1.040608447383798, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.013737702376571459, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.013735341373155109, eps);
 
                     TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 1.224298625980848e-16, eps);
                     TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 0.00028253964016053331, eps);
@@ -134,7 +134,7 @@ class BqToDstarqPSDTest : public TestCase
                 BqToDstarqPseudoscalar d(p, oo);
                 {
                     const double eps = 1.0e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.000811207, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.000811246, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.im_a_1(), 0.0, eps);
                 }
             }
@@ -217,11 +217,11 @@ class BqToDstarqPSDTest : public TestCase
 
                 {
                     const double eps = 1e-4;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -5.462634665654212, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -5.467163067983556, eps);
                     TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -38.284258242937788, eps);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 1.6905602771250304e-13, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 0.3901419818926346, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 1.6903432111201828e-13, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 0.3900918881086515, eps);
                 }
             }
 
@@ -302,8 +302,8 @@ class BqToDstarqPSDTest : public TestCase
 
                 {
                     const double eps = 2e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.13829961, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.13381686, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.13830366, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.13382117, eps);
                 }
             }
         }

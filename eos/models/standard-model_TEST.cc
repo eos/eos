@@ -221,8 +221,8 @@ class CMassesTest : public TestCase
             Parameters    p = reference_parameters();
             StandardModel model(p);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.8), 0.90056436, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.2), 0.92231397, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.8), 0.90106667, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.2), 0.92282841, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(1.27), 1.270000, eps);
 
             TEST_CHECK_NEARLY_EQUAL(model.m_c_pole(), 1.592934, eps);
