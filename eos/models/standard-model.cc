@@ -712,22 +712,14 @@ namespace eos
 
         const double alpha_s_mu_0 = QCD::alpha_s(_mu_0__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
 
-        double alpha_s_m_t_pole = 0.0;
-        if (_mu_t__sbnunu <= _m_t_pole__sbnunu)
-        {
-            alpha_s_m_t_pole = QCD::alpha_s(_mu_t__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__sbnunu, alpha_s_m_t_pole, _mu_t__sbnunu, beta6);
-        }
-        else
-        {
-            Log::instance()->message("sm_component<sbnunu>.wc", ll_error) << "mu_t > m_t_pole!";
-
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
-        }
+        // 6 active flavors in the pole-to-MSbar conversion, 5 active flavors in the running
+        const double alpha_s_mu_t       = QCD::alpha_s(_mu_t__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
+        const double alpha_s_6_m_t_pole = QCD::alpha_s(_m_t_pole__sbnunu, QCD::alpha_s_recouple_os(alpha_s_mu_t, _mu_t__sbnunu, _m_t_pole__sbnunu, nf), _mu_t__sbnunu, beta6);
+        const double alpha_s_5_m_t_pole = QCD::alpha_s(_m_t_pole__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
 
         // calculate m_t at the matching scale in the MSbar scheme
-        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__sbnunu, alpha_s_m_t_pole, nf);
-        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__sbnunu, alpha_s_6_m_t_pole, nf);
+        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
         const double x_t                = power_of<2>(m_t_mu_0 / _m_W__sbnunu);
         const double x_t2 = power_of<2>(x_t), x_t3 = power_of<3>(x_t), x_t4 = power_of<4>(x_t);
 
