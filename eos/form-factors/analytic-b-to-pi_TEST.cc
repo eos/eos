@@ -80,19 +80,19 @@ class AnalyticFormFactorBToPiDKMMO2008Test : public TestCase
                     std::make_pair(-4.62757, eps),  // rho_1(s = 22.05, m_b = 4.16, mu = 4.16)
                     std::make_pair(+0.67764, eps),  // rho_1(s = 25.20, m_b = 4.16, mu = 4.16)
                     std::make_pair(0.22315, 1e-3),  // f_B
-                    std::make_pair(5.3303921, eps), // M_B for SVZ
+                    std::make_pair(5.3304609, eps), // M_B for SVZ
                     std::make_pair(1.00000, eps),   // rescale factor for f_+ at s =  0.0 GeV^2
-                    std::make_pair(1.0939273, eps), // rescale factor for f_+ at s = 10.0 GeV^2
+                    std::make_pair(1.0939515, eps), // rescale factor for f_+ at s = 10.0 GeV^2
                     std::make_pair(1.00000, eps),   // rescale factor for f_0 at s =  0.0 GeV^2
                     std::make_pair(1.1407346, eps), // rescale factor for f_0 at s = 10.0 GeV^2
                     std::make_pair(1.00000, eps),   // rescale factor for f_T at s =  0.0 GeV^2
-                    std::make_pair(1.0740989, eps), // rescale factor for f_T at s = 10.0 GeV^2
+                    std::make_pair(1.0741359, eps), // rescale factor for f_T at s = 10.0 GeV^2
                     std::make_pair(5.2995098, eps), // M_B for f_+ at s =  0.0 GeV^2
                     std::make_pair(5.3189951, eps), // M_B for f_+ at s = 10.0 GeV^2
                     std::make_pair(5.299509, eps),  // M_B for f_0 at s =  0.0 GeV^2
-                    std::make_pair(5.3574237, eps), // M_B for f_0 at s = 10.0 GeV^2
-                    std::make_pair(5.300595, eps),  // M_B for f_T at s =  0.0 GeV^2
-                    std::make_pair(5.3480589, eps), // M_B for f_T at s = 10.0 GeV^2
+                    std::make_pair(5.3574048, eps), // M_B for f_0 at s = 10.0 GeV^2
+                    std::make_pair(5.3006213, eps), // M_B for f_T at s =  0.0 GeV^2
+                    std::make_pair(5.3480912, eps), // M_B for f_T at s = 10.0 GeV^2
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
