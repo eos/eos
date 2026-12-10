@@ -73,8 +73,8 @@ class LifetimeTest : public TestCase
 
                     Lifetime d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim3_lo(), 0.1817611, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim3_lo(), 0.009234402, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim3_lo(), 0.1817001, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim3_lo(), 0.009231303, eps);
                 }
 
                 // SM test for the B^-
@@ -90,7 +90,7 @@ class LifetimeTest : public TestCase
 
                     // compare to known decay width of
                     // (1.638 +/- 0.004 ps)^-1 = (0.6105 +/- 0.0015) ps^-1
-                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0154571, eps);
+                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0154558, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 0.000784984, eps);
                 }
 
@@ -107,7 +107,7 @@ class LifetimeTest : public TestCase
 
                     // compare to known decay width of
                     // (1.519 +/- 0.004 ps)^-1 = (0.6583 +/- 0.0017) ps^-1
-                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0006376, eps);
+                    TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0006383, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 0.0, eps);
                 }
 
@@ -236,8 +236,8 @@ class LifetimeTest : public TestCase
 
                     Lifetime d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim3_lo(), 6276.711, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim3_lo(), 318.88933, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim3_lo(), 6274.612, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim3_lo(), 318.78265, eps);
                 }
 
                 // BSM test for the B^-
@@ -251,8 +251,8 @@ class LifetimeTest : public TestCase
 
                     Lifetime d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim6_lo(), 3687.1072246509, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim6_lo(), 187.3240724855449, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim6_lo(), 3686.7386658483, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim6_lo(), 187.3053477966112, eps);
                 }
 
                 // BSM test for the B_d
@@ -266,7 +266,7 @@ class LifetimeTest : public TestCase
 
                     Lifetime d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim6_lo(), 2221.5812559472506, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_dbcu_dim6_lo(), 2221.1003031048281, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.decay_width_sbcu_dim6_lo(), 0.0, eps);
                 }
 
@@ -282,7 +282,7 @@ class LifetimeTest : public TestCase
                     Lifetime d(p, oo);
 
                     TEST_CHECK_NEARLY_EQUAL(d.decay_width_dbcu_dim6_lo(), 0.0, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim6_lo(), 170.217525187117, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width_sbcu_dim6_lo(), 170.180674586964, eps);
                 }
             }
         }

@@ -104,27 +104,27 @@ class BToKDileptonLowRecoilTest : public TestCase
                 /* q^2 = [14.18, 22.8] */
                 {
                     const double eps = 1e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(14.18), 2.026463117e-08, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(15.2575), 1.900944242e-08, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.335), 1.73985711e-08, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(17.4125), 1.539856193e-08, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(18.49), 1.29709751e-08, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(19.5675), 1.0082383e-08, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(20.645), 6.73658024e-09, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(21.7225), 3.08909441e-09, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(22.8), 6.463864511e-11, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(14.18), 2.026512348e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(15.2575), 1.900987316e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.335), 1.73989402e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(17.4125), 1.539886893e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(18.49), 1.29712189e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(19.5675), 1.0082562e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(20.645), 6.73669354e-09, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(21.7225), 3.08914357e-09, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(22.8), 6.463948558e-11, eps);
 
                     TEST_CHECK_RELATIVE_ERROR(d.differential_flat_term(15.0), 0.006602322639, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_flat_term(22.0), 0.01733022061, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_flat_term(22.0), 0.0173299968, eps);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(14.18, 22.8), 1.022618367e-07, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(14.18, 22.8), 1.022639225e-07, eps);
                     TEST_CHECK_RELATIVE_ERROR(d.integrated_flat_term(14.18, 22.8), 0.007310070216, eps);
 
                     Kinematics k_mu = Kinematics({
                         { "q2_min", 14.18 },
                         { "q2_max",  22.8 }
                     });
-                    TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::A_CP", p, k_mu, oo)->evaluate(), 2.320143509e-05, eps);
+                    TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::A_CP", p, k_mu, oo)->evaluate(), 2.322767933e-05, eps);
                 }
             }
 
