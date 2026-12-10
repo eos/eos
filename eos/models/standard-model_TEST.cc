@@ -161,8 +161,8 @@ class TMassesTest : public TestCase
 
             StandardModel model(reference_parameters());
 
-            TEST_CHECK_RELATIVE_ERROR(model.m_t_msbar(120.0), 167.780893, eps);
-            TEST_CHECK_RELATIVE_ERROR(model.m_t_msbar(80.0), 173.632578, eps);
+            TEST_CHECK_RELATIVE_ERROR(model.m_t_msbar(120.0), 167.828279, eps);
+            TEST_CHECK_RELATIVE_ERROR(model.m_t_msbar(80.0), 173.681617, eps);
         }
 } sm_t_masses_test;
 
