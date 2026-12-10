@@ -274,11 +274,11 @@ class UDMassesTest : public TestCase
             Parameters    p = reference_parameters();
             StandardModel model(p);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(1.0), 0.01053355, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(1.0), 0.01048068, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(2.0), 0.008000, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(3.0), 0.0072383, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(4.0), 0.00682376, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(5.0), 0.00655137, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_ud_msbar(5.0), 0.00655502, eps);
         }
 } sm_ud_masses_test;
 

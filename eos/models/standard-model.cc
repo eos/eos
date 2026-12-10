@@ -469,23 +469,21 @@ namespace eos
     double
     SMComponent<components::QCD>::m_ud_msbar(const double & mu) const
     {
-        double m_ud_0      = _m_u_MSbar__qcd() + _m_d_MSbar__qcd();
-        double alpha_s_mu0 = alpha_s(2.0);
+        double       m_ud_0      = _m_u_MSbar__qcd() + _m_d_MSbar__qcd();
+        const double alpha_s_mu0 = this->alpha_s(2.0, 4);
 
         if (mu >= 2.0)
         {
             if (mu <= _mu_b__qcd)
             {
-                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_b = alpha_s(_mu_b__qcd);
-            m_ud_0           = QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s_b, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_b;
+            m_ud_0 = QCD::m_q_msbar(m_ud_0, alpha_s_mu0, this->alpha_s(_mu_b__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu <= _mu_t__qcd)
             {
-                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+                return QCD::m_q_msbar(m_ud_0, this->alpha_s(_mu_b__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_ud_msbar: Running of m_ud_MSbar to mu > mu_t not yet implemented");
@@ -494,16 +492,14 @@ namespace eos
         {
             if (mu >= _mu_c__qcd)
             {
-                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_c = alpha_s(_mu_c__qcd);
-            m_ud_0           = QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s_c, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_c;
+            const double m_ud_c = QCD::m_q_msbar(m_ud_0, alpha_s_mu0, this->alpha_s(_mu_c__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu >= 1.0)
             {
-                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
+                return QCD::m_q_msbar(m_ud_c, this->alpha_s(_mu_c__qcd, 3), this->alpha_s(mu, 3), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_ud_msbar: Running of m_ud_MSbar to mu < 1.0 GeV not yet implemented");
