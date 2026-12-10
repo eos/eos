@@ -450,7 +450,7 @@ namespace eos
 
         // cf. [MvR:1999A], Eq. (12), pp. 4-5 for alpha_s = alpha_s(m_q_pole)
         // thus we return m_b(mu)
-        return m_q_pole * (1.0 + a_s * (-4.0 / 3.0 + a_s * (1.04 * nf - 14.3323 + a_s * (-0.65269 * nf * nf + 26.9239 * nf - 198.8068))));
+        return m_q_pole * (1.0 + a_s * (-4.0 / 3.0 + a_s * (1.0414 * nf - 14.3323 + a_s * (-0.65269 * nf * nf + 26.9239 * nf - 198.7068))));
     }
 
     double
