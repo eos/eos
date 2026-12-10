@@ -584,3 +584,28 @@ class WilsonCoefficientsSBNuNuTest : public TestCase
             }
         }
 } wilson_coefficients_sbnunu_test;
+
+class WilsonCoefficientsUCTest : public TestCase
+{
+    public:
+        WilsonCoefficientsUCTest() :
+            TestCase("wilson_coefficients_uc_test")
+        {
+        }
+
+        virtual void
+        run() const
+        {
+            /* Test comparing alpha_s of WET and SM below, at, and above uc::mu_b */
+            for (const double mu : { 1.5, 4.18, 10.0 })
+            {
+                Parameters p = Parameters::Defaults();
+                p["uc::mu"]  = mu;
+
+                StandardModel   sm(p);
+                WilsonScanModel wsm(p, Options{});
+
+                TEST_CHECK_RELATIVE_ERROR(sm.wilson_coefficients_uc(LeptonFlavor::muon, false)._alpha_s, wsm.wilson_coefficients_uc(LeptonFlavor::muon, false)._alpha_s, 1e-14);
+            }
+        }
+} wilson_coefficients_uc_test;

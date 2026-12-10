@@ -754,8 +754,9 @@ namespace eos
     /* c->u Wilson coefficients */
     WilsonScanComponent<components::WET::UC>::WilsonScanComponent(const Parameters & p, const Options &, ParameterUser & u) :
         _alpha_s_Z__uc(p["QCD::alpha_s(MZ)"], u),
-        _mu_b__uc(p["QCD::mu_b"], u),
+        _mu_0b__uc(p["uc::mu_b"], u),
         _m_Z__uc(p["mass::Z"], u),
+        _m_b_MSbar__uc(p["mass::b(MSbar)"], u),
         _mu__uc(p["uc::mu"], u),
         /* c->u */
         _re_c1(p["uc::Re{c1}"], u),
@@ -901,11 +902,12 @@ namespace eos
             throw InternalError("WilsonScan presently only implements 'e' and 'mu' lepton flavors");
         }
 
+        // 4 active flavors below uc::mu_b, as in the SM
         double alpha_s = 0.0;
-        if (_mu__uc < _mu_b__uc)
+        if (_mu__uc <= _mu_0b__uc)
         {
-            alpha_s = QCD::alpha_s(_mu_b__uc, _alpha_s_Z__uc, _m_Z__uc, QCD::beta_function_nf_5);
-            alpha_s = QCD::alpha_s(_mu__uc, alpha_s, _mu_b__uc, QCD::beta_function_nf_4);
+            alpha_s = QCD::alpha_s(_mu_0b__uc, _alpha_s_Z__uc, _m_Z__uc, QCD::beta_function_nf_5);
+            alpha_s = QCD::alpha_s(_mu__uc, QCD::alpha_s_decouple_si(alpha_s, _mu_0b__uc, _m_b_MSbar__uc, 4.0), _mu_0b__uc, QCD::beta_function_nf_4);
         }
         else
         {
