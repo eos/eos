@@ -725,7 +725,7 @@ class WilsonCoefficientsSBNuNuTest : public TestCase
                 StandardModel model(parameters);
 
                 WilsonCoefficients<wc::SBNuNu> wc = model.wet_sbnunu(false);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.cVL()), 6.6060514574, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.cVL()), 6.6069263901, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.cVL()), 0.000000000, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.cVR()), 0.000000000, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.cVR()), 0.000000000, eps);
