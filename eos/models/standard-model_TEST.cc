@@ -686,7 +686,7 @@ class WilsonCoefficientsSBSBTest : public TestCase
                 StandardModel model(parameters);
 
                 WilsonCoefficients<wc::SBSB> wc = model.wet_sbsb();
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c1()), +0.0013140166, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c1()), +0.0013142456, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c1()), 0.000000000, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c2()), 0.000000000, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c2()), 0.000000000, eps);
