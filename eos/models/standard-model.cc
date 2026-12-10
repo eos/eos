@@ -940,7 +940,6 @@ namespace eos
         _G_Fermi__deltabs2(p["WET::G_Fermi"], u),
         _alpha_s_Z__deltabs2(p["QCD::alpha_s(MZ)"], u),
         _mu_t__deltabs2(p["QCD::mu_t"], u),
-        _mu_b__deltabs2(p["QCD::mu_b"], u),
         _mu_c__deltabs2(p["QCD::mu_c"], u),
         _sw2__deltabs2(p["GSW::sin^2(theta)"], u),
         _m_t_pole__deltabs2(p["mass::t(pole)"], u),
@@ -966,40 +965,22 @@ namespace eos
 
         // only evolve the wilson coefficients for 5 active flavors
         static const double nf    = 5.0;
-        static const auto & beta4 = QCD::beta_function_nf_4;
         static const auto & beta5 = QCD::beta_function_nf_5;
         static const auto & beta6 = QCD::beta_function_nf_6;
 
         // calculate all alpha_s values
         const double alpha_s_mu_0 = QCD::alpha_s(_mu_0__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
+        const double alpha_s      = QCD::alpha_s(_mu__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
 
-        double alpha_s = 0.0;
-        if (_mu__deltabs2 < _mu_b__deltabs2)
-        {
-            alpha_s = QCD::alpha_s(_mu_b__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
-            alpha_s = QCD::alpha_s(_mu__deltabs2, alpha_s, _mu_b__deltabs2, beta4);
-        }
-        else
-        {
-            alpha_s = QCD::alpha_s(_mu__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
-        }
-
-        double alpha_s_m_t_pole = 0.0;
-        if (_mu_t__deltabs2 <= _m_t_pole__deltabs2)
-        {
-            alpha_s_m_t_pole = QCD::alpha_s(_mu_t__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs2, alpha_s_m_t_pole, _mu_t__deltabs2, beta6);
-        }
-        else
-        {
-            Log::instance()->message("sm_component<deltabs2>.wc", ll_error) << "mu_t > m_t_pole!";
-
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
-        }
+        // 6 active flavors in the pole-to-MSbar conversion, 5 active flavors in the running
+        const double alpha_s_mu_t = QCD::alpha_s(_mu_t__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
+        const double alpha_s_6_m_t_pole =
+                QCD::alpha_s(_m_t_pole__deltabs2, QCD::alpha_s_recouple_os(alpha_s_mu_t, _mu_t__deltabs2, _m_t_pole__deltabs2, nf), _mu_t__deltabs2, beta6);
+        const double alpha_s_5_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
 
         // calculate m_t at the matching scale in the MSbar scheme
-        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__deltabs2, alpha_s_m_t_pole, nf);
-        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__deltabs2, alpha_s_6_m_t_pole, nf);
+        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
 
         // calculate dependent inputs
         const double log_t = std::log(_mu_0__deltabs2 / _m_W__deltabs2);
