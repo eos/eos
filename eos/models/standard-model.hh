@@ -264,7 +264,6 @@ namespace eos
             /* QCD parameters */
             UsedParameter _alpha_s_Z__uc;
             UsedParameter _mu_t__uc;
-            UsedParameter _mu_b__uc;
             UsedParameter _mu_c__uc;
 
             /* GSW parameters */
