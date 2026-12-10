@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2017-2018 Danny van Dyk
+ * Copyright (c) 2017-2026 Danny van Dyk
  * Copyright (c) 2018 Elena Graverini
  *
  * This file is part of the EOS project. EOS is free software;
@@ -55,10 +55,10 @@ class LambdaBToLambdaC2595LeptonNeutrinoTest : public TestCase
             static constexpr double s_min = 0.011163612964000001;
             TEST_CHECK_RELATIVE_ERROR(d.a_l(s_max - 0.1), 0.3170446650730, eps);
             TEST_CHECK_RELATIVE_ERROR(d.b_l(s_max - 0.1), 0.2657218590415, eps);
-            TEST_CHECK_RELATIVE_ERROR(d.c_l(s_max - 0.1), -0.0122146493426, eps);
+            TEST_CHECK_RELATIVE_ERROR(d.c_l(s_max - 0.1), -0.0120966728484, eps);
             TEST_CHECK_RELATIVE_ERROR(d.a_l(s_max - 3.0), 7.6237858620049, eps);
-            TEST_CHECK_RELATIVE_ERROR(d.b_l(s_max - 3.0), -1.7643518917646, eps);
-            TEST_CHECK_RELATIVE_ERROR(d.c_l(s_max - 3.0), -3.02057556788, eps);
+            TEST_CHECK_RELATIVE_ERROR(d.b_l(s_max - 3.0), -1.742226819298, eps);
+            TEST_CHECK_RELATIVE_ERROR(d.c_l(s_max - 3.0), -2.98765122761, eps);
             TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(s_min, s_max), 0.0436467078537, eps);
             TEST_CHECK_RELATIVE_ERROR(d.integrated_forward_backward_asymmetry(s_min, s_max), -0.0824034043085, eps);
 

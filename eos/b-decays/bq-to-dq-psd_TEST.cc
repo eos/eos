@@ -2,7 +2,7 @@
 
 /*
  * Copyright (c) 2023-2024 Stefan Meiser
- * Copyright (c) 2025      Danny van Dyk
+ * Copyright (c) 2025-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -84,11 +84,11 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1.0e-4;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 1.067522724418928, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), 0.019071548384034125, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 1.067256914512767, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), 0.019016287956074428, eps);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 1.4232505232528867e-16, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 0.00032845906180813356, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 1.4225394397402279e-16, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 0.0003282890079994731, eps);
                 }
             }
 
@@ -136,7 +136,7 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1.0e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 0.000808643, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 0.000811246, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.im_a_1(), 0.0, eps);
                 }
             }
@@ -220,11 +220,11 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1e-4;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 105.15257194597605, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), 116.73543418483666, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 105.11731888143647, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), 116.78922802538824, eps);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 3.081825190307355e-12, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 7.1122644546898695, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.decay_width(), 3.082468109116967e-12, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 7.1136192745335247, eps);
                 }
             }
 
@@ -305,8 +305,8 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1.5e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.313783, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.200495, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.3151039, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.20116092, eps);
                 }
             }
         }

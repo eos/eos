@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -149,17 +149,17 @@ class BToXsGammaNLOTest : public TestCase
                     TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
                 }
 
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.6), 3.13699e-4, eps);
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.8), 3.09211e-4, eps);
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(2.0), 3.00017e-4, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.6), 3.1446509e-04, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.8), 3.0999441e-04, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(2.0), 3.0086085e-04, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.6), 2.21890, 1e-5);
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.8), 2.22731, 1e-5);
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(2.0), 2.24520, 1e-5);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.6), 2.2181797, 1e-5);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.8), 2.2265935, 1e-5);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(2.0), 2.2445164, 1e-5);
 
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(1.6), 0.0423421, 1e-7);
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(1.8), 0.0379255, 1e-7);
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(2.0), 0.0323984, 1e-7);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(1.6), 0.042303952, 1e-7);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(1.8), 0.037893404, 1e-7);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(2.0), 0.032372998, 1e-7);
             }
         }
 } b_to_x_s_gamma_nlo_test;

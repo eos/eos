@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2014 Danny van Dyk
+ * Copyright (c) 2014-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -61,11 +61,11 @@ class PionLCDAsTest : public TestCase
                 PionLCDAs                                           pi(p, Options{});
                 Diagnostics                                         diagnostics = pi.diagnostics();
                 static const std::vector<std::pair<double, double>> reference{
-                    std::make_pair(+1.00000, 1e-5), // c_rge(mu = 1.0 GeV)
-                    std::make_pair(+0.94850, 1e-5), // c_rge(mu = 2.0 GeV)
-                    std::make_pair(+0.92874, 1e-5), // c_rge(mu = 3.0 GeV)
-                    std::make_pair(+0.91708, 1e-5), // c_rge(mu = 4.0 GeV)
-                    std::make_pair(+0.90893, 1e-5), // c_rge(mu = 5.0 GeV)
+                    std::make_pair(+1.00000, 1e-5),   // c_rge(mu = 1.0 GeV)
+                    std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
+                    std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
+                    std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
+                    std::make_pair(+0.9121646, 1e-5), // c_rge(mu = 5.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -80,14 +80,14 @@ class PionLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(pi.a1(2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.a1(3.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.a2(1.0), 0.17, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.a2(2.0), 0.126731, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.a2(3.0), 0.112741, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.a2(2.0), 0.1286559, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.a2(3.0), 0.1147316, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.a3(1.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.a3(2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.a3(3.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.a4(1.0), 0.06, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.a4(2.0), 0.0391213, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.a4(3.0), 0.0329952, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.a4(2.0), 0.0399896, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.a4(3.0), 0.0338467, eps);
 
                 // scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(pi.phi(0.0, 1.0), 0.0, eps);
@@ -98,9 +98,9 @@ class PionLCDAsTest : public TestCase
 
                 // scale mu = 2.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(pi.phi(0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi(0.3, 2.0), 1.14718, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi(0.5, 2.0), 1.32488, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi(0.7, 2.0), 1.14718, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi(0.3, 2.0), 1.1450084, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi(0.5, 2.0), 1.322995, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi(0.7, 2.0), 1.1450084, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.phi(1.0, 2.0), 0.0, eps);
             }
 
@@ -110,47 +110,47 @@ class PionLCDAsTest : public TestCase
 
                 // coefficients at mu = 1.0 GeV, 2.0 GeV and 3.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(pi.f3(1.0), 0.0045, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.f3(2.0), 0.003257533016, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.f3(3.0), 0.002864248153, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.mu3(1.0), 1.846891546, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.f3(2.0), 0.003314006083, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.f3(3.0), 0.002922133482, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.mu3(1.0), 1.87607312, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.mu3(2.0), 2.434973113, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.mu3(3.0), 2.697044518, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.eta3(1.0), 0.01868720856, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.eta3(2.0), 0.0102592843, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.eta3(3.0), 0.008143983155, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.mu3(3.0), 2.69097196, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.eta3(1.0), 0.01839438031, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.eta3(2.0), 0.0104371407, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.eta3(3.0), 0.008328689047, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.omega3(1.0), -1.5, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.omega3(2.0), -1.124800783, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.omega3(3.0), -1.002982205, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.omega3(2.0), -1.141543797, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.omega3(3.0), -1.020329822, eps);
 
                 // phi3p, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.1, 1.0), 1.23826201, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.2, 1.0), 0.9881149354, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.3, 1.0), 0.8447555249, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.1, 1.0), 1.23455594, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.2, 1.0), 0.9883084845, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.3, 1.0), 0.8471702912, eps);
 
                 // phi3p, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.1, 2.0), 1.133511907, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.2, 2.0), 0.9981866083, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.3, 2.0), 0.9160656408, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.1, 2.0), 1.135622573, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.2, 2.0), 0.9979334453, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3p(0.3, 2.0), 0.9146027882, eps);
 
                 // phi3s, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.1, 1.0), 0.7314560406, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.2, 1.0), 1.083769561, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.3, 1.0), 1.219383352, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.1, 1.0), 0.7284780178, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.2, 1.0), 1.081844375, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.3, 1.0), 1.220019814, eps);
 
                 // phi3s, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.1, 2.0), 0.6416920521, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.2, 2.0), 1.025740317, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.3, 2.0), 1.238428959, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.1, 2.0), 0.6435482731, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.2, 2.0), 1.026940298, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s(0.3, 2.0), 1.238035215, eps);
 
                 // phi3s first derivative, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.1, 1.0), 5.109423904, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.2, 1.0), 2.207592431, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.3, 1.0), 0.6981685276, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.1, 1.0), 5.104610938, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.2, 1.0), 2.229250779, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.3, 1.0), 0.7246398414, eps);
 
                 // phi3s first derivative, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.1, 2.0), 4.964350791, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.2, 2.0), 2.860421439, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.3, 2.0), 1.496070648, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.1, 2.0), 4.967350744, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.2, 2.0), 2.84692165, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi3s_d1(0.3, 2.0), 1.4795709, eps);
             }
 
             /* Twist 4 */
@@ -163,9 +163,9 @@ class PionLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(pi.psi4(0.3, 1.0), -0.31200, eps);
 
                 // psi4, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.psi4(0.1, 2.0), 0.457400047, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.psi4(0.2, 2.0), 0.03977391713, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.psi4(0.3, 2.0), -0.2585304614, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.psi4(0.1, 2.0), 0.461835038, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.psi4(0.2, 2.0), 0.0401595685, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.psi4(0.3, 2.0), -0.2610371953, eps);
 
                 // phi4, scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(pi.phi4(0.1, 1.0), 0.1251436378, eps);
@@ -173,9 +173,9 @@ class PionLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(pi.phi4(0.3, 1.0), 0.5319181541, eps);
 
                 // phi4, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4(0.1, 2.0), 0.0970109977, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4(0.2, 2.0), 0.2750149814, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4(0.3, 2.0), 0.4401094031, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4(0.1, 2.0), 0.0982450071, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4(0.2, 2.0), 0.2780460676, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4(0.3, 2.0), 0.4444052804, eps);
 
                 // phi4_d1, scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(pi.phi4_d1(0.1, 1.0), 2.009344535, eps);
@@ -183,9 +183,9 @@ class PionLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(pi.phi4_d1(0.3, 1.0), 1.591165695, eps);
 
                 // phi4_d1, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d1(0.1, 2.0), 1.59767376, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d1(0.2, 2.0), 1.815871935, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d1(0.3, 2.0), 1.420124887, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d1(0.1, 2.0), 1.6161188, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d1(0.2, 2.0), 1.831817129, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d1(0.3, 2.0), 1.429434175, eps);
 
                 // phi4_d2, scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(pi.phi4_d2(0.1, 1.0), 7.725680617, eps);
@@ -193,9 +193,9 @@ class PionLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(pi.phi4_d2(0.3, 1.0), -7.102416399, eps);
 
                 // phi4_d2, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d2(0.1, 2.0), 7.194679231, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d2(0.2, 2.0), -1.686311876, eps);
-                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d2(0.3, 2.0), -5.678881509, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d2(0.1, 2.0), 7.229642189, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d2(0.2, 2.0), -1.746874139, eps);
+                TEST_CHECK_NEARLY_EQUAL(pi.phi4_d2(0.3, 2.0), -5.742999012, eps);
             }
         }
 } pi_lcdas_test;

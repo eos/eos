@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2014 Danny van Dyk
+ * Copyright (c) 2014-2026 Danny van Dyk
  * Copyright (c) 2017 Elena Graverini
  *
  * This file is part of the EOS project. EOS is free software;
@@ -64,13 +64,13 @@ class HQETOneHalfFormFactorsTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(ff->f_long_a(s_max), 0.0, eps);
             TEST_CHECK_NEARLY_EQUAL(ff->f_perp_a(s_max), 0.0, eps);
 
-            TEST_CHECK_NEARLY_EQUAL(ff->f_time_v(s_max - 3.0), 0.9739324, eps);
-            TEST_CHECK_NEARLY_EQUAL(ff->f_long_v(s_max - 3.0), 0.2487909, eps);
-            TEST_CHECK_NEARLY_EQUAL(ff->f_perp_v(s_max - 3.0), 0.1707046, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_time_v(s_max - 3.0), 0.9710915, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_long_v(s_max - 3.0), 0.2480361, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_perp_v(s_max - 3.0), 0.1692274, eps);
 
-            TEST_CHECK_NEARLY_EQUAL(ff->f_time_a(s_max - 3.0), 0.1809885, eps);
-            TEST_CHECK_NEARLY_EQUAL(ff->f_long_a(s_max - 3.0), 0.8387119, eps);
-            TEST_CHECK_NEARLY_EQUAL(ff->f_perp_a(s_max - 3.0), 0.8467812, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_time_a(s_max - 3.0), 0.1803767, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_long_a(s_max - 3.0), 0.8358516, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_perp_a(s_max - 3.0), 0.8437739, eps);
         }
 } hqet_one_half_form_factors_test;
 
@@ -112,14 +112,14 @@ class HQETThreeHalfFormFactorsTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(ff->f_perp12_a(s_max), 0.0, eps);
             TEST_CHECK_NEARLY_EQUAL(ff->f_perp32_a(s_max), 0.0, eps);
 
-            TEST_CHECK_NEARLY_EQUAL(ff->f_time12_v(s_max - 3.0), 0.7297828, eps);
-            TEST_CHECK_NEARLY_EQUAL(ff->f_long12_v(s_max - 3.0), 0.1034446, eps);
-            TEST_CHECK_NEARLY_EQUAL(ff->f_perp12_v(s_max - 3.0), -0.1125738, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_time12_v(s_max - 3.0), 0.7269712, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_long12_v(s_max - 3.0), 0.1027057, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_perp12_v(s_max - 3.0), -0.1140262, eps);
             TEST_CHECK_NEARLY_EQUAL(ff->f_perp32_v(s_max - 3.0), 0.0408266, eps);
 
-            TEST_CHECK_NEARLY_EQUAL(ff->f_time12_a(s_max - 3.0), 0.1251307, eps);
-            TEST_CHECK_NEARLY_EQUAL(ff->f_long12_a(s_max - 3.0), 0.7419465, eps);
-            TEST_CHECK_NEARLY_EQUAL(ff->f_perp12_a(s_max - 3.0), 0.7770269, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_time12_a(s_max - 3.0), 0.1245275, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_long12_a(s_max - 3.0), 0.739102, eps);
+            TEST_CHECK_NEARLY_EQUAL(ff->f_perp12_a(s_max - 3.0), 0.7740352, eps);
             TEST_CHECK_NEARLY_EQUAL(ff->f_perp32_a(s_max - 3.0), 0.0089753, eps);
         }
 } hqet_three_half_form_factors_test;

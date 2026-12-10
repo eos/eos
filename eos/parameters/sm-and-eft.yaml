@@ -970,9 +970,9 @@ groups:
       # Wilson coefficients C1 - C6 at mu = 4.2 GeV to NNLL accuary as calculated in the SM by EOS's StandardModel class.
       # For the calculations, cf. [BMU:1999A].
       "b->s::c1" :
-          central: -0.29063621
-          min:     -0.29063621
-          max:     -0.29063621
+          central: -0.2891430202
+          min:     -0.2891430202
+          max:     -0.2891430202
           unit:     '1'
           latex:    \mathcal{C}_1
           comment:  'cf. @REF[BMU:1999A]@, eqs. (1) and (2)'
@@ -984,35 +984,35 @@ groups:
           latex:    \mathcal{C}_2
           comment:  'cf. @REF[BMU:1999A]@, eqs. (1) and (2)'
       "b->s::c3" :
-          central: -0.00616220
-          min:     -0.00616220
-          max:     -0.00616220
+          central: -0.006115322975
+          min:     -0.006115322975
+          max:     -0.006115322975
           unit:     '1'
           latex:    \mathcal{C}_3
           comment:  'cf. @REF[BMU:1999A]@, eqs. (1) and (2)'
       "b->s::c4" :
-          central: -0.08730376
-          min:     -0.08730376
-          max:     -0.08730376
+          central: -0.08690332416
+          min:     -0.08690332416
+          max:     -0.08690332416
           unit:     '1'
           latex:    \mathcal{C}_4
           comment:  'cf. @REF[BMU:1999A]@, eqs. (1) and (2)'
       "b->s::c5" :
-          central: +0.00042854
-          min:     +0.00042854
-          max:     +0.00042854
+          central: +0.0004251603769
+          min:     +0.0004251603769
+          max:     +0.0004251603769
           unit:     '1'
           latex:    \mathcal{C}_5
           comment:  'cf. @REF[BMU:1999A]@, eqs. (1) and (2)'
       "b->s::c6" :
-          central: +0.00115807
-          min:     +0.00115807
-          max:     +0.00115807
+          central: +0.001147456154
+          min:     +0.001147456154
+          max:     +0.001147456154
           unit:     '1'
           latex:    \mathcal{C}_6
           comment:  'cf. @REF[BMU:1999A]@, eqs. (1) and (2)'
       "b->s::Re{c7}" :
-          central: -0.33726473
+          central: -0.336928182
           min:     -1.0
           max:     +1.0
           unit:     '1'
@@ -1026,14 +1026,14 @@ groups:
           latex:    \mathrm{Im}\, \mathcal{C}_7
           comment:  'cf. @REF[BMU:1999A]@, eqs. (1) and (2)'
       "b->s::c8" :
-          central: -0.18288898
-          min:     -0.18288898
-          max:     -0.18288898
+          central: -0.1826682432
+          min:     -0.1826682432
+          max:     -0.1826682432
           unit:     '1'
           latex:    \mathcal{C}_8
           comment:  'cf. @REF[BMU:1999A]@, eqs. (1) and (2)'
       "b->see::Re{c9}" :
-          central: +4.27342842
+          central: +4.270563043
           min:     -15.0
           max:     +15.0
           unit:     '1'
@@ -1047,7 +1047,7 @@ groups:
           latex:    \mathrm{Im}\, \mathcal{C}_9^{(e)}
           comment:  'cf. @REF[BHvD:2012A]@, eqs. (2) and (3)'
       "b->see::Re{c10}" :
-          central: -4.16611761
+          central: -4.167475363
           min:     -15.0
           max:     +15.0
           unit:     '1'
@@ -1061,7 +1061,7 @@ groups:
           latex:    \mathrm{Im}\, \mathcal{C}_{10}^{(e)}
           comment:  'cf. @REF[BHvD:2012A]@, eqs. (2) and (3)'
       "b->smumu::Re{c9}" :
-          central: +4.27342842
+          central: +4.270563043
           min:     -15.0
           max:     +15.0
           unit:     '1'
@@ -1075,7 +1075,7 @@ groups:
           latex:    \mathrm{Im}\, \mathcal{C}_9^{(\mu)}
           comment:  'cf. @REF[BHvD:2012A]@, eqs. (2) and (3)'
       "b->smumu::Re{c10}" :
-          central: -4.16611761
+          central: -4.167475363
           min:     -15.0
           max:     +15.0
           unit:     '1'
@@ -2038,9 +2038,9 @@ groups:
           unit:    'GeV'
         # Vector coefficients
       'sbnunu::Re{cVL}' :
-          central: 6.613114906357177
-          min:     6.613114906357177
-          max:     6.613114906357177
+          central: 6.614610288714351
+          min:     6.614610288714351
+          max:     6.614610288714351
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{s}b\bar{\nu}\nu}_{V_L}'
           unit:    '1'
       'sbnunu::Im{cVL}' :
@@ -2129,7 +2129,7 @@ groups:
           unit:    'GeV'
       # Unprimed coefficients
       'sbcu::Re{c1}' :
-          central: -0.041469
+          central: -0.0416166684
           min:     0.0
           max:     0.0
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{s}b\bar{c}u}_{1}'
@@ -2141,7 +2141,7 @@ groups:
           latex:   '\mathrm{Im}\, \mathcal{C}^{\bar{s}b\bar{c}u}_{1}'
           unit:    '1'
       'sbcu::Re{c2}' :
-          central: -0.899772
+          central: -0.8991398517
           min:     0.0
           max:     0.0
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{s}b\bar{c}u}_{2}'
@@ -2153,7 +2153,7 @@ groups:
           latex:   '\mathrm{Im}\, \mathcal{C}^{\bar{s}b\bar{c}u}_{2}'
           unit:    '1'
       'sbcu::Re{c3}' :
-          central: 0.011126
+          central: 0.0111786867
           min:     0.0
           max:     0.0
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{s}b\bar{c}u}_{3}'
@@ -2165,7 +2165,7 @@ groups:
           latex:   '\mathrm{Im}\, \mathcal{C}^{\bar{s}b\bar{c}u}_{3}'
           unit:    '1'
       'sbcu::Re{c4}' :
-          central: 0.194904
+          central: 0.1948013799
           min:     0.0
           max:     0.0
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{s}b\bar{c}u}_{4}'
@@ -2399,7 +2399,7 @@ groups:
           unit:    'GeV'
       # Unprimed coefficients
       'dbcu::Re{c1}' :
-          central: -0.041469
+          central: -0.0416166684
           min:     0.0
           max:     0.0
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{d}b\bar{c}u}_{1}'
@@ -2411,7 +2411,7 @@ groups:
           latex:   '\mathrm{Im}\, \mathcal{C}^{\bar{d}b\bar{c}u}_{1}'
           unit:    '1'
       'dbcu::Re{c2}' :
-          central: -0.899772
+          central: -0.8991398517
           min:     0.0
           max:     0.0
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{d}b\bar{c}u}_{2}'
@@ -2423,7 +2423,7 @@ groups:
           latex:   '\mathrm{Im}\, \mathcal{C}^{\bar{d}b\bar{c}u}_{2}'
           unit:    '1'
       'dbcu::Re{c3}' :
-          central: 0.011126
+          central: 0.0111786867
           min:     0.0
           max:     0.0
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{d}b\bar{c}u}_{3}'
@@ -2435,7 +2435,7 @@ groups:
           latex:   '\mathrm{Im}\, \mathcal{C}^{\bar{d}b\bar{c}u}_{3}'
           unit:    '1'
       'dbcu::Re{c4}' :
-          central: 0.194904
+          central: 0.1948013799
           min:     0.0
           max:     0.0
           latex:   '\mathrm{Re}\, \mathcal{C}^{\bar{d}b\bar{c}u}_{4}'

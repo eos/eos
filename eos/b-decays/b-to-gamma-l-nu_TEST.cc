@@ -58,7 +58,7 @@ class BToGammaLeptonNeutrinoTest : public TestCase
             p["B->gamma::M^2@FLvD2022QCDF"]   = 1.25;
             p["decay-constant::B_u"]          = 0.192;
             p["mass::B_u"]                    = 5.27929;
-            p["mass::b(MSbar)"]               = 4.453796188717916; // fix m_b_pole@1-loop to 4.8
+            p["mass::b(MSbar)"]               = 4.45470022069619; // fix m_b_pole@1-loop to 4.8
             p["mass::rho^+"]                  = 0.77526;
             p["B::lambda_E^2"]                = 0.0625;
             p["B::lambda_H^2"]                = 0.125;

@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010, 2011, 2012, 2014 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -44,6 +44,30 @@ namespace eos
              * @param beta        parameters of QCD beta function that control the running
              */
             static double alpha_s(const double & mu, const double & alpha_s_0, const double & mu_0, const BetaFunction & beta, unsigned int loop_order = 4);
+
+            /*!
+             * Decouple a heavy quark from alpha_s, i.e., convert alpha_s^(n_l + 1)(mu) into alpha_s^(n_l)(mu).
+             *
+             * Calculation according to [CKS:2000A], using the scale-invariant MSbar mass m_h(m_h).
+             *
+             * @param alpha_s     alpha_s with n_l + 1 active flavors at the scale mu
+             * @param mu          matching scale
+             * @param m_h         scale-invariant MSbar mass of the heavy quark
+             * @param n_l         number of light flavors
+             */
+            static double alpha_s_decouple_si(const double & alpha_s, const double & mu, const double & m_h, const double & n_l, unsigned int loop_order = 4);
+
+            /*!
+             * Add a heavy quark to alpha_s, i.e., convert alpha_s^(n_l)(mu) into alpha_s^(n_l + 1)(mu).
+             *
+             * Calculation according to [CKS:2000A], using the pole mass M_h.
+             *
+             * @param alpha_s     alpha_s with n_l active flavors at the scale mu
+             * @param mu          matching scale
+             * @param m_h         pole mass of the heavy quark
+             * @param n_l         number of light flavors
+             */
+            static double alpha_s_recouple_os(const double & alpha_s, const double & mu, const double & m_h, const double & n_l, unsigned int loop_order = 4);
 
             /*!
              * Calculate RGE running of quark mass m_q in the MSbar scheme.
@@ -105,6 +129,21 @@ namespace eos
              * @param beta        parameters of QCD beta function that control the calculation
              */
             static double m_q_kin(const double & m_q, const double & alpha_s, const double & mu, const BetaFunction & beta);
+
+            /*!
+             * Calculate the b-quark mass in the kinetic scheme from its MSbar mass, including the effects of the charm-quark mass.
+             *
+             * Calculation according to [FSS:2020A], scheme B, up to O(alpha_s^3).
+             *
+             * @param m_b_msbar   b-quark mass in the MSbar scheme at the scale mu_s
+             * @param alpha_s_4   alpha_s with four active flavors at the scale mu_s
+             * @param mu_s        renormalization scale of the MSbar mass and of alpha_s
+             * @param m_c_msbar   c-quark mass in the MSbar scheme at the scale mu_c
+             * @param mu_c        renormalization scale of the charm-quark mass
+             * @param mu          Wilsonian cutoff of the kinetic scheme
+             */
+            static double m_b_kin_with_charm(const double & m_b_msbar, const double & alpha_s_4, const double & mu_s, const double & m_c_msbar, const double & mu_c,
+                                             const double & mu, unsigned int loop_order = 3);
 
             /*!
              * The quadratic casimir operator for the fundamental representation of SU(3).

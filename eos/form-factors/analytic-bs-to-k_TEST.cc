@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2014-2025 Danny van Dyk
+ * Copyright (c) 2014-2026 Danny van Dyk
  * Copyright (c) 2023 Carolina Bolognani
  *
  * This file is part of the EOS project. EOS is free software;
@@ -140,26 +140,26 @@ class AnalyticFormFactorBsToKDKMMO2008Test : public TestCase
                 });
 
                 // LO, tw2
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(-5.0), 0.1167663129, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(-1.0), 0.1484394092, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(0.0), 0.1584577215, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(1.0), 0.169560937, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(5.0), 0.2285685098, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(10.0), 0.3595046485, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(-5.0), 0.117491343, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(-1.0), 0.1493078082, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(0.0), 0.159371786, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(1.0), 0.170525952, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(5.0), 0.2298127545, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw2(10.0), 0.3612845436, eps);
 
                 // LO, tw3
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(-5.0), 0.1261998773, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(-1.0), 0.1628625335, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(0.0), 0.1745584606, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(1.0), 0.1875771, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(5.0), 0.2578032862, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(10.0), 0.4208530654, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(-5.0), 0.1265950001, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(-1.0), 0.163322144, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(0.0), 0.1750384874, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(1.0), 0.1880802, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(5.0), 0.2584439617, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw3(10.0), 0.421867753, eps);
 
                 // LO, tw4
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw4(0.0), -0.001347845547, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw4(1.0), -0.001631829059, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw4(5.0), -0.003401789525, eps);
-                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw4(10.0), -0.008687803229, eps);
+                TEST_CHECK_NEARLY_EQUAL(ff.F_lo_tw4(10.0), -0.008837734591, eps);
 
                 // NLO, tw2
                 const auto nlo_eps = 400 * eps;
@@ -187,12 +187,12 @@ class AnalyticFormFactorBsToKDKMMO2008Test : public TestCase
                 AnalyticFormFactorBToPseudoscalarDKMMO2008<QuarkFlavor::bottom, QuarkFlavor::up, QuarkFlavor::down> ff_no_rescale(p, o);
 
                 // Ftil LO, tw3
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(-10.0), 0.02832490463, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(-1.0), 0.04520072704, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(0.0), 0.04803228036, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(1.0), 0.05115992429, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(5.0), 0.06773084243, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(10.0), 0.1057816771, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(-10.0), 0.02855109660113, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(-1.0), 0.04552121436434, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(0.0), 0.0483671894124, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(1.0), 0.05151046905828, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(5.0), 0.0681615706762, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw3(10.0), 0.10641062240034, 1. * eps);
 
                 // Ftil LO, tw4
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw4(-10.0), 0.001036568783, 1. * eps);
@@ -203,20 +203,20 @@ class AnalyticFormFactorBsToKDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_lo_tw4(10.0), 0.000621844038, 1. * eps);
 
                 // Ftil NLO, tw2
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(-10.0), 0.1980712141, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(-1.0), 0.2399580895, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(1e-5), 0.2455887772, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(1.0), 0.2514958573, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(5.0), 0.2774746283, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(10.0), 0.3145996418, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(-10.0), 0.19924733928597, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(-1.0), 0.24124006756997, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(1e-5), 0.24694149199762, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(1.0), 0.25280168769068, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(5.0), 0.27871542862752, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw2(10.0), 0.31582760989304, 1. * eps);
 
                 // Ftil NLO, tw3
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(-10.0), -0.1072388289, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(-1.0), -0.1771775591, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(1e-5), -0.1907704872, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(1.0), -0.206426068, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(5.0), -0.3023306927, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(10.0), -0.6125574901, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(-10.0), -0.10771827618969, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(-1.0), -0.17829586484251, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(1e-5), -0.19186260607394, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(1.0), -0.2077402001212, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(5.0), -0.3047156122407, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.Ftil_nlo_tw3(10.0), -0.61924028606113, 1. * eps);
 
                 // f0 form factor @ mu = 3.0
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_0(-10.0), 0.2233836095, 10. * eps);
@@ -227,12 +227,12 @@ class AnalyticFormFactorBsToKDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_0(10.0), 0.4053014335, 10. * eps);
 
                 // FT LO, tw2
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(-10.0), 0.02250363594, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(-1.0), 0.03357643699, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(0.0), 0.03535972602, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(1.0), 0.03730682314, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(5.0), 0.04724556234, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(10.0), 0.06789349568, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(-10.0), 0.02267646830318, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(-1.0), 0.03380964957557, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(0.0), 0.03560285483523, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(1.0), 0.03756088312213, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(5.0), 0.04755749488528, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw2(10.0), 0.06834119326734, 1. * eps);
 
                 // FT LO, tw3
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw3(-10.0), 0.01371275199, 1. * eps);
@@ -240,7 +240,7 @@ class AnalyticFormFactorBsToKDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw3(0.0), 0.02330854566, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw3(1.0), 0.0248455308, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw3(5.0), 0.03303953084, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw3(10.0), 0.05201170974, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw3(10.0), 0.05214803660698, 1. * eps);
 
                 // FT LO, tw4
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw4(-10.0), -0.0007575148009, 1. * eps);
@@ -251,29 +251,29 @@ class AnalyticFormFactorBsToKDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_lo_tw4(10.0), -0.004441057184, 1. * eps);
 
                 // FT NLO, tw2
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(-10.0), 0.102793122, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(-1.0), 0.1455997986, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(0.0), 0.151722538, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(1.0), 0.1581471538, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(5.0), 0.1864415337, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(10.0), 0.2181614612, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(-10.0), 0.10322276318115, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(-1.0), 0.14580617841434, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(0.0), 0.15188201193805, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(1.0), 0.15825167360117, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(5.0), 0.18619705873655, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw2(10.0), 0.21672504275896, 1. * eps);
 
                 // FT NLO, tw3
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(-10.0), -0.03143549821, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(-1.0), -0.06027476052, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(0.0), -0.06654060366, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(1.0), -0.07395675912, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(5.0), -0.1220326809, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(10.0), -0.2878912548, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(-1.0), -0.06061934148523, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(0.0), -0.06694858564115, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(1.0), -0.07444139202758, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(5.0), -0.12304828295357, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.FT_nlo_tw3(10.0), -0.29081017721313, 1. * eps);
 
                 // fT form factor @ mu = 3.0
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(-10.0), 0.1750151738, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(-5.0), 0.2170830843, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(-10.0), 0.17521609235543, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(-5.0), 0.21722427909554, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(-1.0), 0.2638103349, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(0.0), 0.278050279, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(1.0), 0.2935706186, 1. * eps);
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(5.0), 0.3722379609, 1. * eps);
-                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(10.0), 0.5313809249, 1. * eps);
+                TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_t(10.0), 0.53125822790592, 1. * eps);
             }
 
             {
