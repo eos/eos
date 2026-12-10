@@ -246,12 +246,11 @@ namespace eos
     double
     SMComponent<components::QCD>::m_t_msbar(const double & mu) const
     {
-        double alpha_s_m_t_pole   = this->alpha_s(_m_t_pole__qcd);
-        double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__qcd, alpha_s_m_t_pole, 5.0);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__qcd, this->alpha_s(_m_t_pole__qcd, 6), 5.0);
 
         if ((_mu_b__qcd <= mu) && (mu < _mu_t__qcd))
         {
-            return QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, this->alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+            return QCD::m_q_msbar(m_t_msbar_m_t_pole, this->alpha_s(_m_t_pole__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
         }
 
         throw InternalError("SMComponent<components::QCD>::m_t_msbar: Running of m_t_MSbar to mu >= mu_t or to mu < m_b not yet implemented");
