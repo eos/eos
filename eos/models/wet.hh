@@ -473,7 +473,6 @@ namespace eos
         protected:
             /* QCD parameters */
             UsedParameter _alpha_s_Z__deltabs1;
-            UsedParameter _mu_b__deltabs1;
 
             /* Masses */
             UsedParameter _m_Z__deltabs1;
