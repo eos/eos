@@ -572,10 +572,10 @@ class WilsonCoefficientsUCTest : public TestCase
                 StandardModel model(parameters);
 
                 WilsonCoefficients<wc::UC> wc = model.wilson_coefficients_uc(LeptonFlavor::muon, false);
-                TEST_CHECK_RELATIVE_ERROR(real(wc.c1()), -0.2885751044, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(wc.c2()), +1.010238707, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(wc.c1()), -0.2882541456, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(wc.c2()), +1.010219426, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c3()), +0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c4()), -0.01334699268, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c4()), -0.01336248198, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c5()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c6()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), +0.0, eps);
@@ -608,18 +608,18 @@ class WilsonCoefficientsUCTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(model.alpha_s(mu), +0.3819149620955742, eps);
 
                 WilsonCoefficients<wc::UC> wc = model.wilson_coefficients_uc(LeptonFlavor::muon, false);
-                TEST_CHECK_RELATIVE_ERROR(real(wc.c1()), -0.6408985029, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(wc.c2()), +1.035080112, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c3()), -0.008389740384, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c4()), -0.09539515309, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(wc.c1()), -0.6410056166, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(wc.c2()), +1.035053683, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c3()), -0.008428849428, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c4()), -0.09566609371, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c5()), +0.0005107304748, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c6()), +0.0009206347855, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c7()) * wc._alpha_s / (4.0 * M_PI), +0.00379367126, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c8()) * wc._alpha_s / (4.0 * M_PI), -0.002381085855, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c9()) * wc._alpha_s / (4.0 * M_PI), -0.01333389919, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), +0.1251018022, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c8()), -0.07851975337, eps);
-                TEST_CHECK_NEARLY_EQUAL(real(wc.c9()), -0.4397046303, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c7()) * wc._alpha_s / (4.0 * M_PI), +0.00380937457, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c8()) * wc._alpha_s / (4.0 * M_PI), -0.002391400329, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c9()) * wc._alpha_s / (4.0 * M_PI), -0.01337941182, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c7()), +0.1253427084, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c8()), -0.07868603841, eps);
+                TEST_CHECK_NEARLY_EQUAL(real(wc.c9()), -0.4402328206, eps);
                 TEST_CHECK_NEARLY_EQUAL(real(wc.c10()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c1()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c2()), +0.0, eps);

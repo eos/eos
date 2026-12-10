@@ -1042,7 +1042,6 @@ namespace eos
     SMComponent<components::WET::UC>::SMComponent(const Parameters & p, ParameterUser & u) :
         _alpha_s_Z__uc(p["QCD::alpha_s(MZ)"], u),
         _mu_t__uc(p["QCD::mu_t"], u),
-        _mu_b__uc(p["QCD::mu_b"], u),
         _mu_c__uc(p["QCD::mu_c"], u),
         _sw2__uc(p["GSW::sin^2(theta)"], u),
         _m_t_pole__uc(p["mass::t(pole)"], u),
@@ -1144,9 +1143,12 @@ namespace eos
 
         // next-to-next-to-leading order in alpha_s
         // calculate m_t at the matching scales in the MSbar scheme
-        const double alpha_s_m_t_pole   = QCD::alpha_s(_m_t_pole__uc, _alpha_s_Z__uc, _m_Z__uc, beta5);
-        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__uc, alpha_s_m_t_pole, 5.0);
-        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
+        // 6 active flavors in the pole-to-MSbar conversion, 5 active flavors in the running
+        const double alpha_s_mu_t       = QCD::alpha_s(_mu_t__uc, _alpha_s_Z__uc, _m_Z__uc, beta5);
+        const double alpha_s_6_m_t_pole = QCD::alpha_s(_m_t_pole__uc, QCD::alpha_s_recouple_os(alpha_s_mu_t, _mu_t__uc, _m_t_pole__uc, 5.0), _mu_t__uc, QCD::beta_function_nf_6);
+        const double alpha_s_5_m_t_pole = QCD::alpha_s(_m_t_pole__uc, _alpha_s_Z__uc, _m_Z__uc, beta5);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__uc, alpha_s_6_m_t_pole, 5.0);
+        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
         const double x                  = m_t_mu_0 * m_t_mu_0 / (_m_W__uc * _m_W__uc);
         const double T = -(16.0 * x + 8.0) * std::sqrt(4.0 * x - 1.0) * gsl_sf_clausen(2.0 * std::asin(1.0 / (2.0 * std::sqrt(x)))) + (16.0 * x + 20.0 / 3.0) * std::log(x)
                          + 32.0 * x + 112.0 / 9.0;
@@ -1157,8 +1159,8 @@ namespace eos
         if (_mu__uc <= _mu_0b__uc)
         {
             const double alpha_s_mu_b  = QCD::alpha_s(_mu_0b__uc, _alpha_s_Z__uc, _m_Z__uc, beta5);
-            const double alpha_s_mu_b4 = QCD::alpha_s(_mu_0b__uc, alpha_s_mu_b, _mu_0b__uc, beta4);
-            const double alpha_s_mu    = QCD::alpha_s(_mu__uc, alpha_s_mu_b, _mu_0b__uc, beta4);
+            const double alpha_s_mu_b4 = QCD::alpha_s_decouple_si(alpha_s_mu_b, _mu_0b__uc, _m_b_MSbar__uc, 4.0);
+            const double alpha_s_mu    = QCD::alpha_s(_mu__uc, alpha_s_mu_b4, _mu_0b__uc, beta4);
             wc._alpha_s                = alpha_s_mu;
             const double as            = alpha_s_mu / (4.0 * M_PI);
 
