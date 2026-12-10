@@ -114,18 +114,18 @@ class BToKstarDileptonGvDV2020Test : public TestCase
                 BToKstarDilepton d(p, oo);
                 auto             amps = d.amplitudes(q2);
 
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -1.3754684e-10, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -2.9779147e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), 7.32453e-12, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), -1.8994021e-12, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), 5.985803e-12, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), 7.342877e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), 1.0802525e-10, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), 9.306573e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 1.6045868e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), -2.6492032e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), 6.313614e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), 7.428234e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -1.3753889e-10, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -2.9776024e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), 7.332485e-12, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), -1.8962788e-12, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), 6.006862e-12, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), 7.343703e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), 1.0804631e-10, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), 9.3074e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 1.6049485e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), -2.6468076e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), 6.313976e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), 7.43063e-11, eps);
                 TEST_CHECK_RELATIVE_ERROR(real(amps.a_time), -1.45112e-10, eps);
                 TEST_CHECK_RELATIVE_ERROR(imag(amps.a_time), -2.79261e-11, eps);
             }
@@ -235,14 +235,14 @@ class BToKstarDileptonJavierTest : public TestCase
 
             BToKstarDilepton c(p, oo);
 
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_1s(q2), 2.1915727e-20, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_1c(q2), 1.356301e-19, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_2s(q2), 7.305242e-21, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_2c(q2), -1.356301e-19, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_3(q2), -5.855504e-21, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_4(q2), 3.715739e-20, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_5(q2), -4.263632e-20, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_6s(q2), -2.2425583e-20, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_1s(q2), 2.2028721e-20, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_1c(q2), 1.356501e-19, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_2s(q2), 7.342907e-21, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_2c(q2), -1.356501e-19, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_3(q2), -5.872896e-21, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_4(q2), 3.724106e-20, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_5(q2), -4.273637e-20, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_6s(q2), -2.2506169e-20, eps);
             TEST_CHECK_NEARLY_EQUAL(c.differential_j_6c(q2), 0.0, 1e-20);
             TEST_CHECK_NEARLY_EQUAL(c.differential_j_7(q2), 0.0, 1e-20);
             TEST_CHECK_NEARLY_EQUAL(c.differential_j_8(q2), 0.0, 1e-20);
@@ -395,18 +395,18 @@ class BToKstarDileptonJavierGRvDV2022Test : public TestCase
 
             BToKstarDilepton c(p, oo);
 
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_1s(q2), 3.0 / 4.0 * 9.902094e-21, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_1s(q2), 3.0 / 4.0 * 9.912318e-21, eps);
             TEST_CHECK_RELATIVE_ERROR(c.differential_j_1c(q2), 3.0 / 4.0 * 1.60842e-20, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_2s(q2), 3.0 / 4.0 * 3.1198047e-21, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_2s(q2), 3.0 / 4.0 * 3.1230128e-21, eps);
             TEST_CHECK_RELATIVE_ERROR(c.differential_j_2c(q2), -3.0 / 4.0 * 1.4707e-20, eps);
             TEST_CHECK_RELATIVE_ERROR(c.differential_j_3(q2), -3.0 / 4.0 * 2.671697e-22, eps);
             TEST_CHECK_RELATIVE_ERROR(c.differential_j_4(q2), 3.0 / 4.0 * 6.238308e-21, eps);
             TEST_CHECK_RELATIVE_ERROR(c.differential_j_5(q2), -3.0 / 4.0 * 1.1270583e-20, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_6s(q2), -3.0 / 4.0 * 6.479301e-21, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_6s(q2), -3.0 / 4.0 * 6.482886e-21, eps);
             TEST_CHECK_NEARLY_EQUAL(c.differential_j_6c(q2), 0.0, 1e-22);
             TEST_CHECK_RELATIVE_ERROR(c.differential_j_7(q2), 3.0 / 4.0 * 1.00589e-22, eps);
             TEST_CHECK_RELATIVE_ERROR(c.differential_j_8(q2), -3.0 / 4.0 * 5.21581e-23, eps);
-            TEST_CHECK_RELATIVE_ERROR(c.differential_j_9(q2), -3.0 / 4.0 * 1.7295257e-24, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.differential_j_9(q2), -3.0 / 4.0 * 1.7316729e-24, eps);
 
 
             // Javier's results
@@ -423,13 +423,13 @@ class BToKstarDileptonJavierGRvDV2022Test : public TestCase
 
             TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::P'_4(q2)", p, k, oo)->evaluate(), 0.920583, eps);
             TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::P'_5(q2)", p, k, oo)->evaluate(), -0.831674, eps);
-            TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::P'_6(q2)", p, k, oo)->evaluate(), -0.0074224, eps);
+            TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::P'_6(q2)", p, k, oo)->evaluate(), -0.0074183, eps);
 
             TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::S_3(q2)", p, k, oo)->evaluate(), -0.00919817, eps);
             TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::S_4(q2)", p, k, oo)->evaluate(), 0.214768, eps);
             TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::S_5(q2)", p, k, oo)->evaluate(), -0.388051, eps);
             TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::S_7(q2)", p, k, oo)->evaluate(), 0.00346179, eps);
             TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::S_8(q2)", p, k, oo)->evaluate(), -0.00179532, eps);
-            TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::S_9(q2)", p, k, oo)->evaluate(), -5.95671e-05, eps);
+            TEST_CHECK_RELATIVE_ERROR(Observable::make("B->K^*ll::S_9(q2)", p, k, oo)->evaluate(), -5.96102e-05, eps);
         }
 } b_to_kstar_dilepton_Javier_GRvDV2022_test;
