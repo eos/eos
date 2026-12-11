@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2025      Florian Herren
  *
  * This file is part of the EOS project. EOS is free software;
@@ -25,7 +25,10 @@
 #include <eos/utils/wrapped_forward_iterator-impl.hh>
 
 #include <algorithm>
+#include <atomic>
 #include <map>
+#include <memory>
+#include <ranges>
 
 namespace eos
 {
@@ -37,7 +40,12 @@ namespace eos
 
     template <> struct Implementation<Options>
     {
+            using UsageState = std::shared_ptr<std::atomic<OptionUsage>>;
+
             std::map<qnp::OptionKey, qnp::OptionValue> options;
+
+            // shared among all merged copies, so that a read anywhere marks the original entries
+            std::map<qnp::OptionKey, std::vector<UsageState>> usage;
 
             Implementation() {}
 
@@ -46,7 +54,32 @@ namespace eos
                 for (const auto & _option : _options)
                 {
                     options.insert(_option);
+                    usage.insert({ _option.first, { std::make_shared<std::atomic<OptionUsage>>(OptionUsage::none) } });
                 }
+            }
+
+            void
+            mark(const qnp::OptionKey & key, OptionUsage level) const
+            {
+                for (const auto & state : usage.at(key))
+                {
+                    auto current = state->load(std::memory_order_relaxed);
+                    while ((current < level) && ! state->compare_exchange_weak(current, level, std::memory_order_relaxed))
+                    {
+                    }
+                }
+            }
+
+            OptionUsage
+            usage_of(const qnp::OptionKey & key) const
+            {
+                OptionUsage result = OptionUsage::none;
+                for (const auto & state : usage.at(key))
+                {
+                    result = std::max(result, state->load(std::memory_order_relaxed));
+                }
+
+                return result;
             }
     };
 
@@ -96,13 +129,22 @@ namespace eos
             throw UnknownOptionError(key);
         }
 
+        _imp->mark(key, OptionUsage::read);
+
         return i->second;
     }
 
     bool
     Options::has(const qnp::OptionKey & key) const
     {
-        return _imp->options.end() != _imp->options.find(key);
+        if (_imp->options.end() == _imp->options.find(key))
+        {
+            return false;
+        }
+
+        _imp->mark(key, OptionUsage::queried);
+
+        return true;
     }
 
     void
@@ -116,6 +158,7 @@ namespace eos
         else
         {
             _imp->options.insert(std::make_pair(key, value));
+            _imp->usage.insert({ key, { std::make_shared<std::atomic<OptionUsage>>(OptionUsage::none) } });
         }
     }
 
@@ -128,6 +171,8 @@ namespace eos
         {
             return default_value;
         }
+
+        _imp->mark(key, OptionUsage::read);
 
         return i->second;
     }
@@ -171,6 +216,44 @@ namespace eos
         return _imp->options.empty();
     }
 
+    std::optional<qnp::OptionValue>
+    Options::peek(const qnp::OptionKey & key) const
+    {
+        auto i(_imp->options.find(key));
+        if (_imp->options.end() == i)
+        {
+            return std::nullopt;
+        }
+
+        return i->second;
+    }
+
+    OptionUsage
+    Options::usage(const qnp::OptionKey & key) const
+    {
+        if (_imp->usage.end() == _imp->usage.find(key))
+        {
+            throw UnknownOptionError(key);
+        }
+
+        return _imp->usage_of(key);
+    }
+
+    std::vector<qnp::OptionKey>
+    Options::unused_keys() const
+    {
+        std::vector<qnp::OptionKey> result;
+        for (const auto & key : _imp->usage | std::views::keys)
+        {
+            if (OptionUsage::read != _imp->usage_of(key))
+            {
+                result.push_back(key);
+            }
+        }
+
+        return result;
+    }
+
     UnknownOptionError::UnknownOptionError(const qnp::OptionKey & key) throw() :
         Exception("Unknown option: '" + key.str() + "'")
     {
@@ -192,18 +275,24 @@ namespace eos
         Options result;
 
         result._imp->options.insert(lhs._imp->options.cbegin(), lhs._imp->options.cend());
+        result._imp->usage.insert(lhs._imp->usage.cbegin(), lhs._imp->usage.cend());
 
-        /*
-         * merge all options from rhs into result. Make sure to overwrite
-         * existing lhs options with the same key.
-         */
-        for (auto o : rhs._imp->options)
+        for (const auto & [key, value] : rhs._imp->options)
         {
-            auto retval = result._imp->options.insert(o);
+            const auto & rhs_states = rhs._imp->usage.at(key);
+            auto [i, inserted]      = result._imp->options.insert({ key, value });
 
-            if (! retval.second)
+            if (inserted || (i->second != value))
             {
-                retval.first->second = o.second;
+                // an overridden lhs entry keeps its own state, so that it is reported as unused
+                i->second = value;
+                result._imp->usage.insert_or_assign(key, rhs_states);
+            }
+            else
+            {
+                // the same value: a read marks both entries
+                auto & states = result._imp->usage.at(key);
+                states.insert(states.end(), rhs_states.cbegin(), rhs_states.cend());
             }
         }
 
