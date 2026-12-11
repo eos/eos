@@ -479,6 +479,34 @@ class ObservableTest : public TestCase
                 TEST_CHECK_EQUAL(o.has("mass::ratio@has"), true);
                 TEST_CHECK_NO_THROW(o["mass::ratio@has"]);
             }
+
+            /* Test the usage of the options of an observable's name */
+            {
+                Parameters p = Parameters::Defaults();
+                Kinematics k{
+                    { "q2", 1.0 }
+                };
+
+                {
+                    QualifiedName name("B->D::f_+(q2);form-factors=BSZ2015,foo=bar");
+                    Options       o;
+
+                    auto observable = Observable::make(name, p, k, o);
+                    TEST_CHECK(OptionUsage::read == name.options().usage("form-factors"_ok));
+                    TEST_CHECK(OptionUsage::none == name.options().usage("foo"_ok));
+                }
+
+                {
+                    QualifiedName name("B->D::f_+(q2);form-factors=BCL2008");
+                    Options       o{
+                              { "form-factors"_ok, "BSZ2015"_ov }
+                    };
+
+                    auto observable = Observable::make(name, p, k, o);
+                    TEST_CHECK(OptionUsage::none == name.options().usage("form-factors"_ok));
+                    TEST_CHECK(OptionUsage::read == o.usage("form-factors"_ok));
+                }
+            }
         }
 
 } observable_test;

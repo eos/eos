@@ -20,6 +20,7 @@
 
 #include <eos/b-decays/signal-pdfs.hh>
 #include <eos/maths/power-of.hh>
+#include <eos/observable-impl.hh>
 #include <eos/rare-b-decays/signal-pdfs.hh>
 #include <eos/signal-pdf-impl.hh>
 #include <eos/signal-pdf.hh>
@@ -113,7 +114,10 @@ namespace eos
             auto i = signal_pdf_entries.find(name);
             if (signal_pdf_entries.end() != i)
             {
-                return i->second->make(parameters, kinematics, name.options() + _options);
+                auto result = i->second->make(parameters, kinematics, name.options() + _options);
+                impl::log_unused_options("[SignalPDF::make]", name, _options);
+
+                return result;
             }
         }
 

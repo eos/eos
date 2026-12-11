@@ -1843,6 +1843,29 @@ class ConstraintTest : public TestCase
                     }
                 }
             }
+
+            /* Test the usage of the options of a constraint's name */
+            {
+                {
+                    QualifiedName name("B->D::f_++f_0@HPQCD:2015A;form-factors=BCL2008,foo=bar");
+                    Options       o;
+
+                    Constraint c = Constraint::make(name, o);
+                    TEST_CHECK(OptionUsage::read == name.options().usage("form-factors"_ok));
+                    TEST_CHECK(OptionUsage::none == name.options().usage("foo"_ok));
+                }
+
+                {
+                    QualifiedName name("B->D::f_++f_0@HPQCD:2015A;form-factors=BCL2008");
+                    Options       o{
+                              { "form-factors"_ok, "BSZ2015"_ov }
+                    };
+
+                    Constraint c = Constraint::make(name, o);
+                    TEST_CHECK(OptionUsage::none == name.options().usage("form-factors"_ok));
+                    TEST_CHECK(OptionUsage::read == o.usage("form-factors"_ok));
+                }
+            }
         }
 } constraint_test;
 
