@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2025      Florian Herren
  *
  * This file is part of the EOS project. EOS is free software;
@@ -30,6 +30,7 @@
 #include <eos/utils/wrapped_forward_iterator.hh>
 
 #include <algorithm>
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <variant>
@@ -59,6 +60,16 @@ namespace eos
     struct UnspecifiedOptionError : public Exception
     {
             UnspecifiedOptionError(const qnp::OptionKey & key, const std::string & allowed = "") throw();
+    };
+
+    /*!
+     * How far an option has been consumed; the state of a key is never lowered.
+     */
+    enum class OptionUsage : std::uint8_t
+    {
+        none,
+        queried,
+        read
     };
 
     /*!
@@ -108,6 +119,17 @@ namespace eos
             std::string as_string() const;
 
             bool empty() const;
+            ///@}
+
+            ///@name Usage tracking
+            ///@{
+            /// Look up the value of a key without changing its usage.
+            std::optional<qnp::OptionValue> peek(const qnp::OptionKey & key) const;
+
+            OptionUsage usage(const qnp::OptionKey & key) const;
+
+            /// Keys whose value has not been read.
+            std::vector<qnp::OptionKey> unused_keys() const;
             ///@}
 
             ///@name Iteration over our options
