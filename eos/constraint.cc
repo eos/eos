@@ -208,10 +208,10 @@ namespace eos
 
                 for (const auto & [key, value] : this->options)
                 {
-                    if (options.has(key) && (value != options[key]))
+                    if (const auto user_value = options.peek(key); user_value && (value != *user_value))
                     {
                         Log::instance()->message("[GaussianConstraintEntry.make]", ll_debug) << "Constraint '" << name << "' provides option key '" << key << "' with value '"
-                                                                                             << value << "'; user is overriding this preset with '" << options[key] << "'";
+                                                                                             << value << "'; user is overriding this preset with '" << *user_value << "'";
                     }
                 }
 
@@ -442,10 +442,10 @@ namespace eos
 
                 for (const auto & [key, value] : this->options)
                 {
-                    if (options.has(key) && (value != options[key]))
+                    if (const auto user_value = options.peek(key); user_value && (value != *user_value))
                     {
                         Log::instance()->message("[LogGammaConstraintEntry.make]", ll_debug) << "Constraint '" << name << "' provides option key '" << key << "' with value '"
-                                                                                             << value << "'; user is overriding this preset with '" << options[key] << "'";
+                                                                                             << value << "'; user is overriding this preset with '" << *user_value << "'";
                     }
                 }
 
@@ -660,10 +660,10 @@ namespace eos
 
                 for (const auto & [key, value] : this->options)
                 {
-                    if (options.has(key) && (value != options[key]))
+                    if (const auto user_value = options.peek(key); user_value && (value != *user_value))
                     {
                         Log::instance()->message("[AmorosoConstraintEntry.make]", ll_debug) << "Constraint '" << name << "' provides option key '" << key << "' with value '"
-                                                                                            << value << "'; user is overriding this preset with '" << options[key] << "'";
+                                                                                            << value << "'; user is overriding this preset with '" << *user_value << "'";
                     }
                 }
 
@@ -952,11 +952,11 @@ namespace eos
                 {
                     for (const auto & [key, value] : this->options[i])
                     {
-                        if (options.has(key) && (value != options[key]))
+                        if (const auto user_value = options.peek(key); user_value && (value != *user_value))
                         {
                             Log::instance()->message("[MultivariateGaussianConstraintEntry.make]", ll_debug)
                                     << "Constraint '" << name << "' in observable '" << this->observable_names[i] << "' provides option key '" << key << "' with value '" << value
-                                    << "'; user is overriding this preset with '" << options[key] << "'";
+                                    << "'; user is overriding this preset with '" << *user_value << "'";
                         }
                     }
 
@@ -1415,11 +1415,11 @@ namespace eos
                 {
                     for (const auto & [key, value] : this->options[i])
                     {
-                        if (options.has(key) && (value != options[key]))
+                        if (const auto user_value = options.peek(key); user_value && (value != *user_value))
                         {
                             Log::instance()->message("[MultivariateGaussianCovarianceConstraintEntry.make]", ll_debug)
                                     << "Constraint '" << name << "' in observable '" << this->observables[i] << "' provides option key '" << key << "' with value '" << value
-                                    << "'; user is overriding this preset with '" << options[key] << "'";
+                                    << "'; user is overriding this preset with '" << *user_value << "'";
                         }
                     }
 
@@ -1887,11 +1887,11 @@ namespace eos
                 {
                     for (const auto & [key, value] : this->options[i])
                     {
-                        if (options.has(key) && (value != options[key]))
+                        if (const auto user_value = options.peek(key); user_value && (value != *user_value))
                         {
                             Log::instance()->message("[UniformBoundConstraintEntry.make]", ll_debug)
                                     << "Constraint '" << name << "' in observable '" << this->observable_names[i] << "' provides option key '" << key << "' with value '" << value
-                                    << "'; user is overriding this preset with '" << options[key] << "'";
+                                    << "'; user is overriding this preset with '" << *user_value << "'";
                         }
                     }
 
@@ -2206,11 +2206,11 @@ namespace eos
                 {
                     for (const auto & [key, value] : this->options[i])
                     {
-                        if (options.has(key) && (value != options[key]))
+                        if (const auto user_value = options.peek(key); user_value && (value != *user_value))
                         {
                             Log::instance()->message("[MixtureConstraintEntry.make]", ll_debug)
                                     << "Constraint '" << name << "' in observable '" << this->observables[i] << "' provides option key '" << key << "' with value '" << value
-                                    << "'; user is overriding this preset with '" << options[key] << "'";
+                                    << "'; user is overriding this preset with '" << *user_value << "'";
                         }
                     }
 

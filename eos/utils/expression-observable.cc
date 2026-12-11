@@ -195,10 +195,10 @@ namespace eos
         for (const auto & fo : _forced_options)
         {
             const auto & key = std::get<0>(fo);
-            if (options.has(key))
+            if (const auto user_value = options.peek(key))
             {
                 Log::instance()->message("[ExpressionObservableEntry.make]", ll_warning) << "Observable '" << _name << "' forces option key '" << key << "' to value '"
-                                                                                         << _forced_options[key] << "', overriding user-provided value '" << options[key] << "'";
+                                                                                         << std::get<1>(fo) << "', overriding user-provided value '" << *user_value << "'";
             }
         }
 

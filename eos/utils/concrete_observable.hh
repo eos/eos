@@ -208,10 +208,10 @@ namespace eos
             {
                 for (const auto & [key, forced_value] : _forced_options)
                 {
-                    if (options.has(key) && (options[key] != forced_value))
+                    if (const auto user_value = options.peek(key); user_value && (*user_value != forced_value))
                     {
                         Log::instance()->message("[ConcreteObservableEntry.make]", ll_error) << "Observable '" << _name << "' forces option key '" << key << "' to value '"
-                                                                                             << forced_value << "', overriding user-provided value '" << options[key] << "'";
+                                                                                             << forced_value << "', overriding user-provided value '" << *user_value << "'";
                     }
                 }
                 return ObservablePtr(new ConcreteObservable<Decay_, Args_...>(_name, parameters, kinematics, options + _forced_options, _function, _kinematics_names));
