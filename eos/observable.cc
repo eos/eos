@@ -151,6 +151,23 @@ namespace eos
         }
     }
 
+    void
+    impl::log_unused_options(const std::string & context, const QualifiedName & name, const Options & superseding_options)
+    {
+        for (const auto & [key, value, reason] : unused_options(name.options(), superseding_options))
+        {
+            std::string what;
+            switch (reason)
+            {
+                case UnusedOption::Reason::overridden: what = "is overridden by '" + key.str() + "=" + superseding_options.peek(key)->str() + "'"; break;
+                case UnusedOption::Reason::ignored:    what = "is recognized, but its value is ignored"; break;
+                case UnusedOption::Reason::unused:     what = "is not used"; break;
+            }
+
+            Log::instance()->message(context, ll_warning) << "Option '" << key.str() << "=" << value.str() << "' of '" << name.str() << "' " << what;
+        }
+    }
+
     ObservablePtr
     Observable::make(const QualifiedName & name, const Parameters & parameters, const Kinematics & kinematics, const Options & _options)
     {
@@ -161,7 +178,10 @@ namespace eos
             auto i = observable_entries.find(name);
             if (observable_entries.end() != i)
             {
-                return i->second->make(parameters, kinematics, name.options() + _options);
+                auto result = i->second->make(parameters, kinematics, name.options() + _options);
+                impl::log_unused_options("[Observable::make]", name, _options);
+
+                return result;
             }
         }
 

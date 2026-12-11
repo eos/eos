@@ -280,6 +280,42 @@ class OptionsUsageTest : public TestCase
 
                 TEST_CHECK(o.unused_keys().empty());
             }
+
+            // Classification of unused options of a name
+            {
+                Options name_options{
+                    { "a"_ok, "1"_ov },
+                    { "b"_ok, "2"_ov },
+                    { "c"_ok, "3"_ov },
+                    { "d"_ok, "4"_ov },
+                    { "e"_ok, "5"_ov },
+                };
+                Options superseding_options{
+                    { "c"_ok, "6"_ov },
+                    { "d"_ok, "4"_ov },
+                };
+
+                TEST_CHECK_EQUAL("1"_ov, name_options["a"_ok]);
+                TEST_CHECK(name_options.has("b"_ok));
+
+                const auto result = unused_options(name_options, superseding_options);
+                TEST_CHECK_EQUAL(3u, result.size());
+
+                TEST_CHECK("b"_ok == result[0].key);
+                TEST_CHECK("2"_ov == result[0].value);
+                TEST_CHECK(UnusedOption::Reason::ignored == result[0].reason);
+
+                TEST_CHECK("c"_ok == result[1].key);
+                TEST_CHECK("3"_ov == result[1].value);
+                TEST_CHECK(UnusedOption::Reason::overridden == result[1].reason);
+
+                TEST_CHECK("e"_ok == result[2].key);
+                TEST_CHECK("5"_ov == result[2].value);
+                TEST_CHECK(UnusedOption::Reason::unused == result[2].reason);
+
+                // classification leaves the usage state alone
+                TEST_CHECK(OptionUsage::none == superseding_options.usage("c"_ok));
+            }
         }
 } options_usage_test;
 

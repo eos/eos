@@ -148,6 +148,33 @@ namespace eos
     Options operator+ (const Options & lhs, const Options & rhs);
 
     /*!
+     * An option of a name whose value has not been read.
+     */
+    struct UnusedOption
+    {
+            enum class Reason : std::uint8_t
+            {
+                overridden, ///< superseded by a different value
+                ignored,    ///< looked up, but its value was not read
+                unused      ///< never looked up
+            };
+
+            qnp::OptionKey   key;
+            qnp::OptionValue value;
+            Reason           reason;
+    };
+
+    /*!
+     * Determine the options of a name whose values have not been read.
+     *
+     * Options superseded by the same value are not reported.
+     *
+     * @param name_options        The options of the name.
+     * @param superseding_options The options that supersede the options of the name.
+     */
+    std::vector<UnusedOption> unused_options(const Options & name_options, const Options & superseding_options);
+
+    /*!
      * Metadata of an Option, providing key, allowed values, and default value.
      */
     struct OptionSpecification

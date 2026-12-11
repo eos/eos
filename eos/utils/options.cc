@@ -286,6 +286,34 @@ namespace eos
         return result;
     }
 
+    std::vector<UnusedOption>
+    unused_options(const Options & name_options, const Options & superseding_options)
+    {
+        std::vector<UnusedOption> result;
+        for (const auto & key : name_options.unused_keys())
+        {
+            const auto value = *name_options.peek(key);
+
+            if (const auto superseding_value = superseding_options.peek(key))
+            {
+                if (*superseding_value != value)
+                {
+                    result.push_back({ key, value, UnusedOption::Reason::overridden });
+                }
+            }
+            else if (OptionUsage::queried == name_options.usage(key))
+            {
+                result.push_back({ key, value, UnusedOption::Reason::ignored });
+            }
+            else
+            {
+                result.push_back({ key, value, UnusedOption::Reason::unused });
+            }
+        }
+
+        return result;
+    }
+
     OptionSpecification::OptionSpecification(const OptionSpecification &) = default;
 
     OptionSpecification::OptionSpecification(const qnp::OptionKey & key_in, const std::vector<qnp::OptionValue> & allowed_values_in) :

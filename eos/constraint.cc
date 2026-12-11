@@ -20,6 +20,7 @@
 #include <eos/constraint.hh>
 #include <eos/maths/gsl-interface.hh>
 #include <eos/maths/power-of.hh>
+#include <eos/observable-impl.hh>
 #include <eos/statistics/log-likelihood.hh>
 #include <eos/utils/destringify.hh>
 #include <eos/utils/exception.hh>
@@ -2876,7 +2877,10 @@ namespace eos
             throw UnknownConstraintError(name);
         }
 
-        return e->second->make(e->first, name.options() + options); // options supersede name.options
+        auto result = e->second->make(e->first, name.options() + options); // options supersede name.options
+        impl::log_unused_options("[Constraint::make]", name, options);
+
+        return result;
     }
 
     template <> struct WrappedForwardIteratorTraits<Constraints::ConstraintIteratorTag>
