@@ -55,6 +55,8 @@ API_BASIC_CLASSES = {
     'Observables':        True,
     'Options':            False,
     'OptionUsage':        False,
+    'UnusedOption':       False,
+    'UnusedOptionReason': False,
     'Parameter':          False,
     'Parameters':         True,
     'QualifiedName':      False,

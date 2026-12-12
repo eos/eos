@@ -158,6 +158,27 @@ class OptionsUsageTests(unittest.TestCase):
             self.assertEqual(lhs.usage('form-factors'), lhs_usage)
             self.assertEqual(rhs.usage('form-factors'), eos.OptionUsage.read)
 
+    def test_repeated_forced_option(self):
+        "an option of a name that repeats the value of a forced option is used"
+
+        name = eos.QualifiedName('B_u->lnu::BR;q=u')
+        eos.Observable.make(name, eos.Parameters(), eos.Kinematics(), eos.Options())
+
+        self.assertEqual(list(eos.unused_options(name.options_part(), eos.Options())), [])
+
+    def test_unused_options(self):
+        "the unused options of a name are classified"
+
+        name    = eos.QualifiedName('B->D::f_+(q2);form-factors=BCL2008,foo=bar')
+        options = eos.Options({'form-factors': 'BSZ2015'})
+        eos.Observable.make(name, eos.Parameters(), eos.Kinematics(q2=1.0), options)
+
+        unused = { str(o.key): (str(o.value), o.reason) for o in eos.unused_options(name.options_part(), options) }
+        self.assertEqual(unused, {
+            'form-factors': ('BCL2008', eos.UnusedOptionReason.overridden),
+            'foo':          ('bar',     eos.UnusedOptionReason.unused),
+        })
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=5)
