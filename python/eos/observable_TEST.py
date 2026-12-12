@@ -135,5 +135,29 @@ class ReprHTMLTests(unittest.TestCase):
         self.assertIn   ('<tt>B->D::f_+[s^1/s^0](q2)</tt>', eos.Observables(prefix='B->D', showall=True)._repr_html_())
 
 
+class OptionsUsageTests(unittest.TestCase):
+
+    def test_usage(self):
+        "the usage of options passed to an observable is tracked"
+
+        options = eos.Options({'form-factors': 'BSZ2015', 'foo': 'bar'})
+        eos.Observable.make('B->D::f_+(q2)', eos.Parameters(), eos.Kinematics(q2=1.0), options)
+
+        self.assertEqual(options.usage('form-factors'), eos.OptionUsage.read)
+        self.assertEqual(options.usage('foo'), eos.OptionUsage.none)
+        self.assertEqual([str(key) for key in options.unused_keys()], ['foo'])
+
+    def test_merged_usage(self):
+        "reading merged options marks the set that supplied the value, or both sets if the values agree"
+
+        for lhs_value, rhs_value, lhs_usage in [('BSZ2015', 'BSZ2015', eos.OptionUsage.read), ('BCL2008', 'BSZ2015', eos.OptionUsage.none)]:
+            lhs = eos.Options({'form-factors': lhs_value})
+            rhs = eos.Options({'form-factors': rhs_value})
+            eos.Observable.make('B->D::f_+(q2)', eos.Parameters(), eos.Kinematics(q2=1.0), lhs + rhs)
+
+            self.assertEqual(lhs.usage('form-factors'), lhs_usage)
+            self.assertEqual(rhs.usage('form-factors'), eos.OptionUsage.read)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=5)

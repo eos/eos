@@ -62,8 +62,8 @@ class Analysis:
     Describes a Bayesian analysis in terms of a set of parameters, a log(likelihood),
     and a set containing one or more log(prior)s.
 
-    :param global_options: The options as (key, value) pairs that shall be forwarded to all theory predictions.
-    :type global_options: dict, optional
+    :param global_options: The options as (key, value) pairs that shall be forwarded to all theory predictions. An :class:`eos.Options` object is used as is, so that its reads by other consumers, e.g. external likelihood blocks, are recorded as well.
+    :type global_options: dict or :class:`eos.Options`, optional
     :param priors: The priors for this analysis as a list of prior descriptions. See :ref:`below <eos-Analysis-prior-descriptions>` for what consitutes a valid prior description.
     :type priors: collections.abc.Sequence
     :param likelihood: The likelihood as a list of individual constraints from the internal data base of experimental and theoretical constraints; cf. `the complete list of constraints <../reference/constraints.html>`_.
@@ -87,6 +87,11 @@ class Analysis:
             external_likelihood = []
         if global_options is None:
             global_options = {}
+        if isinstance(global_options, eos.Options):
+            self.global_options = global_options
+            global_options = { str(key): str(value) for key, value in global_options }
+        else:
+            self.global_options = eos.Options()
         if manual_constraints is None:
             manual_constraints = {}
         if fixed_parameters is None:
@@ -94,7 +99,6 @@ class Analysis:
         self.init_args = { 'priors': priors, 'likelihood': likelihood, 'external_likelihood': external_likelihood, 'global_options': global_options, 'manual_constraints': manual_constraints, 'fixed_parameters':fixed_parameters }
         self.parameters = parameters if parameters else eos.Parameters.Defaults()
         """The set of parameters used for this analysis."""
-        self.global_options = eos.Options()
         self._constraint_names = []
         self._log_likelihood = eos.LogLikelihood(self.parameters)
         self._log_posterior = eos.LogPosterior(self._log_likelihood)
@@ -285,6 +289,10 @@ class Analysis:
             eos.debug(f'used, but not included in any prior: \'{n}\'')
         for n in varied_parameter_names - used_parameter_names:
             eos.warn(f'likelihood does not depend on parameter \'{n}\'; remove from prior or check options!')
+
+        unused_global_options = [str(key) for key in self.global_options.unused_keys()]
+        if unused_global_options:
+            eos.info(f'likelihood does not use the global option(s): {", ".join(unused_global_options)}')
 
 
     def _u_to_par(self, u):
