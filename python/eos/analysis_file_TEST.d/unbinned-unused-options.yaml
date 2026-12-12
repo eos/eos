@@ -1,0 +1,22 @@
+# The signal PDF reads the global option 'scale', but nothing reads 'foo'. The name of the signal PDF
+# carries the option 'scale', which the global option overrides, and the option 'qux', which it does not read.
+priors:
+  - name: dummy-prior
+    descriptions:
+      - { 'parameter': 'mass::b(MSbar)', 'min': 4.0, 'max': 4.4, 'type': 'uniform' }
+
+likelihoods:
+  - name: unbinned-test
+    type: 'unbinned'
+    pdf: 'TestLegendre1D::P(z);scale=3.0,qux=quux'
+    data: './unbinned-data'
+
+posteriors:
+  - name: posterior
+    global_options:
+      scale: '2.0'
+      foo: 'bar'
+    prior:
+      - dummy-prior
+    likelihood:
+      - unbinned-test

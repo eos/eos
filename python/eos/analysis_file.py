@@ -42,6 +42,24 @@ from eos.validation_context import ValidationContext
 #      constraints; see ConstraintDeclarationDescription).
 SUPPORTED_FORMAT_VERSION = 2
 
+
+def _unused_option_severity(option):
+    # only an overridden option changes the result; an option that is not read may be a misspelled key
+    return Severity.ERROR if option.reason == eos.UnusedOptionReason.overridden else Severity.WARNING
+
+
+def _unused_option_message(name, option, superseding_options):
+    key, value = str(option.key), str(option.value)
+    if option.reason == eos.UnusedOptionReason.overridden:
+        # iterating leaves the usage of eos.Options alone, unlike a lookup
+        items = superseding_options.items() if isinstance(superseding_options, dict) else superseding_options
+        superseding_value = { str(k): str(v) for k, v in items }[key]
+        return f'Option \'{key}={value}\' of \'{name}\' is overridden by \'{key}={superseding_value}\''
+    if option.reason == eos.UnusedOptionReason.ignored:
+        return f'Option \'{key}={value}\' of \'{name}\' is recognized, but its value is ignored'
+    return f'Option \'{key}={value}\' of \'{name}\' is not used'
+
+
 class AnalysisFile:
     """Represents a collection of statistical analyses and their building blocks.
 
@@ -192,6 +210,12 @@ class AnalysisFile:
             unbinned likelihoods' data directories. Defaults to the current working directory.
         :type base_directory: str
         """
+        analysis, _ = self._analysis(_posterior, base_directory)
+        return analysis
+
+
+    def _analysis(self, _posterior, base_directory):
+        """Creates the analysis as analysis(), together with the qualified name and the options of each signal PDF."""
         self._load_declared_constraints(base_directory)
         context = AnalysisFileContext(base_directory=base_directory)
 
@@ -199,6 +223,8 @@ class AnalysisFile:
             raise RuntimeError(f'Cannot create analysis for unknown posterior: \'{_posterior}\'')
 
         posterior = self._posteriors[_posterior]
+        # shared by all consumers, so that their reads of the global options are recorded in one place
+        global_options = eos.Options(**posterior.global_options)
 
         prior = []
         for p in posterior.prior:
@@ -213,6 +239,7 @@ class AnalysisFile:
         likelihood = []
         manual_constraints = []
         external_likelihood = []
+        signal_pdfs = []
         for lh in posterior.likelihood:
             likelihood.extend(self._likelihoods[lh].constraints)
             manual_constraints.extend(self._likelihoods[lh].manual_constraints)
@@ -242,9 +269,10 @@ class AnalysisFile:
 
             # create an unbinned likelihood
             if self._likelihoods[lh].type == 'unbinned':
-                external_likelihood.append(self._unbinned_likelihood_block(self._likelihoods[lh], posterior, parameters, context))
+                block, qualified_name, options = self._unbinned_likelihood_block(self._likelihoods[lh], posterior, global_options, parameters, context)
+                external_likelihood.append(block)
+                signal_pdfs.append((self._likelihoods[lh].pdf, qualified_name, options))
 
-        global_options = posterior.global_options
         fixed_parameters = posterior.fixed_parameters
 
         #  Convert back to dictionaries (for now) as that is what Analysis expects
@@ -252,17 +280,20 @@ class AnalysisFile:
         likelihood = [ d["constraint"] for d in (asdict(lc) for lc in likelihood) ]
         manual_constraints = { d["name"]: d["info"] for d in (asdict(mc) for mc in manual_constraints) }
 
-        return eos.Analysis(prior, likelihood,
-                            external_likelihood=external_likelihood,
-                            global_options=global_options,
-                            manual_constraints=manual_constraints,
-                            fixed_parameters=fixed_parameters,
-                            parameters=parameters)
+        analysis = eos.Analysis(prior, likelihood,
+                                external_likelihood=external_likelihood,
+                                global_options=global_options,
+                                manual_constraints=manual_constraints,
+                                fixed_parameters=fixed_parameters,
+                                parameters=parameters)
+        return analysis, signal_pdfs
 
 
-    def _unbinned_likelihood_block(self, component, posterior, parameters, context):
-        """Build the eos.LogLikelihoodBlock.Unbinned<N>D block described by an unbinned likelihood component.
+    def _unbinned_likelihood_block(self, component, posterior, global_options, parameters, context):
+        """Build the eos.LogLikelihoodBlock.Unbinned<N>D block described by an unbinned likelihood component,
+        and return it together with the qualified name of its signal PDF and the options that supersede those of the name.
 
+        The posterior's global options are given as an eos.Options object, which records their usage.
         The component's data directory is resolved against the base directory of the given eos.AnalysisFileContext.
         """
         data = eos.data.UnbinnedLikelihood(context.data_path(component.data))
@@ -274,7 +305,8 @@ class AnalysisFile:
         for key, value in component.options.items():
             if key in posterior.global_options and posterior.global_options[key] != value:
                 eos.error(f'Global option {key}={posterior.global_options[key]} overrides option {key}={value} for likelihood component {component.name} when using posterior {posterior.name}.')
-        options = eos.Options(**(component.options | posterior.global_options))
+        options = eos.Options(**component.options) + global_options
+        qualified_name = eos.QualifiedName(component.pdf)
 
         # A throwaway cache: LogLikelihood.add() clones an external block into its own cache, so this
         # one only has to satisfy the identity check at construction time (see eos.DetectorLevelPDF).
@@ -283,11 +315,11 @@ class AnalysisFile:
             if component.poles:
                 raise ValueError(f"Likelihood component '{component.name}' declares poles, which require a resolution given as an expression (kind: expression)")
             kernel = data.resolution_kernel(cropped_axes, tolerance=component.tolerance)
-            pdf = eos.DetectorLevelPDF.make_from_grid(cache, component.pdf, options, cropped_axes, kernel)
+            pdf = eos.DetectorLevelPDF.make_from_grid(cache, qualified_name, options, cropped_axes, kernel)
         else:
             # resampled on every update, so that the resolution may depend on the parameters
             poles = [pole.to_dict() for pole in component.poles]
-            pdf = eos.DetectorLevelPDF.make_from_expression(cache, component.pdf, options, cropped_axes, data.resolution.expression, poles=poles)
+            pdf = eos.DetectorLevelPDF.make_from_expression(cache, qualified_name, options, cropped_axes, data.resolution.expression, poles=poles)
 
         rank = len(cropped_axes)
         try:
@@ -312,7 +344,8 @@ class AnalysisFile:
             raise ValueError(f"Likelihood component '{component.name}' contains no events within the {region}")
         eos.info(f"Likelihood component '{component.name}' contains {len(observations)} events")
 
-        return factory(cache, pdf, observations.reshape(-1), windows=windows if component.windows else None)
+        block = factory(cache, pdf, observations.reshape(-1), windows=windows if component.windows else None)
+        return block, qualified_name, options
 
 
     @staticmethod
@@ -343,6 +376,16 @@ class AnalysisFile:
 
     def observables(self, _posterior, _prediction, parameters):
         """Creates a list of eos.Observable objects for the named set of posterior and predictions."""
+        observables, _, _ = self._observables(_posterior, _prediction, parameters)
+        return observables
+
+
+    def _observables(self, _posterior, _prediction, parameters, posterior_options=None):
+        """Creates the observables as observables(), together with the qualified name, the merged options, and the
+        own options of each prediction entry, and the global options of the prediction.
+
+        The posterior's global options may be given as an eos.Options object, which then records their usage.
+        """
         if _posterior not in self._posteriors:
             raise RuntimeError(f'Cannot create observables for unknown posterior: \'{_posterior}\'')
         if _prediction not in self.predictions:
@@ -353,6 +396,10 @@ class AnalysisFile:
 
         global_options = posterior.global_options | prediction.global_options
         fixed_parameters = posterior.fixed_parameters | prediction.fixed_parameters
+
+        if posterior_options is None:
+            posterior_options = eos.Options(**posterior.global_options)
+        prediction_options = eos.Options(**prediction.global_options)
 
         for (p, v) in fixed_parameters.items():
             parameters.set(p, v)
@@ -373,12 +420,16 @@ class AnalysisFile:
 
 
         observables = []
+        names_and_options = []
         # keep the order in which unknown observables appear in the analysis file (without
         # duplicates), so the error message points the user at the offending entries in order
         unknown_observables = []
         for o in prediction.observables:
             # Update global options with any options specified for this particular observable in the AnalysisFile
-            local_options = eos.Options(**(global_options | o.options))
+            entry_options = eos.Options(**o.options)
+            local_options = posterior_options + prediction_options + entry_options
+            qualified_name = eos.QualifiedName(o.name)
+            names_and_options.append((o.name, qualified_name, local_options, entry_options))
 
             if type(o.kinematics) == dict:
                 kinematics = [o.kinematics]
@@ -390,7 +441,7 @@ class AnalysisFile:
                 # so that all of them can be reported together rather than only the first
                 try:
                     observables.append(eos.Observable.make(
-                        o.name,
+                        qualified_name,
                         parameters,
                         eos.Kinematics(k),
                         local_options
@@ -403,7 +454,7 @@ class AnalysisFile:
             names = ', '.join(str(name) for name in unknown_observables)
             raise RuntimeError(f'Prediction \'{_prediction}\' contains unknown observable names: {names}')
 
-        return observables
+        return observables, names_and_options, prediction_options
 
 
     def observable(self, _posterior, observable_name, analysis_parameters):
@@ -480,14 +531,47 @@ class AnalysisFile:
 
             for posterior in self._posteriors:
                 try:
-                    analysis = self.analysis(posterior, base_directory=base_directory)
+                    analysis, signal_pdfs = self._analysis(posterior, base_directory)
                     eos.info(f'Successfully created analysis for posterior \'{posterior}\'')
                     used_parameters = set(analysis.used_parameter_names)
+                    global_options = dict(self._posteriors[posterior].global_options)
+
+                    for name, unused in analysis.unused_name_options().items():
+                        diagnostics.extend(
+                            Diagnostic(('posteriors', posterior), _unused_option_severity(option), _unused_option_message(name, option, global_options))
+                            for option in unused
+                        )
+
+                    for name, qualified_name, options in signal_pdfs:
+                        for option in eos.unused_options(qualified_name.options_part(), options):
+                            diagnostic = Diagnostic(('posteriors', posterior), _unused_option_severity(option), _unused_option_message(name, option, options))
+                            if diagnostic not in diagnostics:
+                                diagnostics.append(diagnostic)
 
                     for prediction in self._predictions:
                         try:
-                            observables = self.observables(posterior, prediction, eos.Parameters())
+                            observables, names_and_options, prediction_options = self._observables(posterior, prediction, eos.Parameters(), analysis.global_options)
                             eos.info(f'Successfully created prediction \'{prediction}\' set for posterior \'{posterior}\'')
+                            # predictions are created once per posterior; report each finding once
+                            found = []
+                            for name, qualified_name, options, entry_options in names_and_options:
+                                found.extend(
+                                    Diagnostic(('predictions', prediction), _unused_option_severity(option), _unused_option_message(name, option, options))
+                                    for option in eos.unused_options(qualified_name.options_part(), options)
+                                )
+                                # nothing supersedes the options of an entry within its prediction
+                                found.extend(
+                                    Diagnostic(('predictions', prediction), Severity.WARNING, _unused_option_message(name, option, entry_options))
+                                    for option in eos.unused_options(entry_options, eos.Options())
+                                )
+                            found.extend(
+                                Diagnostic(
+                                    ('predictions', prediction, 'global_options', str(option.key)), Severity.WARNING,
+                                    f'Global option \'{option.key}={option.value}\' of prediction \'{prediction}\' is used by none of its observables'
+                                )
+                                for option in eos.unused_options(prediction_options, eos.Options())
+                            )
+                            diagnostics.extend(diagnostic for diagnostic in found if diagnostic not in diagnostics)
                             # a posterior's fixed parameters are merged into those of each of its
                             # predictions, so a parameter the likelihood ignores may still matter here
                             used_parameters.update(
@@ -500,6 +584,14 @@ class AnalysisFile:
                                 ('predictions', prediction), Severity.ERROR,
                                 f'cannot create observables for posterior \'{posterior}\': {e}'
                             ))
+
+                    # the likelihood and every prediction record their reads in the analysis' global options
+                    for key in map(str, analysis.global_options.unused_keys()):
+                        diagnostics.append(Diagnostic(
+                            ('posteriors', posterior, 'global_options', key), Severity.WARNING,
+                            f'Global option \'{key}={global_options[key]}\' is used by neither the '
+                            f'likelihood nor any prediction of posterior \'{posterior}\''
+                        ))
 
                     # A fixed parameter that neither the likelihood nor any prediction uses has no
                     # effect. Note that the used-parameter set is an upper bound: an implementation

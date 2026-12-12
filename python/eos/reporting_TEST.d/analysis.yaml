@@ -12,7 +12,7 @@ priors:
 likelihoods:
   - name: LH
     constraints:
-      - 'B^+->tau^+nu::BR@Belle:2014A;form-factors=BCL2008-4'
+      - 'B^+->tau^+nu::BR@Belle:2014A'
 
 posteriors:
   - name: CKM

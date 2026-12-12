@@ -1,0 +1,35 @@
+# The global option 'l' is overridden by the options of an observable in one prediction and by the
+# global options of the other prediction, so its value is never read.
+likelihoods:
+  - name: TH-pi
+    constraints:
+      - 'B->pi::f_++f_0@RBC+UKQCD:2015A'
+
+priors:
+  - name: FF-pi
+    descriptions:
+      - { 'parameter': 'B->pi::f_+(0)@BCL2008', 'min': 0.21, 'max': 0.32, 'type': 'uniform' }
+
+posteriors:
+  - name: overridden
+    prior:
+      - FF-pi
+    likelihood:
+      - TH-pi
+    global_options:
+      form-factors: 'BCL2008-4'
+      l: 'mu'
+
+predictions:
+  - name: pred-local
+    observables:
+      - name: 'B->pilnu::BR'
+        kinematics: { q2_min: 0.0, q2_max: 12.0 }
+        options: { l: 'e' }
+
+  - name: pred-global
+    global_options:
+      l: 'tau'
+    observables:
+      - name: 'B->pilnu::BR'
+        kinematics: { q2_min: 0.0, q2_max: 12.0 }

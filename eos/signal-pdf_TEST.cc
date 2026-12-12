@@ -173,3 +173,29 @@ class SignalPDFCloneTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(clone->evaluate(), std::log(4.0), 1.0e-10);
         }
 } signal_pdf_clone_test;
+
+class SignalPDFNameOptionsTest : public TestCase
+{
+    public:
+        SignalPDFNameOptionsTest() :
+            TestCase("signal_pdf_name_options_test")
+        {
+        }
+
+        virtual void
+        run() const
+        {
+            Parameters p = Parameters::Defaults();
+            Kinematics k{
+                {     "z", 2.0 },
+                { "z_min", 0.0 },
+                { "z_max", 4.0 }
+            };
+
+            const QualifiedName name("TestLegendre1D::P(z);scale=2.0,foo=bar");
+            auto                pdf = SignalPDF::make(name, p, k, Options{});
+            TEST_CHECK(pdf != nullptr);
+            TEST_CHECK(OptionUsage::read == name.options().usage("scale"_ok));
+            TEST_CHECK(OptionUsage::none == name.options().usage("foo"_ok));
+        }
+} signal_pdf_name_options_test;

@@ -34,6 +34,16 @@ likelihoods:
         sigma-stat: { hi: 1.0e-5, lo: -1.0e-5 }
         sigma-sys:  { hi: 0.0, lo: 0.0 }
         dof: 1
+      # a manual constraint whose name carries options, which are not supported
+      'Test::manual-constraint-with-options@Test:2026A;l=tau':
+        type: 'Gaussian'
+        observable: 'B_u->lnu::BR;l=tau'
+        kinematics: {}
+        options: {}
+        mean: 1.0e-4
+        sigma-stat: { hi: 1.0e-5, lo: -1.0e-5 }
+        sigma-sys:  { hi: 0.0, lo: 0.0 }
+        dof: 1
       # a manual constraint with a fresh name is fine (it does not collide with a built-in one)
       'Test::fresh-manual-constraint@Test:2026A':
         type: 'Gaussian'

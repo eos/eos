@@ -54,9 +54,13 @@ namespace eos
 {
     namespace test
     {
-        // Unnormalized PDF = z (4 - z) = 4 z - z^2; zeros at z = 0 and z = 4, maximum at z = 2.
+        // Unnormalized PDF = s z (4 - z) = s (4 z - z^2); zeros at z = 0 and z = 4, maximum at z = 2.
         class Legendre1DPDF : public ParameterUser
         {
+            private:
+                // the scale s cancels in the normalized PDF; it gives the tests an option that is read
+                FloatOption opt_scale;
+
             public:
                 static const std::vector<OptionSpecification> options;
 
@@ -64,18 +68,21 @@ namespace eos
 
                 static const std::string description;
 
-                Legendre1DPDF(const Parameters &, const Options &) {}
+                Legendre1DPDF(const Parameters &, const Options & o) :
+                    opt_scale(o, options, "scale"_ok)
+                {
+                }
 
                 double
                 pdf(const double & z) const
                 {
-                    return (4.0 * z - z * z);
+                    return opt_scale.value() * (4.0 * z - z * z);
                 }
 
                 double
                 norm(const double & z_min, const double & z_max) const
                 {
-                    return (2.0 * (power_of<2>(z_max) - power_of<2>(z_min)) - (power_of<3>(z_max) - power_of<3>(z_min)) / 3.0);
+                    return opt_scale.value() * (2.0 * (power_of<2>(z_max) - power_of<2>(z_min)) - (power_of<3>(z_max) - power_of<3>(z_min)) / 3.0);
                 }
 
                 static ObservableEntry::OptionIterator
@@ -91,7 +98,9 @@ namespace eos
                 }
         };
 
-        const std::vector<OptionSpecification> Legendre1DPDF::options{};
+        const std::vector<OptionSpecification> Legendre1DPDF::options{
+            { "scale"_ok, std::vector<qnp::OptionValue>{}, "1.0"_ov },
+        };
 
         const std::set<ReferenceName> Legendre1DPDF::references{};
 

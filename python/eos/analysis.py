@@ -100,6 +100,7 @@ class Analysis:
         self.parameters = parameters if parameters else eos.Parameters.Defaults()
         """The set of parameters used for this analysis."""
         self._constraint_names = []
+        self._constraint_qualified_names = []
         self._log_likelihood = eos.LogLikelihood(self.parameters)
         self._log_posterior = eos.LogPosterior(self._log_likelihood)
         self.varied_parameters = []
@@ -230,6 +231,7 @@ class Analysis:
                 constraint_entry = eos.Constraints()[constraint_name]
                 log_prior = constraint_entry.make_prior(self.parameters, constraint_name.options_part())
                 self._log_posterior.add(log_prior, False)
+                self._constraint_qualified_names.append((prior['constraint'], constraint_name, eos.Options()))
                 for p in log_prior.varied_parameters():
                     if p.name() in self.varied_parameter_names:
                         raise ValueError(f'Parameter \'{p.name()}\' is repeated in a prior using constraint {constraint_name}')
@@ -260,7 +262,9 @@ class Analysis:
                 constraint_entry = eos.ConstraintEntry.deserialize(constraint_name, yaml_string)
                 constraint = constraint_entry.make(constraint_name, self.global_options)
             else:
-                constraint = eos.Constraint.make(constraint_name, self.global_options)
+                qualified_name = eos.QualifiedName(constraint_name)
+                constraint = eos.Constraint.make(qualified_name, self.global_options)
+                self._constraint_qualified_names.append((constraint_name, qualified_name, self.global_options))
             self._log_likelihood.add(constraint)
 
         # add external likelihood
@@ -370,6 +374,21 @@ class Analysis:
         :rtype: eos.Analysis
         """
         return eos.Analysis(**self.init_args)
+
+
+    def unused_name_options(self):
+        """Return the options of constraint names whose values the analysis has not read.
+
+        :returns: A dictionary mapping each constraint name with unused options to the list of these options.
+        :rtype: dict[str, list[eos.UnusedOption]]
+        """
+        result = {}
+        for name, qualified_name, superseding_options in self._constraint_qualified_names:
+            unused = eos.unused_options(qualified_name.options_part(), superseding_options)
+            if unused:
+                result[name] = unused
+
+        return result
 
 
     def reset_parameters(self):

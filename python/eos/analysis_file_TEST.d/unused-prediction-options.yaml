@@ -1,0 +1,31 @@
+# Within prediction 'pred', the global option 'foo' is read by no observable, the global option 'l'
+# is overridden by the options of its only observable, and that observable's option 'baz' is not
+# read. Deep validation must report exactly these.
+likelihoods:
+  - name: TH-pi
+    constraints:
+      - 'B->pi::f_++f_0@RBC+UKQCD:2015A'
+
+priors:
+  - name: FF-pi
+    descriptions:
+      - { 'parameter': 'B->pi::f_+(0)@BCL2008', 'min': 0.21, 'max': 0.32, 'type': 'uniform' }
+
+posteriors:
+  - name: posterior
+    prior:
+      - FF-pi
+    likelihood:
+      - TH-pi
+    global_options:
+      form-factors: 'BCL2008-4'
+
+predictions:
+  - name: pred
+    global_options:
+      foo: 'bar'
+      l: 'tau'
+    observables:
+      - name: 'B->pilnu::BR'
+        kinematics: { q2_min: 0.0, q2_max: 12.0 }
+        options: { l: 'e', baz: 'qux' }
