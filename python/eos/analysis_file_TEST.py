@@ -40,12 +40,16 @@ class TestAnalysisFile(unittest.TestCase):
     def test_analysis_file(self):
 
         af = eos.AnalysisFile(_TESTD / 'valid-analysis-file.yaml')
-        af.validate()
+        # the prediction 'option-conflict' overrides an option of a name on purpose
+        self.assertEqual(
+            [(d.path, d.message) for d in af.validate() if d.severity is Severity.ERROR],
+            [(('predictions', 'option-conflict'), "Option 'model=WET' of 'B_u->lnu::BR;l=e,model=WET' is overridden by 'model=CKM'")],
+        )
 
     def test_minimal_analysis_file(self):
 
         af = eos.AnalysisFile(_TESTD / 'minimal-analysis-file.yaml')
-        af.validate()
+        self.assertEqual([d for d in af.validate() if d.severity is Severity.ERROR], [])
 
     def test_prior_only_analysis_file(self):
 
@@ -261,7 +265,7 @@ class TestAnalysisFileConstructionErrors(unittest.TestCase):
             }],
             likelihoods=[{
                 'name': 'likelihood',
-                'constraints': ['B^+->tau^+nu::BR@Belle:2014A;form-factors=BCL2008-4'],
+                'constraints': ['B^+->tau^+nu::BR@Belle:2014A'],
             }],
             posteriors=[{
                 'name': 'posterior',
@@ -521,6 +525,32 @@ class TestAnalysisFileUnbinnedLikelihood(unittest.TestCase):
             analysis = af.analysis('posterior', base_directory=_TESTD)
         self.assertTrue(any('Global option model=WET overrides option model=CKM' in message for message in cm.output))
         self.assertTrue(math.isfinite(analysis.log_likelihood([4.18])))
+
+    def test_options_read_by_unbinned_likelihood_are_used(self):
+        # the signal PDF reads 'scale', so only 'foo' is read by neither the likelihood nor a prediction
+        af = eos.AnalysisFile(_TESTD / 'unbinned-unused-options.yaml')
+
+        analysis = af.analysis('posterior', base_directory=_TESTD)
+        self.assertEqual([str(key) for key in analysis.global_options.unused_keys()], ['foo'])
+
+        diagnostics = af.validate(deep=True, base_directory=_TESTD)
+        reported = {
+            diagnostic.path
+            for diagnostic in diagnostics
+            if diagnostic.message.startswith('Global option ')
+        }
+        self.assertEqual(reported, { ('posteriors', 'posterior', 'global_options', 'foo') })
+
+        name = 'TestLegendre1D::P(z);scale=3.0,qux=quux'
+        reported = {
+            (diagnostic.path, diagnostic.severity, diagnostic.message)
+            for diagnostic in diagnostics
+            if diagnostic.message.startswith('Option ')
+        }
+        self.assertEqual(reported, {
+            (('posteriors', 'posterior'), Severity.ERROR, f"Option 'scale=3.0' of '{name}' is overridden by 'scale=2.0'"),
+            (('posteriors', 'posterior'), Severity.WARNING, f"Option 'qux=quux' of '{name}' is not used"),
+        })
 
     def test_events_outside_cropped_axes_are_dropped(self):
         af = eos.AnalysisFile(_TESTD / 'unbinned-cropped-events.yaml')
@@ -899,6 +929,7 @@ class TestAnalysisFileValidation(unittest.TestCase):
         self.assertIn('Not::a-parameter', blob)                 # unknown prior parameter
         self.assertIn('Not::a-constraint@Nowhere:2000A', blob)  # unknown constraint
         self.assertIn('matches an already defined constraint', blob)  # colliding manual constraint
+        self.assertIn("'Test::manual-constraint-with-options@Test:2026A;l=tau' carries options", blob)  # manual constraint name with options
         self.assertIn('B->pilnu::NOTREAL', blob)                # unknown prediction observable
         self.assertIn('Not::a-fixed-parameter', blob)           # unknown posterior fixed parameter
         self.assertIn('Not::a-prediction-parameter', blob)      # unknown prediction fixed parameter
@@ -959,6 +990,56 @@ class TestAnalysisFileValidation(unittest.TestCase):
             'is fixed but used by neither' in diagnostic.message
             for diagnostic in af.validate(deep=False)
         ))
+
+    def test_unused_options(self):
+        af = eos.AnalysisFile(_TESTD / 'unused-options.yaml')
+
+        reported = {
+            (diagnostic.path, diagnostic.severity, diagnostic.message)
+            for diagnostic in af.validate(deep=True)
+            if diagnostic.message.startswith(('Option ', 'Global option '))
+        }
+        self.assertEqual(reported, {
+            (('posteriors', 'unused-options'), Severity.WARNING,
+             "Option 'foo=bar' of 'B->pi::f_++f_0@RBC+UKQCD:2015A;form-factors=BCL2008-4,foo=bar' is not used"),
+            (('predictions', 'pred'), Severity.ERROR,
+             "Option 'form-factors=BCL2008' of 'B->pi::f_+(q2);form-factors=BCL2008' is overridden by 'form-factors=BCL2008-4'"),
+            (('predictions', 'pred'), Severity.WARNING,
+             "Option 'assume-isospin=true' of 'Jpsi->e^+e^-::decay_width;assume-isospin=true' is recognized, but its value is ignored"),
+            (('posteriors', 'unused-options', 'global_options', 'baz'), Severity.WARNING,
+             "Global option 'baz=qux' is used by neither the likelihood nor any prediction of posterior 'unused-options'"),
+        })
+
+    def test_overridden_global_option(self):
+        # a global option counts as used only if its own value is read
+        af = eos.AnalysisFile(_TESTD / 'overridden-global-options.yaml')
+
+        reported = {
+            (diagnostic.path, diagnostic.severity, diagnostic.message)
+            for diagnostic in af.validate(deep=True)
+            if diagnostic.message.startswith(('Option ', 'Global option '))
+        }
+        self.assertEqual(reported, {
+            (('posteriors', 'overridden', 'global_options', 'l'), Severity.WARNING,
+             "Global option 'l=mu' is used by neither the likelihood nor any prediction of posterior 'overridden'"),
+        })
+
+    def test_unused_prediction_options(self):
+        af = eos.AnalysisFile(_TESTD / 'unused-prediction-options.yaml')
+
+        reported = {
+            (diagnostic.path, diagnostic.severity, diagnostic.message)
+            for diagnostic in af.validate(deep=True)
+            if diagnostic.message.startswith(('Option ', 'Global option '))
+        }
+        self.assertEqual(reported, {
+            (('predictions', 'pred', 'global_options', 'foo'), Severity.WARNING,
+             "Global option 'foo=bar' of prediction 'pred' is used by none of its observables"),
+            (('predictions', 'pred', 'global_options', 'l'), Severity.WARNING,
+             "Global option 'l=tau' of prediction 'pred' is used by none of its observables"),
+            (('predictions', 'pred'), Severity.WARNING,
+             "Option 'baz=qux' of 'B->pilnu::BR' is not used"),
+        })
 
 
 if __name__ == '__main__':

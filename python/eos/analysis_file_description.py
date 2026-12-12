@@ -847,6 +847,18 @@ class LikelihoodComponent(_AnalysisFileDeserializable):
             except RuntimeError:
                 pass
 
+            # the options of a manual constraint's name are never applied; its own 'options' serve that purpose
+            try:
+                name = manual.name if isinstance(manual.name, eos.QualifiedName) else eos.QualifiedName(str(manual.name))
+            except RuntimeError:
+                name = None
+            if name is not None and list(name.options_part()):
+                yield Diagnostic(
+                    ('manual_constraints', segment),
+                    Severity.ERROR,
+                    f"Error in likelihood {self.name}: The name of the manual constraint '{name.full()}' carries options, which are not supported; use the options of its observables instead",
+                )
+
         pole_segments = getattr(self, '_pole_segments', list(range(len(self.poles))))
         for pole, segment in zip(self.poles, pole_segments):
             if not isinstance(pole, UnbinnedPoleComponent):
