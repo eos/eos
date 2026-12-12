@@ -327,12 +327,15 @@ BINDINGS_TESTS = {
     ('OptionSpecification', 'default_value'):    (),
     ('OptionSpecification', 'key'):              (),
 
+    ('Options', '__add__'):                      lambda o: o + eos.Options(l='mu'),
     ('Options', '__contains__'):                 lambda o: 'form-factors' in o,
     ('Options', '__eq__'):                       lambda o: o == o,
     ('Options', '__getitem__'):                  ('form-factors',),
     ('Options', '__iter__'):                     lambda o: list(o),
     ('Options', '__str__'):                      lambda o: str(o),
     ('Options', 'declare'):                      ('l', 'mu'),
+    ('Options', 'unused_keys'):                  (),
+    ('Options', 'usage'):                        ('form-factors',),
 
     ('Parameter', '__float__'):                  lambda p: float(p),
     ('Parameter', 'central'):                    (),
