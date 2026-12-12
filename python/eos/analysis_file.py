@@ -42,6 +42,16 @@ from eos.validation_context import ValidationContext
 #      constraints; see ConstraintDeclarationDescription).
 SUPPORTED_FORMAT_VERSION = 2
 
+
+def _unused_option_message(name, option, superseding_options):
+    key, value = str(option.key), str(option.value)
+    if option.reason == eos.UnusedOptionReason.overridden:
+        return f'Option \'{key}={value}\' of \'{name}\' is overridden by \'{key}={superseding_options[key]}\''
+    if option.reason == eos.UnusedOptionReason.ignored:
+        return f'Option \'{key}={value}\' of \'{name}\' is recognized, but its value is ignored'
+    return f'Option \'{key}={value}\' of \'{name}\' is not used'
+
+
 class AnalysisFile:
     """Represents a collection of statistical analyses and their building blocks.
 
@@ -343,6 +353,12 @@ class AnalysisFile:
 
     def observables(self, _posterior, _prediction, parameters):
         """Creates a list of eos.Observable objects for the named set of posterior and predictions."""
+        observables, _ = self._observables(_posterior, _prediction, parameters)
+        return observables
+
+
+    def _observables(self, _posterior, _prediction, parameters):
+        """Creates the observables as observables(), together with the qualified name and the options of each prediction entry."""
         if _posterior not in self._posteriors:
             raise RuntimeError(f'Cannot create observables for unknown posterior: \'{_posterior}\'')
         if _prediction not in self.predictions:
@@ -376,12 +392,15 @@ class AnalysisFile:
 
 
         observables = []
+        names_and_options = []
         # keep the order in which unknown observables appear in the analysis file (without
         # duplicates), so the error message points the user at the offending entries in order
         unknown_observables = []
         for o in prediction.observables:
             # Update global options with any options specified for this particular observable in the AnalysisFile
             local_options = eos.Options(**(global_options | o.options))
+            qualified_name = eos.QualifiedName(o.name)
+            names_and_options.append((o.name, qualified_name, local_options))
 
             if type(o.kinematics) == dict:
                 kinematics = [o.kinematics]
@@ -393,7 +412,7 @@ class AnalysisFile:
                 # so that all of them can be reported together rather than only the first
                 try:
                     observables.append(eos.Observable.make(
-                        o.name,
+                        qualified_name,
                         parameters,
                         eos.Kinematics(k),
                         local_options
@@ -406,7 +425,7 @@ class AnalysisFile:
             names = ', '.join(str(name) for name in unknown_observables)
             raise RuntimeError(f'Prediction \'{_prediction}\' contains unknown observable names: {names}')
 
-        return observables
+        return observables, names_and_options
 
 
     def observable(self, _posterior, observable_name, analysis_parameters):
@@ -486,11 +505,27 @@ class AnalysisFile:
                     analysis = self.analysis(posterior, base_directory=base_directory)
                     eos.info(f'Successfully created analysis for posterior \'{posterior}\'')
                     used_parameters = set(analysis.used_parameter_names)
+                    global_options = dict(self._posteriors[posterior].global_options)
+                    # a global option the likelihood ignores may still be read by a prediction
+                    unused_global_options = [str(key) for key in analysis.global_options.unused_keys()]
+
+                    for name, unused in analysis.unused_name_options().items():
+                        diagnostics.extend(
+                            Diagnostic(('posteriors', posterior), Severity.ERROR, _unused_option_message(name, option, global_options))
+                            for option in unused
+                        )
 
                     for prediction in self._predictions:
                         try:
-                            observables = self.observables(posterior, prediction, eos.Parameters())
+                            observables, names_and_options = self._observables(posterior, prediction, eos.Parameters())
                             eos.info(f'Successfully created prediction \'{prediction}\' set for posterior \'{posterior}\'')
+                            for name, qualified_name, options in names_and_options:
+                                unused_global_options = [key for key in unused_global_options if options.usage(key) != eos.OptionUsage.read]
+                                for option in eos.unused_options(qualified_name.options_part(), options):
+                                    # predictions are created once per posterior; report each finding once
+                                    diagnostic = Diagnostic(('predictions', prediction), Severity.ERROR, _unused_option_message(name, option, options))
+                                    if diagnostic not in diagnostics:
+                                        diagnostics.append(diagnostic)
                             # a posterior's fixed parameters are merged into those of each of its
                             # predictions, so a parameter the likelihood ignores may still matter here
                             used_parameters.update(
@@ -508,6 +543,13 @@ class AnalysisFile:
                     # effect. Note that the used-parameter set is an upper bound: an implementation
                     # may register a parameter that its options exclude from the calculation, so a
                     # fix that is inert for that reason is not reported here.
+                    for key in unused_global_options:
+                        diagnostics.append(Diagnostic(
+                            ('posteriors', posterior, 'global_options', key), Severity.WARNING,
+                            f'Global option \'{key}={global_options[key]}\' is used by neither the '
+                            f'likelihood nor any prediction of posterior \'{posterior}\''
+                        ))
+
                     for parameter in self._posteriors[posterior].fixed_parameters:
                         if str(parameter) not in used_parameters:
                             diagnostics.append(Diagnostic(
