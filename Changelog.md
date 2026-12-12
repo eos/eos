@@ -14,6 +14,9 @@
 ### Added
 
 - Let a task declare more than one output (D. van Dyk)
+- Track which options are read, and warn about options in a constraint, observable, or signal PDF name whose values are never read, e.g. because the key is misspelled or its value is overridden; ``eos.Options.usage()``, ``eos.Options.unused_keys()``, and ``eos.unused_options()`` expose this in Python (D. van Dyk)
+- Report the global options that the likelihood of an ``eos.Analysis`` does not read in a single info message (D. van Dyk)
+- Let ``eos-analysis validate`` report options in constraint, observable, and signal PDF names as errors if they are overridden and as warnings if they are not read; options of prediction entries, global options of predictions, and global options of posteriors that are not read as warnings; and options in the names of manual constraints, which are not supported, as errors (D. van Dyk)
 - Test ``f_plus_T`` for ``B->pi``, ``B->K``, ``B_s->K``, ``B->D``, and ``B_s->D_s``, and the helicity form factors for ``B->K^*``, ``B_s->K^*``, ``B_s->phi``, ``B->D^*``, and ``B_s->D_s^*`` in the G2026 parametrisation #1315 (M. Verzeletti)
 
 ### Deprecated
@@ -22,6 +25,7 @@
 
 ### Fixed
 
+- Fix ``eos.AnalysisFile`` applying the global options and fixed parameters of one prediction to all predictions of the same posterior created after it (D. van Dyk)
 - Let ``Jpsi->eff::decay_width`` return the partial width of the ``J/psi`` into its own effective channel, rather than into the effective channel of the ``psi(2S)`` (D. van Dyk)
 - Declare the importance samples written by ``sample-nested`` and ``sample-pmc`` as outputs of these tasks, so that ``eos-data check`` no longer reports them as unclaimed (D. van Dyk)
 - Count no degrees of freedom for ``UniformBound`` constraints, which previously added one spurious degree of freedom each to the goodness of fit; the local p-value of a test statistic without degrees of freedom is 1 if its chi^2 vanishes and 0 otherwise, and the global p-value of a fit without a positive number of degrees of freedom is undefined and stored as ``None`` in ``eos.data.Mode`` (D. van Dyk)
