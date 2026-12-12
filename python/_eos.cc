@@ -834,7 +834,15 @@ BOOST_PYTHON_MODULE(_eos)
                  args("self"));
 
     // Options
+    enum_<OptionUsage>("OptionUsage", R"(
+            How far an option has been consumed: never looked up, looked up without reading its value, or read.
+        )")
+            .value("none", OptionUsage::none)
+            .value("queried", OptionUsage::queried)
+            .value("read", OptionUsage::read);
+
     ::impl::std_pair_to_python_converter<const qnp::OptionKey, qnp::OptionValue> converter_options_iter;
+    ::impl::std_vector_to_python_converter<qnp::OptionKey>                       converter_vector_option_key;
     class_<Options>("Options", R"(
             Represents the set of options provided to an observable.
 
@@ -871,7 +879,21 @@ BOOST_PYTHON_MODULE(_eos)
             :type key: str
             :rtype: bool
         )",
-                 args("self", "key"));
+                 args("self", "key"))
+            .def("usage", &Options::usage, R"(
+            Returns how far the option with the given key has been consumed.
+
+            :param key: The key of the option.
+            :type key: str
+            :rtype: eos.OptionUsage
+        )",
+                 args("self", "key"))
+            .def("unused_keys", &Options::unused_keys, R"(
+            Returns the keys of all options whose values have not been read.
+
+            :rtype: list of eos.qnpOptionKey
+        )",
+                 args("self"));
 
     // OptionSpecification
     ::impl::std_vector_to_python_converter<std::string> converter_option_specifications;

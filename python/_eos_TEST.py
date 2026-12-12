@@ -333,6 +333,8 @@ BINDINGS_TESTS = {
     ('Options', '__iter__'):                     lambda o: list(o),
     ('Options', '__str__'):                      lambda o: str(o),
     ('Options', 'declare'):                      ('l', 'mu'),
+    ('Options', 'unused_keys'):                  (),
+    ('Options', 'usage'):                        ('form-factors',),
 
     ('Parameter', '__float__'):                  lambda p: float(p),
     ('Parameter', 'central'):                    (),

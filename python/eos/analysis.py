@@ -286,6 +286,10 @@ class Analysis:
         for n in varied_parameter_names - used_parameter_names:
             eos.warn(f'likelihood does not depend on parameter \'{n}\'; remove from prior or check options!')
 
+        unused_global_options = [str(key) for key in self.global_options.unused_keys()]
+        if len(unused_global_options) > 0:
+            eos.info(f'likelihood does not use the global option(s): {", ".join(unused_global_options)}')
+
 
     def _u_to_par(self, u):
         """Internal function that uses the inverse prior transform to translate from u ∈ [0, 1)^D to the parameter space"""

@@ -135,5 +135,18 @@ class ReprHTMLTests(unittest.TestCase):
         self.assertIn   ('<tt>B->D::f_+[s^1/s^0](q2)</tt>', eos.Observables(prefix='B->D', showall=True)._repr_html_())
 
 
+class OptionsUsageTests(unittest.TestCase):
+
+    def test_usage(self):
+        "the usage of options passed to an observable is tracked"
+
+        options = eos.Options({'form-factors': 'BSZ2015', 'foo': 'bar'})
+        eos.Observable.make('B->D::f_+(q2)', eos.Parameters(), eos.Kinematics(q2=1.0), options)
+
+        self.assertEqual(options.usage('form-factors'), eos.OptionUsage.read)
+        self.assertEqual(options.usage('foo'), eos.OptionUsage.none)
+        self.assertEqual([str(key) for key in options.unused_keys()], ['foo'])
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=5)
