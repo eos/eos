@@ -188,8 +188,8 @@ def sample_pmc(analysis_file:str, posterior:str, base_directory:str='./', step_N
     if initial_proposal == 'clusters':
         initial_density = eos.data.MixtureDensity(os.path.join(base_directory, 'data', posterior, 'clusters')).density()
     elif initial_proposal == 'pmc':
-        previous_sampler = eos.data.PMCSampler(os.path.join(base_directory, 'data', posterior, 'pmc'))
-        initial_density = previous_sampler.density()
+        initial_density = eos.data.PMCSampler(os.path.join(base_directory, 'data', posterior, 'pmc')).density()
+        previous_samples = eos.data.ImportanceSamples(os.path.join(base_directory, 'data', posterior, 'samples'))
     elif initial_proposal == 'product':
         initial_density = eos.data.MixtureDensity(os.path.join(base_directory, 'data', posterior, 'product')).density()
     else:
@@ -201,8 +201,15 @@ def sample_pmc(analysis_file:str, posterior:str, base_directory:str='./', step_N
                                                      pmc_rel_tol=pmc_rel_tol, pmc_abs_tol=pmc_abs_tol, pmc_lookback=pmc_lookback)
 
     if initial_proposal == 'pmc':
-        samples = _np.concatenate((previous_sampler.samples, samples), axis=0)
-        weights = _np.concatenate((previous_sampler.weights, weights), axis=0)
+        # skip the non-finite samples that earlier versions recorded for proposal draws outside of the unit hypercube
+        finite = _np.all(_np.isfinite(previous_samples.samples), axis=1)
+        samples = _np.concatenate((previous_samples.samples[finite], samples), axis=0)
+        weights = _np.concatenate((previous_samples.weights[finite], weights), axis=0)
+        if previous_samples.posterior_values is None:
+            posterior_values = None
+        else:
+            previous_posterior_values = previous_samples.posterior_values[finite].reshape(-1, *posterior_values.shape[1:])
+            posterior_values = _np.concatenate((previous_posterior_values, posterior_values), axis=0)
 
     eos.data.PMCSampler.create(_staged(os.path.join(base_directory, 'data', posterior, 'pmc')), analysis.varied_parameters, proposal,
                                sigma_test_stat=sigma_test_stat, samples=samples, weights=weights)

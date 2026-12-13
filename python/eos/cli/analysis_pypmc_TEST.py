@@ -163,6 +163,25 @@ class SamplePMCTests(unittest.TestCase):
 
         self.assertEqual(status, 1)
 
+    def test_continue_from_pmc(self):
+        "Continuing from a previous PMC run records the posterior values of all samples."
+
+        with tempfile.TemporaryDirectory() as base:
+            shutil.copytree(os.path.join(_BASE, 'data'), os.path.join(base, 'data'))
+            previous = eos.data.ImportanceSamples(os.path.join(base, 'data', POSTERIOR, 'samples'))
+            status, stdout, _ = run('sample-pmc', POSTERIOR, '-n', str(PMC_N), '-s', '1', '-N', str(PMC_N), '-p', 'pmc', base=base)
+
+            self.assertEqual(status, 0, stdout)
+            samples = eos.data.ImportanceSamples(os.path.join(base, 'data', POSTERIOR, 'samples'))
+            n = len(previous.samples)
+            # the new run contributes at most PMC_N samples, since draws outside of the unit hypercube are dropped
+            self.assertGreater(len(samples.samples), n)
+            self.assertLessEqual(len(samples.samples), n + PMC_N)
+            self.assertEqual(len(samples.weights), len(samples.samples))
+            self.assertEqual(len(samples.posterior_values), len(samples.samples))
+            np.testing.assert_array_equal(samples.samples[:n], previous.samples)
+            np.testing.assert_array_equal(np.ravel(samples.posterior_values[:n]), np.ravel(previous.posterior_values))
+
     def test_defaults(self):
         "The PMC arguments carry the documented defaults."
 
