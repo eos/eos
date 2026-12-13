@@ -25,6 +25,9 @@
 - Let ``Jpsi->eff::decay_width`` return the partial width of the ``J/psi`` into its own effective channel, rather than into the effective channel of the ``psi(2S)`` (D. van Dyk)
 - Declare the importance samples written by ``sample-nested`` and ``sample-pmc`` as outputs of these tasks, so that ``eos-data check`` no longer reports them as unclaimed (D. van Dyk)
 - Count no degrees of freedom for ``UniformBound`` constraints, which previously added one spurious degree of freedom each to the goodness of fit; the local p-value of a test statistic without degrees of freedom is 1 if its chi^2 vanishes and 0 otherwise, and the global p-value of a fit without a positive number of degrees of freedom is undefined and stored as ``None`` in ``eos.data.Mode`` (D. van Dyk)
+- Fix ``eos.Analysis.sample`` and ``eos.Analysis.sample_pmc``, and therefore the ``sample-mcmc`` and ``sample-pmc`` tasks, which since v1.0.9 used the posterior density as their target in the space of cumulative prior probabilities, in lieu of the likelihood alone, and thereby counted every informative prior twice; results obtained with Gaussian or constraint-based priors are affected, results with uniform priors are not, and neither are ``optimize`` and ``sample-nested`` (D. van Dyk)
+- Let ``eos.Analysis.sample_pmc``, and therefore the ``sample-pmc`` task, drop proposal draws outside of the unit hypercube, which carry zero weight but were returned with non-finite parameter values, turning weighted averages of the samples into ``NaN`` (D. van Dyk)
+- Fix the ``sample-pmc`` task with ``initial_proposal='pmc'``, which failed since v1.0.2 because it read the previous samples from the ``eos.data.PMCSampler`` object, which no longer stores them; the previous samples, weights, and posterior values are now read from the importance samples of the previous run (D. van Dyk)
 
 ## [v1.1.1] - 2026-11-10
 
