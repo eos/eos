@@ -453,7 +453,7 @@ class Analysis:
 
     def log_pdf(self, u, *args):
         """
-        Adapter for use with external optimization software (e.g. pypmc) to aid when optimizing the log(posterior).
+        Adapter for use with external optimization software (e.g. scipy) to aid when optimizing the log(posterior).
 
         :param u: Parameter point in u space, with the elements in the same order as in eos.Analysis.varied_parameters.
         :type u: collections.abc.Iterable
@@ -481,6 +481,22 @@ class Analysis:
         :type args: optional
         """
         return -self.log_pdf(u, *args)
+
+
+    def _log_target(self, u):
+        """Internal function that returns the log(posterior) density in u space."""
+        # The prior density cancels against the Jacobian of the inverse prior transform.
+        return self.log_likelihood(self._u_to_par(u))
+
+
+    def _log_posterior_values(self, u_samples, log_likelihoods):
+        """Internal function that adds the log(prior) to the log(likelihood) of samples in u space."""
+        result = np.array(log_likelihoods, dtype=float)
+        for i, u in enumerate(u_samples):
+            if np.all(np.isfinite(result[i])):
+                self._u_to_par(u)
+                result[i] += sum(prior.evaluate() for prior in self._log_posterior.log_priors())
+        return result
 
 
     def sample_prior(self, N=1000, rng=None):
@@ -547,7 +563,7 @@ class Analysis:
         ind_upper = np.array([+1.0 for _ in self.varied_parameters])
         ind = pypmc.tools.indicator.hyperrectangle(ind_lower, ind_upper)
 
-        log_target = pypmc.tools.indicator.merge_function_with_indicator(self.log_pdf, ind, -np.inf)
+        log_target = pypmc.tools.indicator.merge_function_with_indicator(self._log_target, ind, -np.inf)
 
         # create initial covariance, assuming that each parameter's u-space value is uniformly distributed on [0, 1)
         sigma = np.diag([1.0 / 12.0 * cov_scale for _ in self.varied_parameters])   # 1 / 12 is the vairance U(0, 1)
@@ -587,7 +603,7 @@ class Analysis:
         # Transform from generator values in u space to the parameter values
         u_samples = sampler.samples[:][::stride]
         parameter_samples = np.apply_along_axis(self._u_to_par, 1, u_samples)
-        weights = sampler.target_values[:][::stride, 0]
+        weights = self._log_posterior_values(u_samples, sampler.target_values[:][::stride, 0])
 
         if not observables:
             if return_uspace:
@@ -678,7 +694,7 @@ class Analysis:
         ind_upper = np.array([+1.0 for _ in self.varied_parameters])
         ind = pypmc.tools.indicator.hyperrectangle(ind_lower, ind_upper)
 
-        log_target = pypmc.tools.indicator.merge_function_with_indicator(self.log_pdf, ind, -np.inf)
+        log_target = pypmc.tools.indicator.merge_function_with_indicator(self._log_target, ind, -np.inf)
 
         # create PMC sampler
         sampler = pypmc.sampler.importance_sampling.ImportanceSampler(log_target, log_proposal, save_target_values=True, rng=rng)
@@ -741,12 +757,12 @@ class Analysis:
             # only returns the final_N final samples
             samples = np.apply_along_axis(self._u_to_par, 1, sampler.samples[:][-final_N:])
             weights = sampler.weights[:][-final_N:, 0]
-            posterior_values = sampler.target_values[:][-final_N:]
+            posterior_values = self._log_posterior_values(sampler.samples[:][-final_N:], sampler.target_values[:][-final_N:])
         else:
             # returns all samples
             samples = np.apply_along_axis(self._u_to_par, 1, sampler.samples[:])
             weights = sampler.weights[:][:, 0]
-            posterior_values = sampler.target_values[:]
+            posterior_values = self._log_posterior_values(sampler.samples[:], sampler.target_values[:])
         perplexity = self._perplexity(np.copy(weights))
         ess = self._ess(np.copy(weights))
         eos.completed(f'... completed final sampling with perplexity = {perplexity} and ESS = {ess}')

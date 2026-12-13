@@ -8,6 +8,13 @@ import yaml
 import json
 from pathlib import Path
 
+def pypmc_is_missing():
+    try:
+        import pypmc
+        return False
+    except ModuleNotFoundError:
+        return True
+
 class ClassMethodTests(unittest.TestCase):
 
     def test_priors(self):
@@ -347,6 +354,55 @@ class ClassMethodTests(unittest.TestCase):
 
             for expected, obtained in zip(expected_best_fit_point, best_fit_point):
                 self.assertAlmostEqual(expected, obtained, eps)
+
+
+    def _gaussian_prior_and_likelihood(self):
+        # Gaussian prior N(4.18, 0.02) and Gaussian likelihood N(4.20, 0.02); the posterior is N(4.19, 0.02 / sqrt(2))
+        analysis = eos.Analysis(
+            priors=[{ 'parameter': 'mass::b(MSbar)', 'central': 4.18, 'sigma': 0.02, 'type': 'gaussian' }],
+            likelihood=[],
+            manual_constraints={
+                'test::mb': {
+                    'type': 'Gaussian', 'observable': 'mass::b(MSbar)', 'kinematics': {}, 'options': {},
+                    'mean': 4.20, 'sigma-stat': { 'hi': 0.02, 'lo': 0.02 }, 'sigma-sys': { 'hi': 0.0, 'lo': 0.0 },
+                }
+            })
+        return analysis, 4.19, 0.02 / np.sqrt(2.0)
+
+
+    def _assert_gaussian_posterior(self, samples, weights, mean, sigma):
+        obtained_mean  = np.average(samples, weights=weights)
+        obtained_sigma = np.sqrt(np.average((samples - obtained_mean)**2, weights=weights))
+        # A prior counted twice yields a mean of 4.1867 and a width smaller by a factor sqrt(2/3)
+        self.assertAlmostEqual(obtained_mean, mean, delta=0.1 * sigma)
+        self.assertAlmostEqual(obtained_sigma, sigma, delta=0.05 * sigma)
+
+
+    @unittest.skipIf(pypmc_is_missing(), "Test is missing the module 'pypmc'")
+    def test_sample_mcmc_gaussian_prior(self):
+        analysis, mean, sigma = self._gaussian_prior_and_likelihood()
+        samples, log_posterior = analysis.sample(N=20000, stride=5, pre_N=1000, preruns=5, rng=np.random.RandomState(1234))
+        self._assert_gaussian_posterior(samples[:, 0], None, mean, sigma)
+
+        # the stored values remain those of the log(posterior)
+        analysis.parameters['mass::b(MSbar)'].set(samples[0, 0])
+        self.assertAlmostEqual(log_posterior[0], analysis._log_posterior.evaluate(), places=8)
+
+
+    @unittest.skipIf(pypmc_is_missing(), "Test is missing the module 'pypmc'")
+    def test_sample_pmc_gaussian_prior(self):
+        import pypmc
+        analysis, mean, sigma = self._gaussian_prior_and_likelihood()
+        proposal = pypmc.density.mixture.create_gaussian_mixture(np.array([[0.5]]), np.array([[[0.04]]]))
+        samples, weights, log_posterior, _ = analysis.sample_pmc(proposal, step_N=2000, steps=10, final_N=20000, rng=np.random.RandomState(1234))
+        # proposal draws outside of the unit hypercube carry zero weight and non-finite parameter values
+        inside = weights > 0
+        self._assert_gaussian_posterior(samples[inside, 0], weights[inside], mean, sigma)
+
+        # the stored values remain those of the log(posterior)
+        idx = np.argmax(weights)
+        analysis.parameters['mass::b(MSbar)'].set(samples[idx, 0])
+        self.assertAlmostEqual(np.ravel(log_posterior)[idx], analysis._log_posterior.evaluate(), places=8)
 
 if __name__ == '__main__':
     unittest.main(verbosity=5)
