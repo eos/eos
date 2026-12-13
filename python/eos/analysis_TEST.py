@@ -395,9 +395,8 @@ class ClassMethodTests(unittest.TestCase):
         analysis, mean, sigma = self._gaussian_prior_and_likelihood()
         proposal = pypmc.density.mixture.create_gaussian_mixture(np.array([[0.5]]), np.array([[[0.04]]]))
         samples, weights, log_posterior, _ = analysis.sample_pmc(proposal, step_N=2000, steps=10, final_N=20000, rng=np.random.RandomState(1234))
-        # proposal draws outside of the unit hypercube carry zero weight and non-finite parameter values
-        inside = weights > 0
-        self._assert_gaussian_posterior(samples[inside, 0], weights[inside], mean, sigma)
+        self.assertTrue(np.all(np.isfinite(samples)))
+        self._assert_gaussian_posterior(samples[:, 0], weights, mean, sigma)
 
         # the stored values remain those of the log(posterior)
         idx = np.argmax(weights)

@@ -148,8 +148,10 @@ class SamplePMCTests(unittest.TestCase):
         samples = eos.data.ImportanceSamples(data_path('samples'))
 
         self.assertGreater(len(sampler.components), 0)
-        self.assertEqual(samples.samples.shape, (PMC_N, 6))
-        self.assertEqual(samples.weights.shape, (PMC_N,))
+        # proposal draws outside of the unit hypercube are dropped
+        self.assertLessEqual(len(samples.samples), PMC_N)
+        self.assertEqual(samples.samples.shape[1], 6)
+        self.assertEqual(samples.weights.shape, (len(samples.samples),))
         self.assertTrue(np.all(np.isfinite(samples.samples)))
         self.assertTrue(np.all(samples.weights >= 0.0))
 
