@@ -24,6 +24,7 @@
 
 - Let ``Jpsi->eff::decay_width`` return the partial width of the ``J/psi`` into its own effective channel, rather than into the effective channel of the ``psi(2S)`` (D. van Dyk)
 - Declare the importance samples written by ``sample-nested`` and ``sample-pmc`` as outputs of these tasks, so that ``eos-data check`` no longer reports them as unclaimed (D. van Dyk)
+- Count no degrees of freedom for ``UniformBound`` constraints, which previously added one spurious degree of freedom each to the goodness of fit; the local p-value of a test statistic without degrees of freedom is 1 if its chi^2 vanishes and 0 otherwise, and the global p-value of a fit without a positive number of degrees of freedom is undefined and stored as ``None`` in ``eos.data.Mode`` (D. van Dyk)
 
 ## [v1.1.1] - 2026-11-10
 
