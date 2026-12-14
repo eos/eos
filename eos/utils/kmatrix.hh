@@ -96,6 +96,7 @@ namespace eos
             // Return the K matrix partial and total widths of a resonance.
             // Note that these widths do not necessarily correspond to the experimental ones.
             double partial_width(unsigned resonance, unsigned channel) const;
+            double partial_width_pvec(unsigned resonance, unsigned pvector) const;
 
             double width(unsigned resonance) const;
 

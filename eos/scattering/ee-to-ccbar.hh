@@ -39,27 +39,27 @@ namespace eos
     /*
     Channels follow the following convention
     #   name          type         copy
-    0   ee            ee (S)       -
-    1   effJpsi       PP (P)       -
-    2   eff(2S)       PP (P)       -
-    3   D0   D0bar    PP (P)       -
-    4   D+   D-       PP (P)       3  (isospin)
-    5   eff(3770)     PP (P)       -
-    6   D*0  D0bar    VP (P)       -
-    7   D*+  D-       VP (P)       6  (isospin)
-    8   Ds+  Ds-      PP (P)       3  (su3f)
-    9   D*0  D*0bar   VV (P, 1P1)  -
-    10  D*0  D*0bar   VV (P, 5P1)  -
-    11  D*0  D*0bar   VV (F, 5F1)  -
-    12  D*+  D*-      VV (P, 1P1)  9  (isospin)
-    13  D*+  D*-      VV (P, 5P1)  10 (isospin)
-    14  D*+  D*-      VV (F, 5F1)  11 (isospin)
-    15  eff(4040)     PP (P)       -
-    16  D*s+ Ds-      VP (P)       6  (su3f)
-    17  eff(4160)     PP (P)       -
+    0   effJpsi       PP (P)       -
+    1   eff(2S)       PP (P)       -
+    2   D0   D0bar    PP (P)       -
+    3   D+   D-       PP (P)       2  (isospin)
+    4   eff(3770)     PP (P)       -
+    5   D*0  D0bar    VP (P)       -
+    6   D*+  D-       VP (P)       5  (isospin)
+    7   Ds+  Ds-      PP (P)       2  (su3f)
+    8   D*0  D*0bar   VV (P, 1P1)  -
+    9   D*0  D*0bar   VV (P, 5P1)  -
+    10  D*0  D*0bar   VV (F, 5F1)  -
+    11  D*+  D*-      VV (P, 1P1)  8  (isospin)
+    12  D*+  D*-      VV (P, 5P1)  9  (isospin)
+    13  D*+  D*-      VV (F, 5F1)  10 (isospin)
+    14  eff(4040)     PP (P)       -
+    15  D*s+ Ds-      VP (P)       5  (su3f)
+    16  eff(4160)     PP (P)       -
 
-    Here, channels 6 and 7 stand for the properly normalised C=-1 eigenstates,
-    ( |D*0 D0bar> - |D0 D*0bar> ) / sqrt(2) and ( |D*+ D-> - |D+ D*-> ) / sqrt(2).
+    Here, channels 5, 6, and 15 stand for the properly normalised C=-1 eigenstates,
+    ( |D*0 D0bar> - |D0 D*0bar> ) / sqrt(2), ( |D*+ D-> - |D+ D*-> ) / sqrt(2), and
+    ( |D*s+ Ds-> - |Ds+ D*s-> ) / sqrt(2).
     */
 
     // Two-body channel in the partial wave l_
@@ -169,17 +169,17 @@ namespace eos
     class EEToCCBar : public ParameterUser, public PrivateImplementationPattern<EEToCCBar>
     {
         public:
-            static const long unsigned nchannels   = 18;
+            static const long unsigned nchannels   = 17;
             static const long unsigned nresonances = 5;
-            static const long unsigned npvectors   = 0;
+            static const long unsigned npvectors   = 1;
 
             struct IntermediateResult : public CacheableObservable::IntermediateResult
             {
                     std::shared_ptr<KMatrix<nchannels, nresonances, npvectors>> K;
                     // Amplitude on the first RS
-                    std::array<complex<double>, nchannels>                      tmatrix_row_0;
+                    std::array<complex<double>, nchannels>                      ee_prod_ampl;
                     // Amplitude on the second RS
-                    std::array<complex<double>, nchannels>                      tmatrix2_row_0;
+                    std::array<complex<double>, nchannels>                      ee_prod_ampl2;
 
                     complex<double> E;
                     complex<double> s;
@@ -211,7 +211,6 @@ namespace eos
             double psi4160_total_width() const;
 
             // Phase space factor
-            double rho_ee(const IntermediateResult *) const;
             double rho_eff(const IntermediateResult *) const;
             double rho_D0Dbar0(const IntermediateResult *) const;
             double rho_DpDm(const IntermediateResult *) const;
@@ -223,8 +222,6 @@ namespace eos
             double rho_DstsDs(const IntermediateResult *) const;
 
             // Chew-Mandelstam function on the first Riemann sheet
-            double re_chew_mandelstam_ee(const IntermediateResult *) const;
-            double im_chew_mandelstam_ee(const IntermediateResult *) const;
             double re_chew_mandelstam_eff(const IntermediateResult *) const;
             double im_chew_mandelstam_eff(const IntermediateResult *) const;
             double re_chew_mandelstam_D0Dbar0(const IntermediateResult *) const;
@@ -249,8 +246,6 @@ namespace eos
             double im_chew_mandelstam_DstsDs(const IntermediateResult *) const;
 
             // Chew-Mandelstam function on the second Riemann sheet
-            double re_chew_mandelstam_II_ee(const IntermediateResult *) const;
-            double im_chew_mandelstam_II_ee(const IntermediateResult *) const;
             double re_chew_mandelstam_II_eff(const IntermediateResult *) const;
             double im_chew_mandelstam_II_eff(const IntermediateResult *) const;
             double re_chew_mandelstam_II_D0Dbar0(const IntermediateResult *) const;
@@ -276,64 +271,60 @@ namespace eos
 
 
             // amplitudes on the first RS
-            double re_T_eetoee(const IntermediateResult *) const;
-            double im_T_eetoee(const IntermediateResult *) const;
-            double re_T_eetoeff(const IntermediateResult *) const;
-            double im_T_eetoeff(const IntermediateResult *) const;
-            double re_T_eetoDpDm(const IntermediateResult *) const;
-            double im_T_eetoDpDm(const IntermediateResult *) const;
-            double re_T_eetoD0Dbar0(const IntermediateResult *) const;
-            double im_T_eetoD0Dbar0(const IntermediateResult *) const;
-            double re_T_eetoDst0D0bar(const IntermediateResult *) const;
-            double im_T_eetoDst0D0bar(const IntermediateResult *) const;
-            double re_T_eetoDstpDm(const IntermediateResult *) const;
-            double im_T_eetoDstpDm(const IntermediateResult *) const;
-            double re_T_eetoDsDs(const IntermediateResult *) const;
-            double im_T_eetoDsDs(const IntermediateResult *) const;
-            double re_T_eetoDst0Dst0bar_1P1(const IntermediateResult *) const;
-            double im_T_eetoDst0Dst0bar_1P1(const IntermediateResult *) const;
-            double re_T_eetoDst0Dst0bar_5P1(const IntermediateResult *) const;
-            double im_T_eetoDst0Dst0bar_5P1(const IntermediateResult *) const;
-            double re_T_eetoDst0Dst0bar_5F1(const IntermediateResult *) const;
-            double im_T_eetoDst0Dst0bar_5F1(const IntermediateResult *) const;
-            double re_T_eetoDstpDstm_1P1(const IntermediateResult *) const;
-            double im_T_eetoDstpDstm_1P1(const IntermediateResult *) const;
-            double re_T_eetoDstpDstm_5P1(const IntermediateResult *) const;
-            double im_T_eetoDstpDstm_5P1(const IntermediateResult *) const;
-            double re_T_eetoDstpDstm_5F1(const IntermediateResult *) const;
-            double im_T_eetoDstpDstm_5F1(const IntermediateResult *) const;
-            double re_T_eetoDstsDs(const IntermediateResult *) const;
-            double im_T_eetoDstsDs(const IntermediateResult *) const;
+            double re_A_eetoeff(const IntermediateResult *) const;
+            double im_A_eetoeff(const IntermediateResult *) const;
+            double re_A_eetoDpDm(const IntermediateResult *) const;
+            double im_A_eetoDpDm(const IntermediateResult *) const;
+            double re_A_eetoD0Dbar0(const IntermediateResult *) const;
+            double im_A_eetoD0Dbar0(const IntermediateResult *) const;
+            double re_A_eetoDst0D0bar(const IntermediateResult *) const;
+            double im_A_eetoDst0D0bar(const IntermediateResult *) const;
+            double re_A_eetoDstpDm(const IntermediateResult *) const;
+            double im_A_eetoDstpDm(const IntermediateResult *) const;
+            double re_A_eetoDsDs(const IntermediateResult *) const;
+            double im_A_eetoDsDs(const IntermediateResult *) const;
+            double re_A_eetoDst0Dst0bar_1P1(const IntermediateResult *) const;
+            double im_A_eetoDst0Dst0bar_1P1(const IntermediateResult *) const;
+            double re_A_eetoDst0Dst0bar_5P1(const IntermediateResult *) const;
+            double im_A_eetoDst0Dst0bar_5P1(const IntermediateResult *) const;
+            double re_A_eetoDst0Dst0bar_5F1(const IntermediateResult *) const;
+            double im_A_eetoDst0Dst0bar_5F1(const IntermediateResult *) const;
+            double re_A_eetoDstpDstm_1P1(const IntermediateResult *) const;
+            double im_A_eetoDstpDstm_1P1(const IntermediateResult *) const;
+            double re_A_eetoDstpDstm_5P1(const IntermediateResult *) const;
+            double im_A_eetoDstpDstm_5P1(const IntermediateResult *) const;
+            double re_A_eetoDstpDstm_5F1(const IntermediateResult *) const;
+            double im_A_eetoDstpDstm_5F1(const IntermediateResult *) const;
+            double re_A_eetoDstsDs(const IntermediateResult *) const;
+            double im_A_eetoDstsDs(const IntermediateResult *) const;
 
             // amplitudes on the second RS
-            double re_T_II_eetoee(const IntermediateResult *) const;
-            double im_T_II_eetoee(const IntermediateResult *) const;
-            double re_T_II_eetoeff(const IntermediateResult *) const;
-            double im_T_II_eetoeff(const IntermediateResult *) const;
-            double re_T_II_eetoDpDm(const IntermediateResult *) const;
-            double im_T_II_eetoDpDm(const IntermediateResult *) const;
-            double re_T_II_eetoD0Dbar0(const IntermediateResult *) const;
-            double im_T_II_eetoD0Dbar0(const IntermediateResult *) const;
-            double re_T_II_eetoDst0D0bar(const IntermediateResult *) const;
-            double im_T_II_eetoDst0D0bar(const IntermediateResult *) const;
-            double re_T_II_eetoDstpDm(const IntermediateResult *) const;
-            double im_T_II_eetoDstpDm(const IntermediateResult *) const;
-            double re_T_II_eetoDsDs(const IntermediateResult *) const;
-            double im_T_II_eetoDsDs(const IntermediateResult *) const;
-            double re_T_II_eetoDst0Dst0bar_1P1(const IntermediateResult *) const;
-            double im_T_II_eetoDst0Dst0bar_1P1(const IntermediateResult *) const;
-            double re_T_II_eetoDst0Dst0bar_5P1(const IntermediateResult *) const;
-            double im_T_II_eetoDst0Dst0bar_5P1(const IntermediateResult *) const;
-            double re_T_II_eetoDst0Dst0bar_5F1(const IntermediateResult *) const;
-            double im_T_II_eetoDst0Dst0bar_5F1(const IntermediateResult *) const;
-            double re_T_II_eetoDstpDstm_1P1(const IntermediateResult *) const;
-            double im_T_II_eetoDstpDstm_1P1(const IntermediateResult *) const;
-            double re_T_II_eetoDstpDstm_5P1(const IntermediateResult *) const;
-            double im_T_II_eetoDstpDstm_5P1(const IntermediateResult *) const;
-            double re_T_II_eetoDstpDstm_5F1(const IntermediateResult *) const;
-            double im_T_II_eetoDstpDstm_5F1(const IntermediateResult *) const;
-            double re_T_II_eetoDstsDs(const IntermediateResult *) const;
-            double im_T_II_eetoDstsDs(const IntermediateResult *) const;
+            double re_A_II_eetoeff(const IntermediateResult *) const;
+            double im_A_II_eetoeff(const IntermediateResult *) const;
+            double re_A_II_eetoDpDm(const IntermediateResult *) const;
+            double im_A_II_eetoDpDm(const IntermediateResult *) const;
+            double re_A_II_eetoD0Dbar0(const IntermediateResult *) const;
+            double im_A_II_eetoD0Dbar0(const IntermediateResult *) const;
+            double re_A_II_eetoDst0D0bar(const IntermediateResult *) const;
+            double im_A_II_eetoDst0D0bar(const IntermediateResult *) const;
+            double re_A_II_eetoDstpDm(const IntermediateResult *) const;
+            double im_A_II_eetoDstpDm(const IntermediateResult *) const;
+            double re_A_II_eetoDsDs(const IntermediateResult *) const;
+            double im_A_II_eetoDsDs(const IntermediateResult *) const;
+            double re_A_II_eetoDst0Dst0bar_1P1(const IntermediateResult *) const;
+            double im_A_II_eetoDst0Dst0bar_1P1(const IntermediateResult *) const;
+            double re_A_II_eetoDst0Dst0bar_5P1(const IntermediateResult *) const;
+            double im_A_II_eetoDst0Dst0bar_5P1(const IntermediateResult *) const;
+            double re_A_II_eetoDst0Dst0bar_5F1(const IntermediateResult *) const;
+            double im_A_II_eetoDst0Dst0bar_5F1(const IntermediateResult *) const;
+            double re_A_II_eetoDstpDstm_1P1(const IntermediateResult *) const;
+            double im_A_II_eetoDstpDstm_1P1(const IntermediateResult *) const;
+            double re_A_II_eetoDstpDstm_5P1(const IntermediateResult *) const;
+            double im_A_II_eetoDstpDstm_5P1(const IntermediateResult *) const;
+            double re_A_II_eetoDstpDstm_5F1(const IntermediateResult *) const;
+            double im_A_II_eetoDstpDstm_5F1(const IntermediateResult *) const;
+            double re_A_II_eetoDstsDs(const IntermediateResult *) const;
+            double im_A_II_eetoDstsDs(const IntermediateResult *) const;
 
             // Spectral function
             double psi3770_spectral_function(const double & E) const;
@@ -341,7 +332,6 @@ namespace eos
             double psi4160_spectral_function(const double & E) const;
 
             // sigma(ee -> channel)
-            double sigma_eetoee(const IntermediateResult *) const;
             double sigma_eetoeff(const IntermediateResult *) const;
             double sigma_eetoD0Dbar0(const IntermediateResult *) const;
             double sigma_eetoDpDm(const IntermediateResult *) const;

@@ -482,6 +482,15 @@ namespace eos
 
     template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_>
     double
+    KMatrix<nchannels_, nresonances_, npvectors_>::partial_width_pvec(unsigned resonance, unsigned pvector) const
+    {
+        double mres = this->_resonances[resonance]->_m;
+
+        return power_of<2>((double) this->_pvectors[pvector]->_alpha0s[resonance]) / mres / 16.0 / M_PI;
+    }
+
+    template <unsigned nchannels_, unsigned nresonances_, unsigned npvectors_>
+    double
     KMatrix<nchannels_, nresonances_, npvectors_>::width(unsigned resonance) const
     {
         double result = 0.0;

@@ -70,15 +70,14 @@ namespace eos
                 psi4160
             };
 
-            inline static const std::array<std::string, 18> channel_names = { "e^+e^-",           "eff(Jpsi)",        "eff(2S)",       "D^0Dbar^0",     "D^+D^-",
-                                                                              "eff(3770)",        "D^*0Dbar^0",       "D^*+D^-",       "D_s^+D_s^-",    "D^*0Dbar^*0(1P1)",
-                                                                              "D^*0Dbar^*0(5P1)", "D^*0Dbar^*0(5F1)", "D^*+D^*-(1P1)", "D^*+D^*-(5P1)", "D^*+D^*-(5F1)",
-                                                                              "eff(4040)",        "D_s^*+D_s^-",      "eff(4160)" };
+            inline static const std::array<std::string, 17> channel_names = { "eff(Jpsi)",        "eff(2S)",       "D^0Dbar^0",     "D^+D^-",           "eff(3770)",
+                                                                              "D^*0Dbar^0",       "D^*+D^-",       "D_s^+D_s^-",    "D^*0Dbar^*0(1P1)", "D^*0Dbar^*0(5P1)",
+                                                                              "D^*0Dbar^*0(5F1)", "D^*+D^*-(1P1)", "D^*+D^*-(5P1)", "D^*+D^*-(5F1)",    "eff(4040)",
+                                                                              "D_s^*+D_s^-",      "eff(4160)" };
 
             enum Channels
             {
-                ee = 0,
-                effJpsi,
+                effJpsi = 0,
                 eff2S,
                 D0Dbar0,
                 DpDm,
@@ -95,6 +94,13 @@ namespace eos
                 eff4040,
                 DstsDs,
                 eff4160
+            };
+
+            inline static const std::array<std::string, 1> pvector_names = { "e^+e^-" };
+
+            enum PVectors
+            {
+                ee = 0
             };
 
             // Resonance masses
@@ -207,6 +213,15 @@ namespace eos
                 }
             }
 
+            long unsigned
+            _filter_pvector_index(PVectors pvector)
+            {
+                switch (pvector)
+                {
+                    default: return pvector;
+                }
+            }
+
             template <typename T, T... column_indices>
             auto
             _g0_row(const Parameters & p, ParameterUser & u, T row_index, std::integer_sequence<T, column_indices...>) -> std::array<UsedParameter, sizeof...(column_indices)>
@@ -226,6 +241,27 @@ namespace eos
                 static_assert(sizeof...(row_indices) <= resonance_names.size(), "The number of requested resonances is larger than the number of resonance names.");
 
                 return std::array<std::array<UsedParameter, sizeof...(column_indices)>, sizeof...(row_indices)>{ { _g0_row(p, u, row_indices, column_seq)... } };
+            }
+
+            template <typename T, T... column_indices>
+            auto
+            _alpha0_row(const Parameters & p, ParameterUser & u, T row_index, std::integer_sequence<T, column_indices...>) -> std::array<UsedParameter, sizeof...(column_indices)>
+            {
+                static_assert(sizeof...(column_indices) <= pvector_names.size(), "The number of requested pvectors is larger than the number of pvector names.");
+
+                return std::array<UsedParameter, sizeof...(column_indices)>{
+                    { UsedParameter(p["ee->ccbar::g0(" + resonance_names[row_index] + "," + pvector_names[_filter_pvector_index(PVectors(column_indices))] + ")"], u)... }
+                };
+            }
+
+            template <typename T, T... row_indices, T... column_indices>
+            auto
+            _alpha0_matrix(const Parameters & p, ParameterUser & u, std::integer_sequence<T, row_indices...>, std::integer_sequence<T, column_indices...> column_seq)
+                    -> std::array<std::array<UsedParameter, sizeof...(column_indices)>, sizeof...(row_indices)>
+            {
+                static_assert(sizeof...(row_indices) <= resonance_names.size(), "The number of requested resonances is larger than the number of resonance names.");
+
+                return std::array<std::array<UsedParameter, sizeof...(column_indices)>, sizeof...(row_indices)>{ { _alpha0_row(p, u, row_indices, column_seq)... } };
             }
 
             template <typename T>
@@ -263,11 +299,39 @@ namespace eos
                 return std::array<std::array<UsedParameter, sizeof...(column_indices)>, sizeof...(row_indices)>{ { _c_row(p, u, row_indices, column_seq)... } };
             }
 
+            template <typename T, T... column_indices>
+            auto
+            _b_row(const Parameters & p, ParameterUser & u, T row_index, std::integer_sequence<T, column_indices...>) -> std::array<UsedParameter, sizeof...(column_indices)>
+            {
+                static_assert(sizeof...(column_indices) <= channel_names.size(), "The number of requested channels is larger than the number of channel names.");
+
+                return std::array<UsedParameter, sizeof...(column_indices)>{ { UsedParameter(
+                        p["ee->ccbar::c" + pvector_names[_filter_pvector_index(PVectors(row_index))] + "," + channel_names[_filter_channel_index(Channels(column_indices))] + ")"],
+                        u)... } };
+            }
+
+            template <typename T, T... row_indices, T... column_indices>
+            auto
+            _b_matrix(const Parameters & p, ParameterUser & u, std::integer_sequence<T, row_indices...>, std::integer_sequence<T, column_indices...> column_seq)
+                    -> std::array<std::array<UsedParameter, sizeof...(column_indices)>, sizeof...(row_indices)>
+            {
+                static_assert(sizeof...(row_indices) <= pvector_names.size(), "The number of requested pvectors is larger than the number of pvector names.");
+
+                return std::array<std::array<UsedParameter, sizeof...(column_indices)>, sizeof...(row_indices)>{ { _c_row(p, u, row_indices, column_seq)... } };
+            }
+
             template <typename T, T... row_indices>
             auto
             _get_g0_column(T column_index, std::integer_sequence<T, row_indices...>) -> std::array<Parameter, sizeof...(row_indices)>
             {
                 return std::array<Parameter, sizeof...(row_indices)>{ { g0[row_indices][column_index]... } };
+            }
+
+            template <typename T, T... row_indices>
+            auto
+            _get_alpha0_column(T column_index, std::integer_sequence<T, row_indices...>) -> std::array<Parameter, sizeof...(row_indices)>
+            {
+                return std::array<Parameter, sizeof...(row_indices)>{ { alpha0[row_indices][column_index]... } };
             }
 
             template <typename T, T... column_indices>
@@ -283,6 +347,21 @@ namespace eos
                     -> std::array<std::array<Parameter, sizeof...(column_indices)>, sizeof...(row_indices)>
             {
                 return std::array<std::array<Parameter, sizeof...(column_indices)>, sizeof...(row_indices)>{ { _get_bkgcst_row(row_indices, column_seq)... } };
+            }
+
+            template <typename T, T... column_indices>
+            auto
+            _get_bkgcst_pvec_row(T row_index, std::integer_sequence<T, column_indices...>) -> std::array<Parameter, sizeof...(column_indices)>
+            {
+                return std::array<Parameter, sizeof...(column_indices)>{ { bkgcstpvec[row_index][column_indices]... } };
+            }
+
+            template <typename T, T... row_indices, T... column_indices>
+            auto
+            _get_bkgcst_pvec_matrix(std::integer_sequence<T, row_indices...>, std::integer_sequence<T, column_indices...> column_seq)
+                    -> std::array<std::array<Parameter, sizeof...(column_indices)>, sizeof...(row_indices)>
+            {
+                return std::array<std::array<Parameter, sizeof...(column_indices)>, sizeof...(row_indices)>{ { _get_bkgcst_pvec_row(row_indices, column_seq)... } };
             }
 
             static const std::vector<OptionSpecification> options;
@@ -303,8 +382,9 @@ namespace eos
                 m(_resonance_masses(p, u, std::make_index_sequence<EEToCCBar::nresonances>())),
                 g0(_g0_matrix(p, u, std::make_index_sequence<EEToCCBar::nresonances>(), std::make_index_sequence<EEToCCBar::nchannels>())),
                 q(_channel_effective_momentum(p, u, std::make_index_sequence<EEToCCBar::nchannels>())),
+                alpha0(_alpha0_matrix(p, u, std::make_index_sequence<EEToCCBar::nresonances>(), std::make_index_sequence<EEToCCBar::npvectors>())),
                 bkgcst(_c_matrix(p, u, std::make_index_sequence<EEToCCBar::nchannels>(), std::make_index_sequence<EEToCCBar::nchannels>())),
-                bkgcstpvec({}),
+                bkgcstpvec(_b_matrix(p, u, std::make_index_sequence<EEToCCBar::npvectors>(), std::make_index_sequence<EEToCCBar::nchannels>())),
                 Rconstant(p["ee->ccbar::Rconstant"], u),
                 exclusive_norm(p["ee->ccbar::exclusive_norm"], u)
             {
@@ -326,14 +406,6 @@ namespace eos
                 {
                     switch (Channels(i))
                     {
-                        case ee:
-                            channel_array[i] = std::make_shared<EEChannel<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
-                                    channel_names[i],
-                                    m_e,
-                                    m_e,
-                                    q[i],
-                                    _get_g0_column(_filter_channel_index(Channels(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
-                            break;
                         case effJpsi:
                         case eff2S:
                         case eff3770:
@@ -434,10 +506,12 @@ namespace eos
                 }
 
                 std::array<std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>::PVector>, EEToCCBar::npvectors> pvector_array;
-                // for (unsigned i = 0; i < EEToCCBar::npvectors; i++)
-                // {
-                //     pvector_array[i] = std::make_shared<pvector<EEToCCBar::nchannels, EEToCCBar::nresonances>>(resonance_names[i], m[i]);
-                // }
+                for (unsigned i = 0; i < EEToCCBar::npvectors; i++)
+                {
+                    pvector_array[i] = std::make_shared<EEPVector<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
+                            pvector_names[i],
+                            _get_alpha0_column(_filter_pvector_index(PVectors(i)), std::make_index_sequence<EEToCCBar::nresonances>()));
+                }
 
                 K = std::shared_ptr<KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>>(
                         new KMatrix<EEToCCBar::nchannels, EEToCCBar::nresonances, EEToCCBar::npvectors>(
@@ -445,7 +519,7 @@ namespace eos
                                 resonance_array,
                                 pvector_array,
                                 _get_bkgcst_matrix(std::make_index_sequence<EEToCCBar::nchannels>(), std::make_index_sequence<EEToCCBar::nchannels>()),
-                                {},
+                                _get_bkgcst_pvec_matrix(std::make_index_sequence<EEToCCBar::npvectors>(), std::make_index_sequence<EEToCCBar::nchannels>()),
                                 "e^+e^-->ccbar"));
             }
 
@@ -460,9 +534,9 @@ namespace eos
                 }();
 
                 // Amplitude on the first RS
-                _intermediate_result.tmatrix_row_0  = K->tmatrix_row(0, E * E);
+                _intermediate_result.ee_prod_ampl  = K->prod_ampl(0, E * E);
                 // Amplitude on the second RS
-                _intermediate_result.tmatrix2_row_0 = K->tmatrix_row(0, E * E, all_second);
+                _intermediate_result.ee_prod_ampl2 = K->prod_ampl(0, E * E, all_second);
 
                 _intermediate_result.E = E;
                 _intermediate_result.s = E * E;
@@ -502,19 +576,19 @@ namespace eos
 
             // amplitude of ee -> channel
             complex<double>
-            T_eetochannel(const IntermediateResult * intermediate_result, const Channels & channel)
+            A_eetochannel(const IntermediateResult * intermediate_result, const Channels & channel)
             {
-                // Get T-matrix[ee, channel]
-                const complex<double> T1f = intermediate_result->tmatrix_row_0[channel];
+                // Get A[ee, channel]
+                const complex<double> T1f = intermediate_result->ee_prod_ampl[channel];
 
                 return T1f;
             }
 
             complex<double>
-            T_II_eetochannel(const IntermediateResult * intermediate_result, const Channels & channel)
+            A_II_eetochannel(const IntermediateResult * intermediate_result, const Channels & channel)
             {
-                // Get T-matrix[ee, channel] on the second RS
-                const complex<double> T1f = intermediate_result->tmatrix2_row_0[channel];
+                // Get A[ee, channel] on the second RS
+                const complex<double> T1f = intermediate_result->ee_prod_ampl2[channel];
 
                 return T1f;
             }
@@ -533,7 +607,7 @@ namespace eos
                 // Channel properties
                 const double rhof = std::abs(K->_channels[channel]->rho(intermediate_result->s));
 
-                return GeVtonb / std::abs(intermediate_result->s) * spin_factor * rhof * norm(T_eetochannel(intermediate_result, channel));
+                return GeVtonb / std::abs(intermediate_result->s) * spin_factor * rhof * norm(A_eetochannel(intermediate_result, channel));
             }
 
             // Cross sections for VV, where three helicity states "TT", "TL", and "LL" play a role
@@ -552,9 +626,9 @@ namespace eos
                 // Channel properties
                 const double rhof = std::abs(K->_channels[channel1P1]->rho(intermediate_result->s)); // Same phase space for all three channels
 
-                const complex<double> a01 = T_eetochannel(intermediate_result, channel1P1);
-                const complex<double> a21 = T_eetochannel(intermediate_result, channel5P1);
-                const complex<double> a23 = T_eetochannel(intermediate_result, channel5F1);
+                const complex<double> a01 = A_eetochannel(intermediate_result, channel1P1);
+                const complex<double> a21 = A_eetochannel(intermediate_result, channel5P1);
+                const complex<double> a23 = A_eetochannel(intermediate_result, channel5F1);
 
                 const double s3  = std::sqrt(3.0);
                 const double s15 = std::sqrt(15.0);
@@ -576,6 +650,12 @@ namespace eos
             res_partial_width(const Resonances & resonance, const Channels & channel)
             {
                 return K->partial_width(resonance, channel);
+            }
+
+            double
+            res_partial_width_pvec(const Resonances & resonance, const PVectors & pvector)
+            {
+                return K->partial_width_pvec(resonance, pvector);
             }
 
             double
@@ -631,11 +711,12 @@ namespace eos
 
     using Resonances = Implementation<eos::EEToCCBar>::Resonances;
     using Channels   = Implementation<eos::EEToCCBar>::Channels;
+    using PVectors   = Implementation<eos::EEToCCBar>::PVectors;
 
     double
     EEToCCBar::Jpsi_ee_width() const
     {
-        return _imp->res_partial_width(Resonances::Jpsi, Channels::ee);
+        return _imp->res_partial_width_pvec(Resonances::Jpsi, PVectors::ee);
     }
 
     double
@@ -653,7 +734,7 @@ namespace eos
     double
     EEToCCBar::psi2S_ee_width() const
     {
-        return _imp->res_partial_width(Resonances::psi2S, Channels::ee);
+        return _imp->res_partial_width_pvec(Resonances::psi2S, PVectors::ee);
     }
 
     double
@@ -717,12 +798,6 @@ namespace eos
     }
 
     double
-    EEToCCBar::sigma_eetoee(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return _imp->exclusive_norm * _imp->sigma_eetochannel(ir, Channels::ee);
-    }
-
-    double
     EEToCCBar::sigma_eetoeff(const EEToCCBar::IntermediateResult * ir) const
     {
         return _imp->exclusive_norm
@@ -743,12 +818,6 @@ namespace eos
     }
 
     double
-    EEToCCBar::rho_ee(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return _imp->rho(ir, Channels::ee);
-    }
-
-    double
     EEToCCBar::rho_eff(const EEToCCBar::IntermediateResult * ir) const
     {
         return _imp->rho(ir, Channels::eff3770);
@@ -764,18 +833,6 @@ namespace eos
     EEToCCBar::rho_DpDm(const EEToCCBar::IntermediateResult * ir) const
     {
         return _imp->rho(ir, Channels::DpDm);
-    }
-
-    double
-    EEToCCBar::re_chew_mandelstam_ee(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return real(_imp->chew_mandelstam(ir, Channels::ee));
-    }
-
-    double
-    EEToCCBar::im_chew_mandelstam_ee(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return imag(_imp->chew_mandelstam(ir, Channels::ee));
     }
 
     double
@@ -815,18 +872,6 @@ namespace eos
     }
 
     double
-    EEToCCBar::re_chew_mandelstam_II_ee(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return real(_imp->chew_mandelstam_II(ir, Channels::ee));
-    }
-
-    double
-    EEToCCBar::im_chew_mandelstam_II_ee(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return imag(_imp->chew_mandelstam_II(ir, Channels::ee));
-    }
-
-    double
     EEToCCBar::re_chew_mandelstam_II_eff(const EEToCCBar::IntermediateResult * ir) const
     {
         return real(_imp->chew_mandelstam_II(ir, Channels::eff3770));
@@ -863,99 +908,75 @@ namespace eos
     }
 
     double
-    EEToCCBar::re_T_eetoee(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoeff(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::ee));
+        return real(_imp->A_eetochannel(ir, Channels::eff3770));
     }
 
     double
-    EEToCCBar::im_T_eetoee(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoeff(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::ee));
+        return imag(_imp->A_eetochannel(ir, Channels::eff3770));
     }
 
     double
-    EEToCCBar::re_T_eetoeff(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDpDm(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::eff3770));
+        return real(_imp->A_eetochannel(ir, Channels::DpDm));
     }
 
     double
-    EEToCCBar::im_T_eetoeff(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDpDm(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::eff3770));
+        return imag(_imp->A_eetochannel(ir, Channels::DpDm));
     }
 
     double
-    EEToCCBar::re_T_eetoDpDm(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoD0Dbar0(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::DpDm));
+        return real(_imp->A_eetochannel(ir, Channels::D0Dbar0));
     }
 
     double
-    EEToCCBar::im_T_eetoDpDm(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoD0Dbar0(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::DpDm));
+        return imag(_imp->A_eetochannel(ir, Channels::D0Dbar0));
     }
 
     double
-    EEToCCBar::re_T_eetoD0Dbar0(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoeff(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::D0Dbar0));
+        return real(_imp->A_II_eetochannel(ir, Channels::eff3770));
     }
 
     double
-    EEToCCBar::im_T_eetoD0Dbar0(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoeff(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::D0Dbar0));
+        return imag(_imp->A_II_eetochannel(ir, Channels::eff3770));
     }
 
     double
-    EEToCCBar::re_T_II_eetoee(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDpDm(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::ee));
+        return real(_imp->A_II_eetochannel(ir, Channels::DpDm));
     }
 
     double
-    EEToCCBar::im_T_II_eetoee(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDpDm(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::ee));
+        return imag(_imp->A_II_eetochannel(ir, Channels::DpDm));
     }
 
     double
-    EEToCCBar::re_T_II_eetoeff(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoD0Dbar0(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::eff3770));
+        return real(_imp->A_II_eetochannel(ir, Channels::D0Dbar0));
     }
 
     double
-    EEToCCBar::im_T_II_eetoeff(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoD0Dbar0(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::eff3770));
-    }
-
-    double
-    EEToCCBar::re_T_II_eetoDpDm(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return real(_imp->T_II_eetochannel(ir, Channels::DpDm));
-    }
-
-    double
-    EEToCCBar::im_T_II_eetoDpDm(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return imag(_imp->T_II_eetochannel(ir, Channels::DpDm));
-    }
-
-    double
-    EEToCCBar::re_T_II_eetoD0Dbar0(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return real(_imp->T_II_eetochannel(ir, Channels::D0Dbar0));
-    }
-
-    double
-    EEToCCBar::im_T_II_eetoD0Dbar0(const EEToCCBar::IntermediateResult * ir) const
-    {
-        return imag(_imp->T_II_eetochannel(ir, Channels::D0Dbar0));
+        return imag(_imp->A_II_eetochannel(ir, Channels::D0Dbar0));
     }
 
     double
@@ -1013,27 +1034,27 @@ namespace eos
     }
 
     double
-    EEToCCBar::re_T_eetoDst0D0bar(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDst0D0bar(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::Dst0D0bar));
+        return real(_imp->A_eetochannel(ir, Channels::Dst0D0bar));
     }
 
     double
-    EEToCCBar::im_T_eetoDst0D0bar(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDst0D0bar(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::Dst0D0bar));
+        return imag(_imp->A_eetochannel(ir, Channels::Dst0D0bar));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDst0D0bar(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDst0D0bar(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::Dst0D0bar));
+        return real(_imp->A_II_eetochannel(ir, Channels::Dst0D0bar));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDst0D0bar(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDst0D0bar(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::Dst0D0bar));
+        return imag(_imp->A_II_eetochannel(ir, Channels::Dst0D0bar));
     }
 
     double
@@ -1073,27 +1094,27 @@ namespace eos
     }
 
     double
-    EEToCCBar::re_T_eetoDstpDm(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDstpDm(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::DstpDm));
+        return real(_imp->A_eetochannel(ir, Channels::DstpDm));
     }
 
     double
-    EEToCCBar::im_T_eetoDstpDm(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDstpDm(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::DstpDm));
+        return imag(_imp->A_eetochannel(ir, Channels::DstpDm));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDstpDm(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDstpDm(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::DstpDm));
+        return real(_imp->A_II_eetochannel(ir, Channels::DstpDm));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDstpDm(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDstpDm(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::DstpDm));
+        return imag(_imp->A_II_eetochannel(ir, Channels::DstpDm));
     }
 
     double
@@ -1133,27 +1154,27 @@ namespace eos
     }
 
     double
-    EEToCCBar::re_T_eetoDsDs(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDsDs(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::DsDs));
+        return real(_imp->A_eetochannel(ir, Channels::DsDs));
     }
 
     double
-    EEToCCBar::im_T_eetoDsDs(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDsDs(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::DsDs));
+        return imag(_imp->A_eetochannel(ir, Channels::DsDs));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDsDs(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDsDs(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::DsDs));
+        return real(_imp->A_II_eetochannel(ir, Channels::DsDs));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDsDs(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDsDs(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::DsDs));
+        return imag(_imp->A_II_eetochannel(ir, Channels::DsDs));
     }
 
     double
@@ -1217,75 +1238,75 @@ namespace eos
     }
 
     double
-    EEToCCBar::re_T_eetoDst0Dst0bar_1P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDst0Dst0bar_1P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::Dst0Dst0bar1P1));
+        return real(_imp->A_eetochannel(ir, Channels::Dst0Dst0bar1P1));
     }
 
     double
-    EEToCCBar::im_T_eetoDst0Dst0bar_1P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDst0Dst0bar_1P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::Dst0Dst0bar1P1));
+        return imag(_imp->A_eetochannel(ir, Channels::Dst0Dst0bar1P1));
     }
 
     double
-    EEToCCBar::re_T_eetoDst0Dst0bar_5P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDst0Dst0bar_5P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::Dst0Dst0bar5P1));
+        return real(_imp->A_eetochannel(ir, Channels::Dst0Dst0bar5P1));
     }
 
     double
-    EEToCCBar::im_T_eetoDst0Dst0bar_5P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDst0Dst0bar_5P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::Dst0Dst0bar5P1));
+        return imag(_imp->A_eetochannel(ir, Channels::Dst0Dst0bar5P1));
     }
 
     double
-    EEToCCBar::re_T_eetoDst0Dst0bar_5F1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDst0Dst0bar_5F1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::Dst0Dst0bar5F1));
+        return real(_imp->A_eetochannel(ir, Channels::Dst0Dst0bar5F1));
     }
 
     double
-    EEToCCBar::im_T_eetoDst0Dst0bar_5F1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDst0Dst0bar_5F1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::Dst0Dst0bar5F1));
+        return imag(_imp->A_eetochannel(ir, Channels::Dst0Dst0bar5F1));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDst0Dst0bar_1P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDst0Dst0bar_1P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::Dst0Dst0bar1P1));
+        return real(_imp->A_II_eetochannel(ir, Channels::Dst0Dst0bar1P1));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDst0Dst0bar_1P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDst0Dst0bar_1P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::Dst0Dst0bar1P1));
+        return imag(_imp->A_II_eetochannel(ir, Channels::Dst0Dst0bar1P1));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDst0Dst0bar_5P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDst0Dst0bar_5P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::Dst0Dst0bar5P1));
+        return real(_imp->A_II_eetochannel(ir, Channels::Dst0Dst0bar5P1));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDst0Dst0bar_5P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDst0Dst0bar_5P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::Dst0Dst0bar5P1));
+        return imag(_imp->A_II_eetochannel(ir, Channels::Dst0Dst0bar5P1));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDst0Dst0bar_5F1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDst0Dst0bar_5F1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::Dst0Dst0bar5F1));
+        return real(_imp->A_II_eetochannel(ir, Channels::Dst0Dst0bar5F1));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDst0Dst0bar_5F1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDst0Dst0bar_5F1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::Dst0Dst0bar5F1));
+        return imag(_imp->A_II_eetochannel(ir, Channels::Dst0Dst0bar5F1));
     }
 
     double
@@ -1387,75 +1408,75 @@ namespace eos
     }
 
     double
-    EEToCCBar::re_T_eetoDstpDstm_1P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDstpDstm_1P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::DstpDstm1P1));
+        return real(_imp->A_eetochannel(ir, Channels::DstpDstm1P1));
     }
 
     double
-    EEToCCBar::im_T_eetoDstpDstm_1P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDstpDstm_1P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::DstpDstm1P1));
+        return imag(_imp->A_eetochannel(ir, Channels::DstpDstm1P1));
     }
 
     double
-    EEToCCBar::re_T_eetoDstpDstm_5P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDstpDstm_5P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::DstpDstm5P1));
+        return real(_imp->A_eetochannel(ir, Channels::DstpDstm5P1));
     }
 
     double
-    EEToCCBar::im_T_eetoDstpDstm_5P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDstpDstm_5P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::DstpDstm5P1));
+        return imag(_imp->A_eetochannel(ir, Channels::DstpDstm5P1));
     }
 
     double
-    EEToCCBar::re_T_eetoDstpDstm_5F1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDstpDstm_5F1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::DstpDstm5F1));
+        return real(_imp->A_eetochannel(ir, Channels::DstpDstm5F1));
     }
 
     double
-    EEToCCBar::im_T_eetoDstpDstm_5F1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDstpDstm_5F1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::DstpDstm5F1));
+        return imag(_imp->A_eetochannel(ir, Channels::DstpDstm5F1));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDstpDstm_1P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDstpDstm_1P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::DstpDstm1P1));
+        return real(_imp->A_II_eetochannel(ir, Channels::DstpDstm1P1));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDstpDstm_1P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDstpDstm_1P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::DstpDstm1P1));
+        return imag(_imp->A_II_eetochannel(ir, Channels::DstpDstm1P1));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDstpDstm_5P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDstpDstm_5P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::DstpDstm5P1));
+        return real(_imp->A_II_eetochannel(ir, Channels::DstpDstm5P1));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDstpDstm_5P1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDstpDstm_5P1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::DstpDstm5P1));
+        return imag(_imp->A_II_eetochannel(ir, Channels::DstpDstm5P1));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDstpDstm_5F1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDstpDstm_5F1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::DstpDstm5F1));
+        return real(_imp->A_II_eetochannel(ir, Channels::DstpDstm5F1));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDstpDstm_5F1(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDstpDstm_5F1(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::DstpDstm5F1));
+        return imag(_imp->A_II_eetochannel(ir, Channels::DstpDstm5F1));
     }
 
     double
@@ -1532,27 +1553,27 @@ namespace eos
     }
 
     double
-    EEToCCBar::re_T_eetoDstsDs(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_eetoDstsDs(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_eetochannel(ir, Channels::DstsDs));
+        return real(_imp->A_eetochannel(ir, Channels::DstsDs));
     }
 
     double
-    EEToCCBar::im_T_eetoDstsDs(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_eetoDstsDs(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_eetochannel(ir, Channels::DstsDs));
+        return imag(_imp->A_eetochannel(ir, Channels::DstsDs));
     }
 
     double
-    EEToCCBar::re_T_II_eetoDstsDs(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::re_A_II_eetoDstsDs(const EEToCCBar::IntermediateResult * ir) const
     {
-        return real(_imp->T_II_eetochannel(ir, Channels::DstsDs));
+        return real(_imp->A_II_eetochannel(ir, Channels::DstsDs));
     }
 
     double
-    EEToCCBar::im_T_II_eetoDstsDs(const EEToCCBar::IntermediateResult * ir) const
+    EEToCCBar::im_A_II_eetoDstsDs(const EEToCCBar::IntermediateResult * ir) const
     {
-        return imag(_imp->T_II_eetochannel(ir, Channels::DstsDs));
+        return imag(_imp->A_II_eetochannel(ir, Channels::DstsDs));
     }
 
     double
