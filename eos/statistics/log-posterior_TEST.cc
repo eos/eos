@@ -18,7 +18,11 @@
  * Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
+#include <eos/constraint.hh>
+#include <eos/maths/power-of.hh>
+#include <eos/statistics/goodness-of-fit.hh>
 #include <eos/statistics/log-posterior_TEST.hh>
+#include <eos/statistics/test-statistic-impl.hh>
 
 #include <config.h>
 #include <vector>
@@ -182,6 +186,54 @@ class LogPosteriorTest : public TestCase
                 // 'mass::c' is varied already, so the second prior must be rejected as a whole
                 TEST_CHECK(! log_posterior.add(LogPrior::Flat(parameters, "mass::c", 1.0, 1.5)));
                 TEST_CHECK_EQUAL(log_posterior.varied_parameters().size(), 2u);
+            }
+
+            // neither an inactive nor a violated uniform bound contributes to the degrees of freedom
+            {
+                Parameters parameters = Parameters::Defaults();
+
+                LogLikelihood llh(parameters);
+                ObservablePtr m_c(new ObservableStub(parameters, "mass::c"));
+                llh.add(ObservablePtr(new ObservableStub(parameters, "mass::b(MSbar)")), 4.1, 4.2, 4.3);
+                llh.add(m_c, 1.1, 1.2, 1.3);
+                llh.add(Constraint("Test::bound", { m_c }, { LogLikelihoodBlock::UniformBound(llh.observable_cache(), { m_c }, 10.0, 0.1) }));
+                llh.add(Constraint("Test::violated", { m_c }, { LogLikelihoodBlock::UniformBound(llh.observable_cache(), { m_c }, 1.0, 0.1) }));
+
+                LogPosterior log_posterior(llh);
+                TEST_CHECK(log_posterior.add(LogPrior::Gaussian(parameters, "mass::b(MSbar)", 4.2, 0.1)));
+                TEST_CHECK(log_posterior.add(LogPrior::Flat(parameters, "mass::c", 1.0, 1.5)));
+
+                GoodnessOfFit gof(log_posterior);
+                TEST_CHECK_EQUAL(llh.number_of_observations(), 2u);
+                TEST_CHECK_EQUAL(log_posterior.informative_priors(), 1u);
+                TEST_CHECK_EQUAL(gof.total_degrees_of_freedom(), 2 + 1 - 2);
+
+                const double chi2_violated = power_of<2>((parameters["mass::c"]() - 1.0) / 0.1);
+                TEST_CHECK(chi2_violated > 0.0);
+
+                unsigned found_bounds = 0;
+                double   chi2_others  = 0.0;
+                for (auto c = gof.begin_chi_square(), c_end = gof.end_chi_square(); c != c_end; ++c)
+                {
+                    if (c->first.str() == "Test::bound")
+                    {
+                        ++found_bounds;
+                        TEST_CHECK_EQUAL(c->second.chi2, 0.0);
+                        TEST_CHECK_EQUAL(c->second.dof, 0);
+                    }
+                    else if (c->first.str() == "Test::violated")
+                    {
+                        ++found_bounds;
+                        TEST_CHECK_NEARLY_EQUAL(c->second.chi2, chi2_violated, eps);
+                        TEST_CHECK_EQUAL(c->second.dof, 0);
+                    }
+                    else
+                    {
+                        chi2_others += c->second.chi2;
+                    }
+                }
+                TEST_CHECK_EQUAL(found_bounds, 2u);
+                TEST_CHECK_NEARLY_EQUAL(gof.total_chi_square(), chi2_others + chi2_violated, eps);
             }
         }
 } log_posterior_test;

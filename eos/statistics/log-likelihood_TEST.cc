@@ -694,13 +694,17 @@ namespace eos
                     cache.update();
                     TEST_CHECK_EQUAL(block->evaluate(), 0.0);
                     TEST_CHECK_EQUAL(block->significance(), 0.0);
+                    TEST_CHECK_EQUAL(std::get<test_statistics::ChiSquare>(block->primary_test_statistic()).dof, 0);
 
                     // saturation above the bound -> Gaussian penalty and non-zero significance
                     p["mass::c"] = 1.2;
                     cache.update();
                     TEST_CHECK_NEARLY_EQUAL(block->evaluate(), -0.5 * power_of<2>((1.2 - 1.0) / 0.1), eps);
                     TEST_CHECK_NEARLY_EQUAL(block->significance(), (1.2 - 1.0) / 0.1, eps);
-                    TEST_CHECK_NO_THROW(block->primary_test_statistic());
+                    const auto chi_square = std::get<test_statistics::ChiSquare>(block->primary_test_statistic());
+                    TEST_CHECK_NEARLY_EQUAL(chi_square.chi2, power_of<2>((1.2 - 1.0) / 0.1), eps);
+                    TEST_CHECK_NEARLY_EQUAL(chi_square.signed_chi, (1.2 - 1.0) / 0.1, eps);
+                    TEST_CHECK_EQUAL(chi_square.dof, 0);
 
                     // clone reproduces the parent (both saturated at 1.2)
                     Parameters      np = p.clone();
