@@ -4,6 +4,8 @@ EXTRA_DIST = \
 	setup.py.in \
 	eos/__init__.py \
 	eos/_api.py \
+	eos/_pvalue.py \
+	eos/_pvalue_TEST.py \
 	eos/analysis.py \
 	eos/analysis_TEST.d \
 	eos/analysis_TEST.py \
@@ -145,6 +147,7 @@ eos_PYTHON =
 eos_SCRIPTS = \
 	eos/__init__.py \
 	eos/_api.py \
+	eos/_pvalue.py \
 	eos/analysis.py \
 	eos/analysis_file.py \
 	eos/analysis_file_context.py \
@@ -288,6 +291,7 @@ TESTS = \
 	eos/data/prediction_TEST.py \
 	eos/data/unbinned_likelihood_TEST.py \
 	eos/_api_TEST.py \
+	eos/_pvalue_TEST.py \
 	eos/constraint_TEST.py \
 	eos/ipython_TEST.py \
 	eos/observable_TEST.py \

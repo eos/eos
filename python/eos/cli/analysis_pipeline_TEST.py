@@ -359,6 +359,38 @@ class FindModeTests(unittest.TestCase):
             self.assertEqual(len(mode.mode), len(PARAMETERS))
             self.assertTrue(np.all(np.isfinite(mode.mode)))
             self.assertTrue(math.isnan(mode.global_chi2))
+            self.assertIsNone(mode.pvalue)
+
+    def test_no_degrees_of_freedom(self):
+        "A fit without degrees of freedom records no p-value and does not report success."
+
+        real = eos.GoodnessOfFit
+
+        class _NoDegreesOfFreedom:
+            "Stands in for eos.GoodnessOfFit, reporting 0 d.o.f."
+
+            def __init__(self, log_posterior):
+                self._gof = real(log_posterior)
+
+            def total_chi_square(self):
+                return self._gof.total_chi_square()
+
+            def total_degrees_of_freedom(self):
+                return 0
+
+            def __iter__(self):
+                return iter(self._gof)
+
+        with tempfile.TemporaryDirectory() as base:
+            with mock.patch.object(eos, 'GoodnessOfFit', _NoDegreesOfFreedom):
+                status, stdout, stderr = run('find-mode', POSTERIOR, '-o', '1', '-vv', '-L', 'nodof', base=base)
+
+            self.assertEqual(status, 0, stdout)
+            self.assertIn('Final p value is undefined', stderr)
+            self.assertNotIn('successful fit', stderr)
+            mode = eos.data.Mode(data_path('mode-nodof', base=base))
+            self.assertEqual(mode.dof, 0)
+            self.assertIsNone(mode.pvalue)
 
     def test_zero_optimizations(self):
         "Requesting no optimization at all is rejected."

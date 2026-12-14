@@ -178,6 +178,40 @@ class ModeTests(unittest.TestCase):
             self.assertAlmostEqual(m.local_pvalues['B->pilnu::BR'], float(1.0 - scipy.stats.chi2(2).cdf(1.0)))
             self.assertAlmostEqual(m.local_pvalues['B->Dlnu::R_D'], float(1.0 - scipy.stats.chi2(1).cdf(1.0)))
 
+    def test_from_bfp_and_gof_zero_dof(self):
+        "An entry with 0 d.o.f. stores a local p-value of 1 if its chi2 vanishes and 0 otherwise."
+        bfp = _BestFitPoint(_Analysis(self._parameters), np.array([3.67e-3, 0.27]))
+        gof = _GoodnessOfFit(4.0, 1, [
+            ('B->pi::Bound[0^+]@BCL2008', _Entry(0.0, 0)),
+            ('B->pi::Bound[1^-]@BCL2008', _Entry(4.0, 0)),
+        ])
+
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, 'mode-default')
+            eos.data.Mode.from_bfp_and_gof(path, bfp, gof)
+
+            m = eos.data.Mode(path)
+            self.assertEqual(m.local_pvalues, {'B->pi::Bound[0^+]@BCL2008': 1.0, 'B->pi::Bound[1^-]@BCL2008': 0.0})
+
+    def test_from_bfp_and_gof_undefined_pvalues(self):
+        "Without positive total d.o.f. the global p-value is None; a NaN local chi2 yields a NaN local p-value."
+        bfp = _BestFitPoint(_Analysis(self._parameters), np.array([3.67e-3, 0.27]))
+        for total_dof in (0, -1):
+            gof = _GoodnessOfFit(0.0, total_dof, [
+                ('B->pi::Bound[0^+]@BCL2008', _Entry(0.0, 0)),
+                ('B->pi::Bound[1^-]@BCL2008', _Entry(float('nan'), 0)),
+            ])
+
+            with tempfile.TemporaryDirectory() as d:
+                path = os.path.join(d, 'mode-default')
+                eos.data.Mode.from_bfp_and_gof(path, bfp, gof)
+
+                m = eos.data.Mode(path)
+                self.assertEqual(m.dof, total_dof)
+                self.assertIsNone(m.pvalue)
+                self.assertEqual(m.local_pvalues['B->pi::Bound[0^+]@BCL2008'], 1.0)
+                self.assertTrue(np.isnan(m.local_pvalues['B->pi::Bound[1^-]@BCL2008']))
+
     def test_wrong_type(self):
         "A description whose type is not 'Mode' is rejected."
         with tempfile.TemporaryDirectory() as d:
