@@ -1236,7 +1236,7 @@ namespace eos
                 primary_test_statistic() const
                 {
                     double chi = significance();
-                    return test_statistics::ChiSquare(chi * chi, 1, chi);
+                    return test_statistics::ChiSquare(chi * chi, 0, chi);
                 }
 
                 virtual LogLikelihoodBlockPtr
