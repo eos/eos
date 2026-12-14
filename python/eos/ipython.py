@@ -16,7 +16,8 @@
 # Place, Suite 330, Boston, MA  02111-1307  USA
 
 import numpy as _np
-import scipy
+
+from eos._pvalue import local_pvalue as _local_pvalue, global_pvalue as _global_pvalue
 
 def __format_Parameter(p):
     name = ''
@@ -162,17 +163,18 @@ def __format_GoodnessOfFit(gof):
         local_chi2   = entry[1].chi2
         local_dof    = entry[1].dof
         local_chi    = f'{entry[1].signed_chi:+6.4f}' if not _np.isnan(entry[1].signed_chi) else '&mdash;'
-        local_pvalue = 1.0 - scipy.stats.chi2(local_dof).cdf(local_chi2)
+        local_pvalue = _local_pvalue(local_chi2, local_dof)
+        local_pval   = f'{local_pvalue * 100:6.4f}%' if local_dof > 0 else '&mdash;'
         style        = 'color: red;' if local_pvalue < 0.05 else 'color: orange' if local_pvalue < 0.32 else ''
-        result += f'<tr style="{style}"><td><tt>{entry[0]}</tt></td><td>{local_chi2:6.4f}</td><td>{local_chi}</td><td>{local_dof}</td><td>{local_pvalue * 100:6.4f}%</td></tr>\n'
+        result += f'<tr style="{style}"><td><tt>{entry[0]}</tt></td><td>{local_chi2:6.4f}</td><td>{local_chi}</td><td>{local_dof}</td><td>{local_pval}</td></tr>\n'
     result += '</table><br/>\n'
     chi2 = gof.total_chi_square()
     dof  = gof.total_degrees_of_freedom()
-    pvalue = 1.0 - scipy.stats.chi2(dof).cdf(chi2)
+    pvalue = _global_pvalue(chi2, dof)
     result += '<table>\n'
     result += f'<tr><th>total &chi;<sup>2</sup></th><td>{chi2:6.4f}</td></tr>\n'
     result += f'<tr><th>total degrees of freedom</th><td>{dof}</td></tr>\n'
-    result += f'<tr><th>p-value</th><td>{pvalue * 100:6.4f}%</td></tr>\n'
+    result += f'<tr><th>p-value</th><td>{pvalue * 100:6.4f}%</td></tr>\n' if pvalue is not None else '<tr><th>p-value</th><td>&mdash;</td></tr>\n'
     result += '</table>\n'
     return(result)
 

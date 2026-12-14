@@ -211,8 +211,8 @@ class Mode:
         :type parameters: list or collections.abc.Iterable of eos.Parameter
         :param mode: The mode to be stored.
         :type mode: numpy.ndarray
-        :param pvalue: The global p-value of the mode.
-        :type pvalue: float
+        :param pvalue: The global p-value of the mode, or ``None`` if it is undefined.
+        :type pvalue: float | None
         :param test_statistics: The per-element test statistics, each a mapping with the keys
             ``name``, ``local_pvalue`` and, optionally, ``type`` (default ``'chi^2'``) and ``value``.
         :type test_statistics: list of dict
@@ -249,20 +249,19 @@ class Mode:
         :param gof: The goodness-of-fit at the best-fit point.
         :type gof: eos.GoodnessOfFit
         """
-        import scipy.stats
+        from eos._pvalue import local_pvalue, global_pvalue
 
         total_chi2 = gof.total_chi_square()
         dof        = gof.total_degrees_of_freedom()
-        pvalue     = float(1.0 - scipy.stats.chi2(dof).cdf(total_chi2))
+        pvalue     = global_pvalue(total_chi2, dof)
 
         test_statistics = []
         for name, entry in gof:
-            local_pvalue = float(1.0 - scipy.stats.chi2(entry.dof).cdf(entry.chi2))
             test_statistics.append({
                 'name':         str(name),
                 'type':         'chi^2',
                 'value':        float(entry.chi2),
-                'local_pvalue': local_pvalue,
+                'local_pvalue': local_pvalue(entry.chi2, entry.dof),
             })
 
         Mode.create(path, bfp.analysis.varied_parameters, bfp.point, pvalue, test_statistics, total_chi2, dof)

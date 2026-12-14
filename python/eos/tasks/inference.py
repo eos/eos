@@ -26,9 +26,9 @@
 import eos
 import numpy as _np
 import os
-import scipy
 import dynesty as _dynesty
 
+from eos._pvalue import local_pvalue as _local_pvalue, global_pvalue as _global_pvalue
 from ._framework import task, _check_path_component, _check_varied_parameters_match, _mask_output_fields, _staged
 
 
@@ -166,11 +166,11 @@ def find_mode(analysis_file:str, posterior:str, base_directory:str='./', optimiz
         eos.info(f'  - {p.name()} -> {v}')
     eos.info(f'total chi^2 = {min_chi2:.2f}')
     eos.info(f'total dof   = {gof.total_degrees_of_freedom()}')
-    pvalue = (1.0 - scipy.stats.chi2(gof.total_degrees_of_freedom()).cdf(gof.total_chi_square()))
-    eos.info(f'p value     = {100 * pvalue:.2f}%')
+    pvalue = _global_pvalue(gof.total_chi_square(), gof.total_degrees_of_freedom())
+    eos.info(f'p value     = {100 * pvalue:.2f}%' if pvalue is not None else 'p value     = undefined')
     eos.info('individual test statistics:')
     for n, e in gof:
-        local_pvalue = (1.0 - scipy.stats.chi2(e.dof).cdf(e.chi2))
+        local_pvalue = _local_pvalue(e.chi2, e.dof)
         eos.info(f'  - {n}: chi^2 / dof = {e.chi2:.2f} / {e.dof}, local_pvalue = {100 * local_pvalue:.2f}%')
 
     eos.data.Mode.from_bfp_and_gof(
@@ -178,7 +178,9 @@ def find_mode(analysis_file:str, posterior:str, base_directory:str='./', optimiz
         bfp,
         gof
         )
-    if (pvalue < 0.03):
+    if pvalue is None:
+        eos.warn(f'Final p value is undefined for chi^2 = {gof.total_chi_square()} with {gof.total_degrees_of_freedom()} degrees of freedom')
+    elif (pvalue < 0.03):
         eos.warn(f'Final p value is {100 * pvalue:.2f}%, which is below the a-priori threshold 3%')
     else:
         eos.success(f'Final p value is {100 * pvalue:.2f}%, indicating a successful fit')

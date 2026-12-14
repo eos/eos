@@ -203,6 +203,45 @@ class GoodnessOfFitTests(unittest.TestCase):
         self.assertIn('<tt>B->pi::f_+@IKMvD:2014A</tt>', result)
         self.assertIn('&mdash;', result)
 
+    def test_zero_dof(self):
+        "A constraint with 0 d.o.f. shows a dash as its local p-value, and is flagged only if its chi2 is nonzero."
+
+        class _Entry:
+            def __init__(self, chi2):
+                self.chi2, self.dof, self.signed_chi = chi2, 0, chi2 ** 0.5
+
+        class _GoodnessOfFit(list):
+            def total_chi_square(self):
+                return 4.0
+
+            def total_degrees_of_freedom(self):
+                return 1
+
+        result = format_GoodnessOfFit(_GoodnessOfFit([('Test::inactive', _Entry(0.0)), ('Test::active', _Entry(4.0))]))
+
+        self.assertIn('<tr style=""><td><tt>Test::inactive</tt></td><td>0.0000</td><td>+0.0000</td><td>0</td><td>&mdash;</td></tr>', result)
+        self.assertIn('<tr style="color: red;"><td><tt>Test::active</tt></td><td>4.0000</td><td>+2.0000</td><td>0</td><td>&mdash;</td></tr>', result)
+        self.assertNotIn('nan', result)
+
+    def test_undefined_global_pvalue(self):
+        "Without positive total d.o.f. the global p-value is shown as a dash."
+
+        class _GoodnessOfFit(list):
+            def __init__(self, dof):
+                self.dof = dof
+
+            def total_chi_square(self):
+                return 0.0
+
+            def total_degrees_of_freedom(self):
+                return self.dof
+
+        for dof in (0, -1):
+            result = format_GoodnessOfFit(_GoodnessOfFit(dof))
+            self.assertIn(f'<tr><th>total degrees of freedom</th><td>{dof}</td></tr>', result)
+            self.assertIn('<tr><th>p-value</th><td>&mdash;</td></tr>', result)
+            self.assertNotIn('nan', result)
+
 
 class ReferenceTests(unittest.TestCase):
 
