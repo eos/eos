@@ -100,6 +100,7 @@ class Analysis:
         self._log_posterior = eos.LogPosterior(self._log_likelihood)
         self.varied_parameters = []
         self.varied_parameter_names = []
+        self.periodic_parameters = []
 
         eos.info('Creating analysis with {nprior} priors, {nconst} EOS-wide constraints, {nopts} global options, {nmanual} manually-entered constraints and {nparams} fixed parameters.'.format(
             nprior=len(priors), nconst=len(likelihood), nopts=len(global_options), nmanual=len(manual_constraints), nparams=len(fixed_parameters)))
@@ -149,6 +150,9 @@ class Analysis:
                     maxv = float(prior['max'])
 
                     if 'uniform' == prior_type or 'flat' == prior_type:
+                        if prior.get('periodic', False):
+                            # Add the index of the parameter to the list of periodic parameters
+                            self.periodic_parameters.append(len(self.varied_parameters))
                         self._log_posterior.add(eos.LogPrior.Flat(self.parameters, parameter, minv, maxv), False)
                     elif 'scale' == prior_type:
                         mu_0 = prior['mu_0']
@@ -428,11 +432,16 @@ class Analysis:
             if p > 1 or p < 0:
                 eos.error(f'The {i}th starting parameter of this analysis is outside its defined range.')
 
+        # Bounds are [0, 1] by construction for all variables except the periodic ones
+        bounds = [(0.0, 1.0) for _ in self.varied_parameters]
+        for i in self.periodic_parameters:
+            bounds[i] = (None, None)
+
         res = scipy.optimize.minimize(
             self.negative_log_pdf,
             start_point_in_u,
             args=None,
-            bounds=[(0.0, 1.0) for _ in self.varied_parameters],
+            bounds=bounds,
             **scipy_opt_kwargs)
 
         if not res.success:
@@ -443,7 +452,10 @@ class Analysis:
         else:
             eos.success(f'Optimization goal achieved after {res.nfev} function evaluations')
 
-        bfp = self._u_to_par(res.x)
+        # Move the periodic parameters back to the hypercube and convert to parameter space
+        u = np.array(res.x)
+        u[self.periodic_parameters] = np.mod(u[self.periodic_parameters], 1.0)
+        bfp = self._u_to_par(u)
 
         for p, v in zip(self.varied_parameters, bfp):
             p.set(v)
@@ -824,7 +836,9 @@ class Analysis:
         if print_function is None:
             print_function = partial(dynesty.results.print_fn, pbar=tqdm.tqdm())
 
-        sampler = dynesty.DynamicNestedSampler(self.log_likelihood, self._prior_transform, len(self.varied_parameters), bound=bound, nlive=nlive, rstate = np.random.Generator(np.random.MT19937(seed)), sample=sample)
+        sampler = dynesty.DynamicNestedSampler(self.log_likelihood, self._prior_transform, len(self.varied_parameters),
+                                               bound=bound, nlive=nlive, rstate = np.random.Generator(np.random.MT19937(seed)),
+                                               periodic=self.periodic_parameters or None, sample=sample)
         # a min_ess of 0 defers to dynesty's default ESS target (max(10000, ndim^2))
         sampler.run_nested(dlogz_init=dlogz, maxiter=maxiter, n_effective=(min_ess if min_ess > 0 else None), print_progress=print_progress, print_func=print_function)
         # only recompute the ESS when an explicit minimum was requested (min_ess > 0)

@@ -198,6 +198,54 @@ class ClassMethodTests(unittest.TestCase):
                 self.fail(f"Can not construct analysis with prior '{ prior }'")
 
 
+    def test_periodic_priors(self):
+
+        # Note: the cases are not physically meaningful
+        priors = [
+            { 'parameters': ['scnuee::Re{cVL}','scnuee::Re{cVR}'], 'shift': [0.0,0.0], 'transform': [[ 0.707106, 0.707106 ], [-0.707106, 0.707106]], 'min': [-2.0,-2.0], 'max': [2.0,2.0], 'type': 'transform'},
+            { 'parameter': 'B->D::alpha^f+_0@BSZ2015', 'min': -3.0, 'max': 3.0, 'type': 'uniform', 'periodic': True },
+            { 'parameter': 'B->D::alpha^f+_1@BSZ2015', 'min': -3.0, 'max': 3.0, 'type': 'uniform' },
+            { 'parameter': 'B->D::alpha^f+_2@BSZ2015', 'min': -3.0, 'max': 3.0, 'type': 'uniform', 'periodic': False },
+            { 'parameter': 'B->D::alpha^f0_1@BSZ2015', 'central': 0.0, 'sigma': 1.0, 'type': 'gaussian' },
+            { 'parameter': 'B->D::alpha^f0_2@BSZ2015', 'min': -3.0, 'max': 3.0, 'type': 'flat', 'periodic': True },
+        ]
+
+        analysis = eos.Analysis(priors=priors, likelihood=[])
+        self.assertEqual(analysis.periodic_parameters, [2, 6])
+
+
+    def test_optimize_periodic_prior(self):
+
+        # Create a mock likelihood for a periodic parameter and try to optimize it near the edge of the parameter range
+        phi   = 'B_s::q_over_p_phase'
+        phi_0 = np.pi - 0.05
+        for f in ['cos', 'sin']:
+            eos.Observables().insert(eos.QualifiedName(f'AnalysisTest::{f}(phi)'), '', eos.Unit.Unity(), eos.Options(), f'{f}(<<{phi}>>)')
+
+        analysis_args = {
+            'priors': [
+                { 'parameter': phi, 'min': -np.pi, 'max': np.pi, 'type': 'uniform', 'periodic': True },
+            ],
+            'manual_constraints': {
+                'AnalysisTest::phi': {
+                    'type': 'MultivariateGaussian(Covariance)',
+                    'observables': ['AnalysisTest::cos(phi)', 'AnalysisTest::sin(phi)'],
+                    'kinematics': [{}, {}],
+                    'options': [{}, {}],
+                    'means': [float(np.cos(phi_0)), float(np.sin(phi_0))],
+                    'covariance': [[0.1**2, 0.0], [0.0, 0.1**2]],
+                }
+            },
+            'likelihood': [ ]
+        }
+
+        analysis = eos.Analysis(**analysis_args)
+
+        # Seen from the start point, the optimum lies just beyond the lower edge of the prior
+        bfp = analysis.optimize(start_point=[-np.pi + 0.5])
+        self.assertAlmostEqual(bfp.point[0], phi_0, delta=1e-4)
+
+
     def test_multivariate_priors_1(self):
 
         import yaml, numpy as np
