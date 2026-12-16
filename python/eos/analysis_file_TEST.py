@@ -950,6 +950,23 @@ class TestAnalysisFileValidation(unittest.TestCase):
             for diagnostic in af.validate(deep=False)
         ))
 
+    def test_unused_options(self):
+        af = eos.AnalysisFile(_TESTD / 'unused-options.yaml')
+
+        reported = {
+            (diagnostic.path, diagnostic.severity, diagnostic.message)
+            for diagnostic in af.validate(deep=True)
+            if diagnostic.message.startswith(('Option ', 'Global option '))
+        }
+        self.assertEqual(reported, {
+            (('posteriors', 'unused-options'), Severity.ERROR,
+             "Option 'foo=bar' of 'B->pi::f_++f_0@RBC+UKQCD:2015A;form-factors=BCL2008-4,foo=bar' is not used"),
+            (('predictions', 'pred'), Severity.ERROR,
+             "Option 'form-factors=BCL2008' of 'B->pi::f_+(q2);form-factors=BCL2008' is overridden by 'form-factors=BCL2008-4'"),
+            (('posteriors', 'unused-options', 'global_options', 'baz'), Severity.WARNING,
+             "Global option 'baz=qux' is used by neither the likelihood nor any prediction of posterior 'unused-options'"),
+        })
+
 
 if __name__ == '__main__':
     unittest.main(verbosity=5)

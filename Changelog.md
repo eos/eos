@@ -14,6 +14,9 @@
 ### Added
 
 - Let a task declare more than one output (D. van Dyk)
+- Track which options are read, and warn about options in a constraint or observable name whose values are never read, e.g. because the key is misspelled or its value is overridden; ``eos.Options.usage()``, ``eos.Options.unused_keys()``, and ``eos.unused_options()`` expose this in Python (D. van Dyk)
+- Report the global options that the likelihood of an ``eos.Analysis`` does not read in a single info message (D. van Dyk)
+- Let ``eos-analysis validate`` report unread options in constraint and observable names as errors, and global options of a posterior that neither its likelihood nor any prediction reads as warnings (D. van Dyk)
 - Test ``f_plus_T`` for ``B->pi``, ``B->K``, ``B_s->K``, ``B->D``, and ``B_s->D_s``, and the helicity form factors for ``B->K^*``, ``B_s->K^*``, ``B_s->phi``, ``B->D^*``, and ``B_s->D_s^*`` in the G2026 parametrisation #1315 (M. Verzeletti)
 
 ### Deprecated

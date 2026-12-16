@@ -40,7 +40,10 @@ namespace eos
     namespace impl
     {
         extern std::map<QualifiedName, ObservableEntryPtr> observable_entries;
-    }
+
+        /// Log a warning for each option of the name whose value has not been read.
+        void log_unused_options(const std::string & context, const QualifiedName & name, const Options & superseding_options);
+    } // namespace impl
 
     template <> struct Implementation<ObservableGroup>
     {
