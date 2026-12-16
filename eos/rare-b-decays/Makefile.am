@@ -112,6 +112,7 @@ TESTS = \
 LDADD = \
 	$(top_builddir)/test/libeostest.la \
 	libeosrarebdecays.la \
+	$(top_builddir)/eos/maths/libeosmaths.la \
 	$(top_builddir)/eos/models/libeosmodels.la \
 	$(top_builddir)/eos/nonlocal-form-factors/libeosnonlocalformfactors.la \
 	$(top_builddir)/eos/utils/libeosutils.la \

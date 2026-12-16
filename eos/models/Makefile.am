@@ -41,6 +41,7 @@ TESTS = \
 LDADD = \
 	$(top_builddir)/test/libeostest.la \
 	libeosmodels.la \
+	$(top_builddir)/eos/maths/libeosmaths.la \
 	$(top_builddir)/eos/utils/libeosutils.la \
 	$(top_builddir)/eos/libeos.la
 

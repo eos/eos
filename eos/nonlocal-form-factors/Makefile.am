@@ -58,6 +58,7 @@ LDADD = \
 	$(top_builddir)/test/libeostest.la \
 	libeosnonlocalformfactors.la \
 	$(top_builddir)/eos/models/libeosmodels.la \
+	$(top_builddir)/eos/maths/libeosmaths.la \
 	$(top_builddir)/eos/utils/libeosutils.la \
 	$(top_builddir)/eos/libeos.la
 

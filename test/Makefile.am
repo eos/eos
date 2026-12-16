@@ -19,6 +19,7 @@ AM_TESTS_ENVIRONMENT = \
 TESTS = \
 	test_TEST
 LDADD = libeostest.la \
+	$(top_builddir)/eos/maths/libeosmaths.la \
 	$(top_builddir)/eos/utils/libeosutils.la \
 	$(top_builddir)/eos/libeos.la
 
