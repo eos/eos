@@ -306,7 +306,7 @@ namespace eos
                 static_assert(sizeof...(column_indices) <= channel_names.size(), "The number of requested channels is larger than the number of channel names.");
 
                 return std::array<UsedParameter, sizeof...(column_indices)>{ { UsedParameter(
-                        p["ee->ccbar::c" + pvector_names[_filter_pvector_index(PVectors(row_index))] + "," + channel_names[_filter_channel_index(Channels(column_indices))] + ")"],
+                        p["ee->ccbar::c(" + pvector_names[_filter_pvector_index(PVectors(row_index))] + "," + channel_names[_filter_channel_index(Channels(column_indices))] + ")"],
                         u)... } };
             }
 
@@ -317,7 +317,7 @@ namespace eos
             {
                 static_assert(sizeof...(row_indices) <= pvector_names.size(), "The number of requested pvectors is larger than the number of pvector names.");
 
-                return std::array<std::array<UsedParameter, sizeof...(column_indices)>, sizeof...(row_indices)>{ { _c_row(p, u, row_indices, column_seq)... } };
+                return std::array<std::array<UsedParameter, sizeof...(column_indices)>, sizeof...(row_indices)>{ { _b_row(p, u, row_indices, column_seq)... } };
             }
 
             template <typename T, T... row_indices>

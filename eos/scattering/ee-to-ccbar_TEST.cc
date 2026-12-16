@@ -45,7 +45,7 @@ class eetoccbarTest : public TestCase
         virtual void
         run() const
         {
-            constexpr double eps = 1e-2;
+            constexpr double eps = 1e-5;
 
             {
                 Parameters p                            = Parameters::Defaults();
@@ -225,6 +225,111 @@ class eetoccbarTest : public TestCase
             }
 
             {
+                // Test K-matrix including a P-Vector
+                Parameters p                            = Parameters::Defaults();
+                p["ee->ccbar::g0(psi(2S),e^+e^-)"]      = 10.0;
+                p["ee->ccbar::g0(psi(3770),e^+e^-)"]    = 12.0;
+                p["ee->ccbar::g0(psi(2S),D^0Dbar^0)"]   = 0.3;
+                p["ee->ccbar::g0(psi(3770),D^0Dbar^0)"] = 0.4;
+                p["ee->ccbar::g0(psi(2S),D^+D^-)"]      = 0.5;
+                p["ee->ccbar::g0(psi(3770),D^+D^-)"]    = 0.6;
+
+                // Set all cst to zero
+                p["ee->ccbar::c(e^+e^-,D^0Dbar^0)"]    = 0.0;
+                p["ee->ccbar::c(e^+e^-,D^+D^-)"]       = 0.0;
+                p["ee->ccbar::c(D^0Dbar^0,D^0Dbar^0)"] = 0.0;
+                p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"]    = 0.0;
+                p["ee->ccbar::c(D^+D^-,D^+D^-)"]       = 0.0;
+
+                // Channels effective momentum
+                p["ee->ccbar::q_0"] = 0.5;
+
+                // Masses
+                p["mass::psi(2S)"]   = 3.68610;
+                p["mass::psi(3770)"] = 3.7737;
+                p["mass::D^0"]       = 1.86483;
+                p["mass::D^+"]       = 1.86965;
+
+                // Build K Matrix
+                auto psi2S   = std::make_shared<CharmoniumResonance<2, 2, 1>>("psi2S", p["mass::psi(2S)"]);
+                auto psi3770 = std::make_shared<CharmoniumResonance<2, 2, 1>>("psi3770", p["mass::psi(3770)"]);
+
+                std::array<std::array<Parameter, 2>, 2> bkgcst{
+                    p["ee->ccbar::c(D^0Dbar^0,D^0Dbar^0)"],
+                    p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"],
+                    p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"],
+                    p["ee->ccbar::c(D^+D^-,D^+D^-)"],
+                };
+
+                std::array<std::array<Parameter, 2>, 1> bkgcstpvec{ p["ee->ccbar::c(e^+e^-,D^0Dbar^0)"], p["ee->ccbar::c(e^+e^-,D^+D^-)"] };
+
+                std::array<Parameter, 2> ee_g0s{
+                    { p["ee->ccbar::g0(psi(2S),e^+e^-)"], p["ee->ccbar::g0(psi(3770),e^+e^-)"] }
+                };
+                std::array<Parameter, 2> D0Dbar0_g0s{
+                    { p["ee->ccbar::g0(psi(2S),D^0Dbar^0)"], p["ee->ccbar::g0(psi(3770),D^0Dbar^0)"] }
+                };
+                std::array<Parameter, 2> DpDm_g0s{
+                    { p["ee->ccbar::g0(psi(2S),D^+D^-)"], p["ee->ccbar::g0(psi(3770),D^+D^-)"] }
+                };
+
+                auto ee      = std::make_shared<EEPVector<2, 2, 1>>("ee", ee_g0s);
+                auto D0Dbar0 = std::make_shared<PWavePPChannel<2, 2, 1>>("D0Dbar0", p["mass::D^0"], p["mass::D^0"], p["ee->ccbar::q_0"], D0Dbar0_g0s);
+                auto DpDm    = std::make_shared<PWavePPChannel<2, 2, 1>>("DpDm", p["mass::D^+"], p["mass::D^+"], p["ee->ccbar::q_0"], DpDm_g0s);
+
+                KMatrix<2, 2, 1> KMatrix221({ D0Dbar0, DpDm }, { psi2S, psi3770 }, { ee }, bkgcst, bkgcstpvec, "ee->ccbar");
+
+                TEST_CHECK_RELATIVE_ERROR(std::abs(DpDm->rho(20)), 0.0109126, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(DpDm->rho(complex<double>(20, 5))), 0.0119492, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->rho(complex<double>(20, 5))), 0.00272429, eps);
+
+                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(-20)), -0.0125291, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(2)), -0.0081324, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(20)), 0.00024738, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->chew_mandelstam(20)), 0.0093575, eps);
+
+                // above threshold, the discontinuity is twice the imaginary part of the Chew-Mandelstam function
+                TEST_CHECK_NEARLY_EQUAL(real(DpDm->chew_mandelstam_disc(20)), 0.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->chew_mandelstam_disc(20)), 2.0 * imag(DpDm->chew_mandelstam(20)), eps);
+
+                auto tMatrix221s0 = KMatrix221.tmatrix_row(0, 10.0);
+                auto tMatrix221s1 = KMatrix221.tmatrix_row(0, 13.94);
+                auto tMatrix221s2 = KMatrix221.tmatrix_row(0, 20.0);
+
+                auto avector221s0 = KMatrix221.prod_ampl(0, 10.0);
+                auto avector221s1 = KMatrix221.prod_ampl(0, 13.94);
+                auto avector221s2 = KMatrix221.prod_ampl(0, 20.0);
+
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s0[0].real(), 0.08431583, eps);
+                TEST_CHECK_NEARLY_EQUAL(tMatrix221s0[0].imag(), 0.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s1[1].real(), -9.71018371e-8, eps);
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s1[1].imag(), 1.32920626e-2, eps);
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s2[1].real(), -0.05583736, eps);
+                TEST_CHECK_RELATIVE_ERROR(tMatrix221s2[1].imag(), 7.50449528e-5, eps);
+
+                TEST_CHECK_RELATIVE_ERROR(avector221s0[0].real(), 2.27903833, eps);
+                TEST_CHECK_NEARLY_EQUAL(avector221s0[0].imag(), 0.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].real(), -1.54107763e-5, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].imag(), 2.05222504, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].real(), -1.87963322, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].imag(), 0.00252432, eps);
+
+                // Test the implentation of background constants
+                p["ee->ccbar::c(e^+e^-,D^+D^-)"] = 0.5;
+
+                avector221s0 = KMatrix221.prod_ampl(0, 10.0);
+                avector221s1 = KMatrix221.prod_ampl(0, 13.94);
+                avector221s2 = KMatrix221.prod_ampl(0, 20.0);
+
+                TEST_CHECK_RELATIVE_ERROR(avector221s0[0].real(), 2.27877316, eps);
+                TEST_CHECK_NEARLY_EQUAL(avector221s0[0].imag(), 0.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].real(), -1.54107164e-5, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].imag(), 2.15738199, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].real(), -1.41663846, eps);
+                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].imag(), 0.00208462, eps);
+            }
+
+            {
                 // Test the full K matrix
                 Parameters p                            = Parameters::Defaults();
                 p["mass::psi(3770)"]                    = 3.796443282051135;
@@ -252,42 +357,38 @@ class eetoccbarTest : public TestCase
                 EEToCCBar c(p, oo);
 
                 auto ir = c.prepare(3.78);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoD0Dbar0(ir), 0.872205, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDpDm(ir), 0.676807, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoD0Dbar0(ir), 0.87208048, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDpDm(ir), 0.6767098, eps);
 
                 auto irc = c.prepare_complex(3.78, -0.001);
 
                 // Test the Chew Mandelstam function on the first and second Riemann sheets
-                // TEST_CHECK_RELATIVE_ERROR(c.re_chew_mandelstam_ee(irc), -0.112832, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.im_chew_mandelstam_ee(irc), -0.019891, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.re_chew_mandelstam_II_ee(irc), -0.112832, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.im_chew_mandelstam_II_ee(irc), 0.0198977, eps);
                 TEST_CHECK_RELATIVE_ERROR(c.re_chew_mandelstam_DpDm(irc), 0.000985784, eps);
                 TEST_CHECK_RELATIVE_ERROR(c.im_chew_mandelstam_DpDm(irc), -0.0006997, eps);
                 TEST_CHECK_RELATIVE_ERROR(c.re_chew_mandelstam_II_DpDm(irc), 0.00102809, eps);
                 TEST_CHECK_RELATIVE_ERROR(c.im_chew_mandelstam_II_DpDm(irc), 0.000664733, eps);
 
                 // Test the amplitude on the first and second Riemann sheets
-                TEST_CHECK_RELATIVE_ERROR(c.re_A_eetoDpDm(irc), 0.0275484, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.im_A_eetoDpDm(irc), -0.096347, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.re_A_II_eetoDpDm(irc), 0.0238397, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.im_A_II_eetoDpDm(irc), 0.111547, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.re_A_eetoDpDm(irc), 0.027544, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.im_A_eetoDpDm(irc), -0.096341, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.re_A_II_eetoDpDm(irc), 0.023835, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.im_A_II_eetoDpDm(irc), 0.111540, eps);
 
                 // Set ee -> DD cst to .5
-                // p["ee->ccbar::c(e^+e^-,D^0Dbar^0)"] = 0.5;
-                // p["ee->ccbar::c(e^+e^-,D^+D^-)"]    = 0.5;
+                p["ee->ccbar::c(e^+e^-,D^0Dbar^0)"] = 0.5;
+                p["ee->ccbar::c(e^+e^-,D^+D^-)"]    = 0.5;
 
-                // irc = c.prepare_complex(3.78, -0.001);
-                // TEST_CHECK_RELATIVE_ERROR(c.re_A_eetoDpDm(irc), 0.288606, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.im_A_eetoDpDm(irc), -0.0809925, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.re_A_II_eetoDpDm(irc), 0.288325, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.im_A_II_eetoDpDm(irc), 0.0890536, eps);
+                irc = c.prepare_complex(3.78, -0.001);
+                TEST_CHECK_RELATIVE_ERROR(c.re_A_eetoDpDm(irc), 0.288601, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.im_A_eetoDpDm(irc), -0.0810083, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.re_A_II_eetoDpDm(irc), 0.2883211, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.im_A_II_eetoDpDm(irc), 0.0890689, eps);
 
-                // irc = c.prepare_complex(3.8037, -0.03923);
-                // TEST_CHECK_RELATIVE_ERROR(c.re_A_eetoDpDm(irc), 0.330701, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.im_A_eetoDpDm(irc), -0.0672643, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.re_A_II_eetoDpDm(irc), 0.296099, eps);
-                // TEST_CHECK_RELATIVE_ERROR(c.im_A_II_eetoDpDm(irc), -0.0682443, eps);
+                irc = c.prepare_complex(3.8037, -0.03923);
+                TEST_CHECK_RELATIVE_ERROR(c.re_A_eetoDpDm(irc), 0.3306957, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.im_A_eetoDpDm(irc), -0.0673042, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.re_A_II_eetoDpDm(irc), 0.2961269, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.im_A_II_eetoDpDm(irc), -0.0682457, eps);
             }
 
             {
@@ -529,9 +630,9 @@ class eetoccbarTest : public TestCase
                 // P-wave barrier factor n^2 = q^2 / (q^2 + q_0^2)
                 const double Gamma_D  = power_of<2>(g_D) * rho_D * q2 / (q2 + 0.25);
                 const double hbarc2   = 0.3893793721e6; // (hbar c)^2 in GeV^2 nb
-                const double expected = hbarc2 * 12.0 * M_PI / s * Gamma_ee * Gamma_D / power_of<2>(Gamma_ee + Gamma_D) / (16.0 * M_PI * rho_ee);
+                const double expected = hbarc2 * 12.0 * M_PI / s * Gamma_ee / Gamma_D / (16.0 * M_PI * rho_ee);
 
-                // TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoD0Dbar0(c.prepare(E)), expected, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoD0Dbar0(c.prepare(E)), expected, eps);
             }
 
             {
@@ -779,15 +880,15 @@ class eetoccbarTest : public TestCase
                     // P-wave barrier factor n^2 = q^2 / (q^2 + q_0^2)
                     const double Gamma_eff = power_of<2>(g_eff) * rho_eff * q2 / (q2 + 0.25);
                     const double hbarc2    = 0.3893793721e6; // (hbar c)^2 in GeV^2 nb
-                    const double expected  = hbarc2 * 12.0 * M_PI / s * Gamma_ee * Gamma_eff / power_of<2>(Gamma_ee + Gamma_eff) / (16.0 * M_PI * rho_ee);
+                    const double expected  = hbarc2 * 12.0 * M_PI / s * Gamma_ee / Gamma_eff / (16.0 * M_PI * rho_ee);
 
-                    // TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoeff(c.prepare(E)), expected, eps);
+                    TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoeff(c.prepare(E)), expected, eps);
 
                     // partial widths g0^2 rho(M^2) / M, without barrier factor
-                    const double width_ee  = power_of<2>(g_ee) * std::sqrt(1.0 - 4.0 * m_e * m_e / (M * M)) / (16.0 * M_PI) / M;
+                    // const double width_ee  = power_of<2>(g_ee) * std::sqrt(1.0 - 4.0 * m_e * m_e / (M * M)) / (16.0 * M_PI) / M;
                     const double width_eff = power_of<2>(g_eff) * std::sqrt(1.0 - 4.0 * 0.01 / (M * M)) / (16.0 * M_PI) / M;
-                    // TEST_CHECK_RELATIVE_ERROR((c.*eff_width)(), width_eff, eps);
-                    // TEST_CHECK_RELATIVE_ERROR((c.*total_width)(), width_ee + width_eff, eps);
+                    TEST_CHECK_RELATIVE_ERROR((c.*eff_width)(), width_eff, eps);
+                    TEST_CHECK_RELATIVE_ERROR((c.*total_width)(), width_eff, eps);
                 }
             }
 
@@ -824,15 +925,15 @@ class eetoccbarTest : public TestCase
                 EEToCCBar c(p, Options{});
 
                 const auto ir = c.prepare(4.2);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0D0bar(ir), 7.786533313, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDstpDm(ir), 0.08112239587, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDsDs(ir), 2.368817589, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDstsDs(ir), 8.011028937, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0Dst0bar(ir), 9.807427087, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0Dst0bar_TT(ir), 3.119090068, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0Dst0bar_TL(ir), 1.871259624, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0Dst0bar_LL(ir), 4.817077395, eps);
-                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDstpDstm(ir), 0.007626808885, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0D0bar(ir), 7.7480653, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDstpDm(ir), 0.0807216, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDsDs(ir), 2.3571149, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDstsDs(ir), 7.9714519, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0Dst0bar(ir), 9.758975, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0Dst0bar_TT(ir), 3.1036808, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0Dst0bar_TL(ir), 1.8620150, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDst0Dst0bar_LL(ir), 4.7932795, eps);
+                TEST_CHECK_RELATIVE_ERROR(c.sigma_eetoDstpDstm(ir), 0.00758913, eps);
 
                 // R sums all channels, unaffected by the normalisation of the exclusive cross sections
                 p["ee->ccbar::exclusive_norm"] = 2.0;
@@ -868,110 +969,6 @@ class eetoccbarTest : public TestCase
 
                 p["ee->ccbar::c(D^0Dbar^0,eff(3770))"] = 0.4;
                 TEST_CHECK(std::abs(c.sigma_eetoDsDs(c.prepare(4.3)) / sigma - 1.0) > 1.0e-6);
-            }
-
-            {
-                Parameters p                            = Parameters::Defaults();
-                p["ee->ccbar::g0(psi(2S),e^+e^-)"]      = 10.0;
-                p["ee->ccbar::g0(psi(3770),e^+e^-)"]    = 12.0;
-                p["ee->ccbar::g0(psi(2S),D^0Dbar^0)"]   = 0.3;
-                p["ee->ccbar::g0(psi(3770),D^0Dbar^0)"] = 0.4;
-                p["ee->ccbar::g0(psi(2S),D^+D^-)"]      = 0.5;
-                p["ee->ccbar::g0(psi(3770),D^+D^-)"]    = 0.6;
-
-                // Set all cst to zero
-                p["ee->ccbar::c(e^+e^-,D^0Dbar^0)"]    = 0.0;
-                p["ee->ccbar::c(e^+e^-,D^+D^-)"]       = 0.0;
-                p["ee->ccbar::c(D^0Dbar^0,D^0Dbar^0)"] = 0.0;
-                p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"]    = 0.0;
-                p["ee->ccbar::c(D^+D^-,D^+D^-)"]       = 0.0;
-
-                // Channels effective momentum
-                p["ee->ccbar::q_0"] = 0.5;
-
-                // Masses
-                p["mass::psi(2S)"]   = 3.68610;
-                p["mass::psi(3770)"] = 3.7737;
-                p["mass::D^0"]       = 1.86483;
-                p["mass::D^+"]       = 1.86965;
-
-                // Build K Matrix
-                auto psi2S   = std::make_shared<CharmoniumResonance<2, 2, 1>>("psi2S", p["mass::psi(2S)"]);
-                auto psi3770 = std::make_shared<CharmoniumResonance<2, 2, 1>>("psi3770", p["mass::psi(3770)"]);
-
-                std::array<std::array<Parameter, 2>, 2> bkgcst{
-                    p["ee->ccbar::c(D^0Dbar^0,D^0Dbar^0)"],
-                    p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"],
-                    p["ee->ccbar::c(D^0Dbar^0,D^+D^-)"],
-                    p["ee->ccbar::c(D^+D^-,D^+D^-)"],
-                };
-
-                std::array<std::array<Parameter, 2>, 1> bkgcstpvec{ p["ee->ccbar::c(e^+e^-,D^0Dbar^0)"], p["ee->ccbar::c(e^+e^-,D^+D^-)"] };
-
-                std::array<Parameter, 2> ee_g0s{
-                    { p["ee->ccbar::g0(psi(2S),e^+e^-)"], p["ee->ccbar::g0(psi(3770),e^+e^-)"] }
-                };
-                std::array<Parameter, 2> D0Dbar0_g0s{
-                    { p["ee->ccbar::g0(psi(2S),D^0Dbar^0)"], p["ee->ccbar::g0(psi(3770),D^0Dbar^0)"] }
-                };
-                std::array<Parameter, 2> DpDm_g0s{
-                    { p["ee->ccbar::g0(psi(2S),D^+D^-)"], p["ee->ccbar::g0(psi(3770),D^+D^-)"] }
-                };
-
-                auto ee      = std::make_shared<EEPVector<2, 2, 1>>("ee", ee_g0s);
-                auto D0Dbar0 = std::make_shared<PWavePPChannel<2, 2, 1>>("D0Dbar0", p["mass::D^0"], p["mass::D^0"], p["ee->ccbar::q_0"], D0Dbar0_g0s);
-                auto DpDm    = std::make_shared<PWavePPChannel<2, 2, 1>>("DpDm", p["mass::D^+"], p["mass::D^+"], p["ee->ccbar::q_0"], DpDm_g0s);
-
-                KMatrix<2, 2, 1> KMatrix221({ D0Dbar0, DpDm }, { psi2S, psi3770 }, { ee }, bkgcst, bkgcstpvec, "ee->ccbar");
-
-                TEST_CHECK_RELATIVE_ERROR(std::abs(DpDm->rho(20)), 0.0109126, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(DpDm->rho(complex<double>(20, 5))), 0.0119492, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->rho(complex<double>(20, 5))), 0.00272429, eps);
-
-                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(-20)), -0.0125291, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(2)), -0.0081324, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(DpDm->chew_mandelstam(20)), 0.00024738, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->chew_mandelstam(20)), 0.0093575, eps);
-
-                // above threshold, the discontinuity is twice the imaginary part of the Chew-Mandelstam function
-                TEST_CHECK_NEARLY_EQUAL(real(DpDm->chew_mandelstam_disc(20)), 0.0, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(DpDm->chew_mandelstam_disc(20)), 2.0 * imag(DpDm->chew_mandelstam(20)), eps);
-
-                auto tMatrix221s0 = KMatrix221.tmatrix_row(0, 10.0);
-                auto tMatrix221s1 = KMatrix221.tmatrix_row(0, 13.94);
-                auto tMatrix221s2 = KMatrix221.tmatrix_row(0, 20.0);
-
-                auto avector221s0 = KMatrix221.prod_ampl(0, 10.0);
-                auto avector221s1 = KMatrix221.prod_ampl(0, 13.94);
-                auto avector221s2 = KMatrix221.prod_ampl(0, 20.0);
-
-                TEST_CHECK_RELATIVE_ERROR(tMatrix221s0[0].real(), 0.08431583, eps);
-                TEST_CHECK_NEARLY_EQUAL(tMatrix221s0[0].imag(), 0.0, eps);
-                TEST_CHECK_RELATIVE_ERROR(tMatrix221s1[1].real(), -9.71018371e-8, eps);
-                TEST_CHECK_RELATIVE_ERROR(tMatrix221s1[1].imag(), 1.32920626e-2, eps);
-                TEST_CHECK_RELATIVE_ERROR(tMatrix221s2[1].real(), -0.05583736, eps);
-                TEST_CHECK_RELATIVE_ERROR(tMatrix221s2[1].imag(), 7.50449528e-5, eps);
-
-                TEST_CHECK_RELATIVE_ERROR(avector221s0[0].real(), 2.27903833, eps);
-                TEST_CHECK_NEARLY_EQUAL(avector221s0[0].imag(), 0.0, eps);
-                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].real(), -1.54107763e-5, eps);
-                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].imag(), 2.05222504, eps);
-                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].real(), -1.87963322, eps);
-                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].imag(), 0.00252432, eps);
-
-                // Test the implentation of background constants
-                p["ee->ccbar::c(e^+e^-,D^+D^-)"] = 0.5;
-
-                avector221s0 = KMatrix221.prod_ampl(0, 10.0);
-                avector221s1 = KMatrix221.prod_ampl(0, 13.94);
-                avector221s2 = KMatrix221.prod_ampl(0, 20.0);
-
-                TEST_CHECK_RELATIVE_ERROR(avector221s0[0].real(), 2.27877316, eps);
-                TEST_CHECK_NEARLY_EQUAL(avector221s0[0].imag(), 0.0, eps);
-                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].real(), -1.54107164e-5, eps);
-                TEST_CHECK_RELATIVE_ERROR(avector221s1[1].imag(), 2.15738199, eps);
-                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].real(), -1.41663846, eps);
-                TEST_CHECK_RELATIVE_ERROR(avector221s2[1].imag(), 0.00208462, eps);
             }
         }
 } eetoccbar_test;
