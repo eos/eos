@@ -364,7 +364,7 @@ namespace eos
     SMComponent<components::QCD>::m_c_kin(const double & mu_kin) const
     {
         double m_c_MSbar  = _m_c_MSbar__qcd();
-        double alpha_mu_0 = alpha_s(m_c_MSbar);
+        double alpha_mu_0 = alpha_s(m_c_MSbar, 4);
 
         return QCD::m_q_kin(m_c_MSbar, alpha_mu_0, mu_kin, QCD::beta_function_nf_4);
     }
