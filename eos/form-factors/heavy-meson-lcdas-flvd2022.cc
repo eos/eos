@@ -74,7 +74,7 @@ namespace eos
 
             if (opt_alpha_s.value() == "full")
             {
-                alpha_s = [this](const double & mu) -> double { return model->alpha_s(mu); };
+                alpha_s = [this](const double & mu) -> double { return model->alpha_s(mu, 4); };
             }
             else
             {
