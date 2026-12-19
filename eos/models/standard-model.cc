@@ -266,7 +266,7 @@ namespace eos
     SMComponent<components::QCD>::m_b_kin(const double & mu_kin) const
     {
         double m_b_MSbar  = _m_b_MSbar__qcd();
-        double alpha_mu_0 = alpha_s(m_b_MSbar);
+        double alpha_mu_0 = alpha_s(m_b_MSbar, 5);
 
         return QCD::m_q_kin(m_b_MSbar, alpha_mu_0, mu_kin, QCD::beta_function_nf_5);
     }

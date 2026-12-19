@@ -149,17 +149,17 @@ class BToXsGammaNLOTest : public TestCase
                     TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
                 }
 
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.6), 3.1446509e-04, eps);
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.8), 3.0999441e-04, eps);
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(2.0), 3.0086085e-04, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.6), 3.1446038e-04, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.8), 3.0998961e-04, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(2.0), 3.0085557e-04, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.6), 2.2181797, 1e-5);
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.8), 2.2265935, 1e-5);
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(2.0), 2.2445164, 1e-5);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.6), 2.2179437, 1e-5);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.8), 2.226363, 1e-5);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(2.0), 2.2443052, 1e-5);
 
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(1.6), 0.042303952, 1e-7);
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(1.8), 0.037893404, 1e-7);
-                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(2.0), 0.032372998, 1e-7);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(1.6), 0.042298022, 1e-7);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(1.8), 0.037886827, 1e-7);
+                TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_2(2.0), 0.032365377, 1e-7);
             }
         }
 } b_to_x_s_gamma_nlo_test;
