@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2017 Danny van Dyk
+ * Copyright (c) 2017-2026 Danny van Dyk
  * Copyright (c) 2017 Elena Graverini
  *
  * This file is part of the EOS project. EOS is free software;
@@ -198,7 +198,7 @@ namespace eos
             inline double
             K_hh(const double & omega) const
             {
-                const double alpha_s_mu = model->alpha_s(mu());
+                const double alpha_s_mu = model->alpha_s(mu(), 4);
 
                 return pow(alpha_s_mu, -a_hh(omega)) * (1.0 - alpha_s_mu / M_PI * Z_hh(omega));
             }
@@ -207,8 +207,8 @@ namespace eos
             inline double
             A(const double & omega) const
             {
-                const double alpha_s_mb = model->alpha_s(m_b_msbar());
-                const double alpha_s_mc = model->alpha_s(m_c_msbar());
+                const double alpha_s_mb = model->alpha_s(m_b_msbar(), 4);
+                const double alpha_s_mc = model->alpha_s(m_c_msbar(), 4);
 
                 return pow(alpha_s_mc / alpha_s_mb, 6.0 / 25.0) * pow(alpha_s_mc, a_hh(omega));
             }
@@ -244,9 +244,9 @@ namespace eos
             {
                 static const double Z_4 = -9403.0 / 7500.0 - 7.0 * M_PI * M_PI / 225.0;
 
-                const double alpha_s_mb = model->alpha_s(m_b_msbar());
-                const double alpha_s_mc = model->alpha_s(m_c_msbar());
-                const double alpha_s_m  = model->alpha_s(mu_match());
+                const double alpha_s_mb = model->alpha_s(m_b_msbar(), 4);
+                const double alpha_s_mc = model->alpha_s(m_c_msbar(), 4);
+                const double alpha_s_m  = model->alpha_s(mu_match(), 4);
                 const double x          = alpha_s_mc / alpha_s_mb;
                 const double z          = m_c_msbar() / m_b_msbar();
                 const double G          = g(z, omega) + 3.0 * omega * z * log(z);
@@ -259,9 +259,9 @@ namespace eos
             double
             Chat_2_v(const double & omega) const
             {
-                const double alpha_s_mb = model->alpha_s(m_b_msbar());
-                const double alpha_s_mc = model->alpha_s(m_c_msbar());
-                const double alpha_s_m  = model->alpha_s(mu_match());
+                const double alpha_s_mb = model->alpha_s(m_b_msbar(), 4);
+                const double alpha_s_mc = model->alpha_s(m_c_msbar(), 4);
+                const double alpha_s_m  = model->alpha_s(mu_match(), 4);
                 const double x          = alpha_s_mc / alpha_s_mb;
                 const double z          = m_c_msbar() / m_b_msbar();
                 const double h1         = h_2(1.0 / z, omega) - 2.0 * r(omega) + 1.0;
@@ -273,9 +273,9 @@ namespace eos
             double
             Chat_3_v(const double & omega) const
             {
-                const double alpha_s_mb = model->alpha_s(m_b_msbar());
-                const double alpha_s_mc = model->alpha_s(m_c_msbar());
-                const double alpha_s_m  = model->alpha_s(mu_match());
+                const double alpha_s_mb = model->alpha_s(m_b_msbar(), 4);
+                const double alpha_s_mc = model->alpha_s(m_c_msbar(), 4);
+                const double alpha_s_m  = model->alpha_s(mu_match(), 4);
                 const double x          = alpha_s_mc / alpha_s_mb;
                 const double z          = m_c_msbar() / m_b_msbar();
                 const double h2         = h_2(z, omega);
@@ -290,9 +290,9 @@ namespace eos
             {
                 static const double Z_4 = -9403.0 / 7500.0 - 7.0 * M_PI * M_PI / 225.0;
 
-                const double alpha_s_mb = model->alpha_s(m_b_msbar());
-                const double alpha_s_mc = model->alpha_s(m_c_msbar());
-                const double alpha_s_m  = model->alpha_s(mu_match());
+                const double alpha_s_mb = model->alpha_s(m_b_msbar(), 4);
+                const double alpha_s_mc = model->alpha_s(m_c_msbar(), 4);
+                const double alpha_s_m  = model->alpha_s(mu_match(), 4);
                 const double x          = alpha_s_mc / alpha_s_mb;
                 const double z          = m_c_msbar() / m_b_msbar();
                 const double G          = g(z, omega) + 3.0 * omega * z * log(z);
@@ -305,9 +305,9 @@ namespace eos
             double
             Chat_2_a(const double & omega) const
             {
-                const double alpha_s_mb = model->alpha_s(m_b_msbar());
-                const double alpha_s_mc = model->alpha_s(m_c_msbar());
-                const double alpha_s_m  = model->alpha_s(mu_match());
+                const double alpha_s_mb = model->alpha_s(m_b_msbar(), 4);
+                const double alpha_s_mc = model->alpha_s(m_c_msbar(), 4);
+                const double alpha_s_m  = model->alpha_s(mu_match(), 4);
                 const double x          = alpha_s_mc / alpha_s_mb;
                 const double z          = m_c_msbar() / m_b_msbar();
                 const double h1         = h_2_5(1.0 / z, omega) - 2.0 * r(omega) - 1.0;
@@ -319,9 +319,9 @@ namespace eos
             double
             Chat_3_a(const double & omega) const
             {
-                const double alpha_s_mb = model->alpha_s(m_b_msbar());
-                const double alpha_s_mc = model->alpha_s(m_c_msbar());
-                const double alpha_s_m  = model->alpha_s(mu_match());
+                const double alpha_s_mb = model->alpha_s(m_b_msbar(), 4);
+                const double alpha_s_mc = model->alpha_s(m_c_msbar(), 4);
+                const double alpha_s_m  = model->alpha_s(mu_match(), 4);
                 const double x          = alpha_s_mc / alpha_s_mb;
                 const double z          = m_c_msbar() / m_b_msbar();
                 const double h2         = h_2_5(z, omega);
@@ -337,9 +337,9 @@ namespace eos
 
                 // Inputs
                 {
-                    const double alpha_s_mb = model->alpha_s(m_b_msbar());
-                    const double alpha_s_mc = model->alpha_s(m_c_msbar());
-                    const double alpha_s_m  = model->alpha_s(mu_match());
+                    const double alpha_s_mb = model->alpha_s(m_b_msbar(), 4);
+                    const double alpha_s_mc = model->alpha_s(m_c_msbar(), 4);
+                    const double alpha_s_m  = model->alpha_s(mu_match(), 4);
                     const double x          = alpha_s_mc / alpha_s_mb;
                     const double z          = m_c_msbar() / m_b_msbar();
 
