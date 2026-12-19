@@ -70,28 +70,25 @@ namespace eos
                  * with matching between the individual n-flavor QCDs.
                  */
 
-                double mu = _mu, alpha_s_mu = model->alpha_s(mu);
-                double mu_0 = 1.0, alpha_s_0 = model->alpha_s(mu_0);
+                double mu = _mu, mu_0 = 1.0;
 
                 if (mu < _mu_c)
                 {
-                    return std::pow(alpha_s_mu / alpha_s_0, 1.0 / QCD::beta_function_nf_3[0]);
+                    return std::pow(model->alpha_s(mu, 3) / model->alpha_s(mu_0, 3), 1.0 / QCD::beta_function_nf_3[0]);
                 }
 
-                double alpha_s_c = model->alpha_s(_mu_c);
-                double result    = std::pow(alpha_s_c / alpha_s_0, 1.0 / QCD::beta_function_nf_3[0]);
+                double result = std::pow(model->alpha_s(_mu_c, 3) / model->alpha_s(mu_0, 3), 1.0 / QCD::beta_function_nf_3[0]);
 
                 if (mu < _mu_b)
                 {
-                    return result * std::pow(alpha_s_mu / alpha_s_c, 1.0 / QCD::beta_function_nf_4[0]);
+                    return result * std::pow(model->alpha_s(mu, 4) / model->alpha_s(_mu_c, 4), 1.0 / QCD::beta_function_nf_4[0]);
                 }
 
-                double alpha_s_b  = model->alpha_s(_mu_b);
-                result           *= std::pow(alpha_s_b / alpha_s_c, 1.0 / QCD::beta_function_nf_4[0]);
+                result *= std::pow(model->alpha_s(_mu_b, 4) / model->alpha_s(_mu_c, 4), 1.0 / QCD::beta_function_nf_4[0]);
 
                 if (mu < _mu_t)
                 {
-                    return result * std::pow(alpha_s_mu / alpha_s_b, 1.0 / QCD::beta_function_nf_5[0]);
+                    return result * std::pow(model->alpha_s(mu, 5) / model->alpha_s(_mu_b, 5), 1.0 / QCD::beta_function_nf_5[0]);
                 }
 
                 throw InternalError("Implementation<KstarLCDAs>: RGE coefficient must not be evolved above mu_t = " + stringify(_mu_t()));

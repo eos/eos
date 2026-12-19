@@ -136,7 +136,7 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1.0e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 0.000811246, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), 0.0008111693, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.im_a_1(), 0.0, eps);
                 }
             }
@@ -305,8 +305,8 @@ class BqToDqPSDTest : public TestCase
 
                 {
                     const double eps = 1.5e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.3151039, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.20116092, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.3150885, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.20114275, eps);
                 }
             }
         }
