@@ -630,6 +630,33 @@ class WilsonCoefficientsUCTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c9()), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(imag(wc.c10()), +0.0, eps);
             }
+
+            /* Test for equality between SM Wilson coefficients and default parameter values */
+            {
+                // Do NOT use the reference parameters here!
+                static const double eps = 1e-8;
+
+                Parameters    parameters = Parameters::Defaults();
+                StandardModel model(parameters);
+
+                for (const auto & [lepton_flavor, prefix] : {
+                         std::pair{ LeptonFlavor::electron,   "ucee" },
+                         std::pair{     LeptonFlavor::muon, "ucmumu" }
+                })
+                {
+                    WilsonCoefficients<wc::UC> wc = model.wilson_coefficients_uc(lepton_flavor, false);
+                    TEST_CHECK_RELATIVE_ERROR(parameters["uc::Re{c1}"], real(wc.c1()), eps);
+                    TEST_CHECK_RELATIVE_ERROR(parameters["uc::Re{c2}"], real(wc.c2()), eps);
+                    TEST_CHECK_RELATIVE_ERROR(parameters["uc::Re{c3}"], real(wc.c3()), eps);
+                    TEST_CHECK_RELATIVE_ERROR(parameters["uc::Re{c4}"], real(wc.c4()), eps);
+                    TEST_CHECK_RELATIVE_ERROR(parameters["uc::Re{c5}"], real(wc.c5()), eps);
+                    TEST_CHECK_RELATIVE_ERROR(parameters["uc::Re{c6}"], real(wc.c6()), eps);
+                    TEST_CHECK_RELATIVE_ERROR(parameters["uc::Re{c7}"], real(wc.c7()), eps);
+                    TEST_CHECK_RELATIVE_ERROR(parameters["uc::Re{c8}"], real(wc.c8()), eps);
+                    TEST_CHECK_RELATIVE_ERROR(parameters[std::string(prefix) + "::Re{c9}"], real(wc.c9()), eps);
+                    TEST_CHECK_NEARLY_EQUAL(parameters[std::string(prefix) + "::Re{c10}"], real(wc.c10()), eps);
+                }
+            }
         }
 } wilson_coefficients_c_to_u_test;
 
