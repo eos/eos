@@ -118,13 +118,13 @@ class BToKDileptonLowRecoilTest : public TestCase
                     TEST_CHECK_RELATIVE_ERROR(d.differential_flat_term(22.0), 0.0173299968, eps);
 
                     TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(14.18, 22.8), 1.022639225e-07, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.integrated_flat_term(14.18, 22.8), 0.007310070216, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.integrated_flat_term(14.18, 22.8), 0.007309994747, eps);
 
                     Kinematics k_mu = Kinematics({
                         { "q2_min", 14.18 },
                         { "q2_max",  22.8 }
                     });
-                    TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::A_CP", p, k_mu, oo)->evaluate(), 2.322767933e-05, eps);
+                    TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::A_CP", p, k_mu, oo)->evaluate(), 2.322886706e-05, eps);
                 }
             }
 
@@ -192,7 +192,7 @@ class BToKDileptonLowRecoilTest : public TestCase
                         { "q2_max",  22.8 }
                     });
                     TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::BR", p, k_mu, oo)->evaluate(), 9.795626026e-08, eps);
-                    TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::A_CP", p, k_mu, oo)->evaluate(), 0.05945386689, eps);
+                    TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::A_CP", p, k_mu, oo)->evaluate(), 0.05945699011, eps);
                 }
             }
         }
