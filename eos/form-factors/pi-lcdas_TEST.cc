@@ -65,7 +65,7 @@ class PionLCDAsTest : public TestCase
                     std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
                     std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
                     std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
-                    std::make_pair(+0.9121646, 1e-5), // c_rge(mu = 5.0 GeV)
+                    std::make_pair(+0.9122556, 1e-5), // c_rge(mu = 5.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -88,6 +88,12 @@ class PionLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(pi.a4(1.0), 0.06, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.a4(2.0), 0.0399896, eps);
                 TEST_CHECK_NEARLY_EQUAL(pi.a4(3.0), 0.0338467, eps);
+
+                // continuity across the flavor thresholds
+                for (const double mu_threshold : { p["QCD::mu_c"].evaluate(), p["QCD::mu_b"].evaluate() })
+                {
+                    TEST_CHECK_RELATIVE_ERROR(pi.a2(mu_threshold - 1e-10), pi.a2(mu_threshold), 1e-8);
+                }
 
                 // scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(pi.phi(0.0, 1.0), 0.0, eps);

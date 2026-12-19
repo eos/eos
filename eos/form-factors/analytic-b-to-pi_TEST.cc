@@ -87,12 +87,12 @@ class AnalyticFormFactorBToPiDKMMO2008Test : public TestCase
                     std::make_pair(1.1407346, eps), // rescale factor for f_0 at s = 10.0 GeV^2
                     std::make_pair(1.00000, eps),   // rescale factor for f_T at s =  0.0 GeV^2
                     std::make_pair(1.0741359, eps), // rescale factor for f_T at s = 10.0 GeV^2
-                    std::make_pair(5.2995098, eps), // M_B for f_+ at s =  0.0 GeV^2
+                    std::make_pair(5.2994583, eps), // M_B for f_+ at s =  0.0 GeV^2
                     std::make_pair(5.3189951, eps), // M_B for f_+ at s = 10.0 GeV^2
-                    std::make_pair(5.299509, eps),  // M_B for f_0 at s =  0.0 GeV^2
-                    std::make_pair(5.3574048, eps), // M_B for f_0 at s = 10.0 GeV^2
-                    std::make_pair(5.3006213, eps), // M_B for f_T at s =  0.0 GeV^2
-                    std::make_pair(5.3480912, eps), // M_B for f_T at s = 10.0 GeV^2
+                    std::make_pair(5.2994575, eps), // M_B for f_0 at s =  0.0 GeV^2
+                    std::make_pair(5.3573911, eps), // M_B for f_0 at s = 10.0 GeV^2
+                    std::make_pair(5.3005873, eps), // M_B for f_T at s =  0.0 GeV^2
+                    std::make_pair(5.3481112, eps), // M_B for f_T at s = 10.0 GeV^2
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);

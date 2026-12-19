@@ -134,7 +134,7 @@ class BqToDstarqPSDTest : public TestCase
                 BqToDstarqPseudoscalar d(p, oo);
                 {
                     const double eps = 1.0e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.000811246, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.0008111693, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.im_a_1(), 0.0, eps);
                 }
             }
@@ -302,8 +302,8 @@ class BqToDstarqPSDTest : public TestCase
 
                 {
                     const double eps = 2e-5;
-                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.13830366, eps);
-                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.13382117, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.re_a_1(), -0.13827428, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.im_a_1(), -0.13379516, eps);
                 }
             }
         }

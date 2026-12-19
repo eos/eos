@@ -69,7 +69,7 @@ class RhoLCDAsTest : public TestCase
                     std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
                     std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
                     std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
-                    std::make_pair(+0.9121646, 1e-5), // c_rge(mu = 5.0 GeV)
+                    std::make_pair(+0.9122556, 1e-5), // c_rge(mu = 5.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -89,7 +89,7 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.a2para(2.0), 0.1664959, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a2para(3.0), 0.1484761, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a2para(4.0), 0.1385386, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2para(5.0), 0.1320101, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2para(5.0), 0.1320833, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3para(1.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3para(2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3para(3.0), 0.0, eps);
@@ -99,7 +99,7 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.a4para(2.0), 0.106639, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a4para(3.0), 0.0902578, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a4para(4.0), 0.0815981, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4para(5.0), 0.07606, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4para(5.0), 0.0761215, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.a1perp(1.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a1perp(2.0), 0.0, eps);
@@ -110,7 +110,7 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.a2perp(2.0), 0.1120244, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a2perp(3.0), 0.1022151, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a2perp(4.0), 0.0967045, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(5.0), 0.0930413, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a2perp(5.0), 0.0930826, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3perp(1.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3perp(2.0), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a3perp(3.0), 0.0, eps);
@@ -120,13 +120,13 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.a4perp(2.0), 0.1773554, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a4perp(3.0), 0.1540126, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.a4perp(4.0), 0.1414134, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(5.0), 0.1332488, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.a4perp(5.0), 0.1333399, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(rho.fperp(1.0), 0.16, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.fperp(2.0), 0.1496495, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.fperp(3.0), 0.1455915, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.fperp(4.0), 0.1431909, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.fperp(5.0), 0.1415416, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.fperp(5.0), 0.1415605, eps);
 
                 // scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.phi2para(0.0, 1.0), 0.0, eps);
@@ -162,22 +162,22 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(2.0), 0.0195322, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(3.0), 0.0163735, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(4.0), 0.0147167, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(5.0), 0.0136623, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta3para(5.0), 0.013674, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(1.0), -0.09, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(2.0), -0.0487357, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(3.0), -0.0379297, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(4.0), -0.0326082, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(5.0), -0.0293539, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3paratilde(5.0), -0.0293893, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3para(1.0), 0.15, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3para(2.0), 0.09562, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3para(3.0), 0.0792938, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3para(4.0), 0.0707677, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(5.0), 0.0653603, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3para(5.0), 0.06542, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(1.0), 0.55, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(2.0), 0.3914889, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(3.0), 0.3404303, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(4.0), 0.3128409, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(5.0), 0.2949495, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega3perp(5.0), 0.2951492, eps);
 
                 // two particle LCDAs at scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.psi3para(0.1, 1.0), 0.85383, eps);
@@ -343,12 +343,12 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(2.0), 0.05856603740142, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(3.0), 0.05442617337302, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(4.0), 0.05206584572966, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(5.0), 0.05048194667776, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4para(5.0), 0.05049986677079, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(1.0), -0.03, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(2.0), -0.01816715592224, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(3.0), -0.01478231514613, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(4.0), -0.01304932732658, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(5.0), -0.01196336300853, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.omega4paratilde(5.0), -0.01197531085634, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(1.0), -0.03, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(2.0), -0.0239622061629, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4perp(3.0), -0.02181582112733, eps);
@@ -358,7 +358,7 @@ class RhoLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(2.0), -0.05975100563018, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(3.0), -0.05300836580018, eps);
                 TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(4.0), -0.0493086850953, eps);
-                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(5.0), -0.04688582093639, eps);
+                TEST_CHECK_NEARLY_EQUAL(rho.zeta4perptilde(5.0), -0.04691296221911, eps);
 
                 // Two-particle LCDAs at mu = 1 GeV
                 TEST_CHECK_NEARLY_EQUAL(rho.psi4para(0.1, 1.0), 0.56698, eps);

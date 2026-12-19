@@ -81,7 +81,7 @@ class AntiKStarLCDAsTest : public TestCase
                     std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
                     std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
                     std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
-                    std::make_pair(+0.9121646, 1e-5), // c_rge(mu = 5.0 GeV)
+                    std::make_pair(+0.9122556, 1e-5), // c_rge(mu = 5.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -154,12 +154,12 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(2.0), 0.0191807, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(3.0), 0.0147688, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(4.0), 0.0125432, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(5.0), 0.0111633, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(5.0), 0.0111784, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(1.0), -0.07, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(2.0), -0.0374757, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(3.0), -0.0290208, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(4.0), -0.0248717, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(5.0), -0.0223401, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(5.0), -0.0223677, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(1.0), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(2.0), -0.000838394, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(3.0), -0.001026, eps);
@@ -169,7 +169,7 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(2.0), 0.0669109, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(3.0), 0.0566504, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(4.0), 0.051215, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(5.0), 0.0477365, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(5.0), 0.0477751, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(1.0), -0.008, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(2.0), -0.00480286, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(3.0), -0.0038971, eps);
@@ -184,7 +184,7 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(2.0), 0.2237507, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(3.0), 0.1988605, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(4.0), 0.1853155, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(5.0), 0.1764889, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(5.0), 0.1765876, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(1.0), -0.025, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(2.0), -0.0159923, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(3.0), -0.0133637, eps);
@@ -370,7 +370,7 @@ class AntiKStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(2.0), -0.03714639573048, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(3.0), -0.03288361430391, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(4.0), -0.03054892901551, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(5.0), -0.02902176221093, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(5.0), -0.02903886163624, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(1.0), -0.02098264810483, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(2.0), -0.01729946383623, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(3.0), -0.0159319119233, eps);
@@ -1009,7 +1009,7 @@ class KStarLCDAsTest : public TestCase
                     std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
                     std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
                     std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
-                    std::make_pair(+0.9121646, 1e-5), // c_rge(mu = 5.0 GeV)
+                    std::make_pair(+0.9122556, 1e-5), // c_rge(mu = 5.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -1082,12 +1082,12 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(2.0), 0.0191807, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(3.0), 0.0147688, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(4.0), 0.0125432, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(5.0), 0.0111633, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.lambda3paratilde(5.0), 0.0111784, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(1.0), -0.07, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(2.0), -0.0374757, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(3.0), -0.0290208, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(4.0), -0.0248717, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(5.0), -0.0223401, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3paratilde(5.0), -0.0223677, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(1.0), +0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(2.0), -0.000838394, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa3para(3.0), -0.001026, eps);
@@ -1097,7 +1097,7 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(2.0), 0.0669109, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(3.0), 0.0566504, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(4.0), 0.051215, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(5.0), 0.0477365, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3para(5.0), 0.0477751, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(1.0), -0.008, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(2.0), -0.00480286, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3para(3.0), -0.0038971, eps);
@@ -1112,7 +1112,7 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(2.0), 0.2237507, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(3.0), 0.1988605, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(4.0), 0.1853155, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(5.0), 0.1764889, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.omega3perp(5.0), 0.1765876, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(1.0), -0.025, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(2.0), -0.0159923, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.lambda3perp(3.0), -0.0133637, eps);
@@ -1298,7 +1298,7 @@ class KStarLCDAsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(2.0), -0.03714639573048, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(3.0), -0.03288361430391, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(4.0), -0.03054892901551, eps);
-                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(5.0), -0.02902176221093, eps);
+                TEST_CHECK_NEARLY_EQUAL(kstar.zeta4perptilde(5.0), -0.02903886163624, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(1.0), -0.02098264810483, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(2.0), -0.01729946383623, eps);
                 TEST_CHECK_NEARLY_EQUAL(kstar.kappa4para(3.0), -0.0159319119233, eps);
