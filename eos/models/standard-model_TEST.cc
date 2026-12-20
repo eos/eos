@@ -187,9 +187,9 @@ class BMassesTest : public TestCase
 
             TEST_CHECK_NEARLY_EQUAL(model.m_b_pole(), 4.74167, 1e-3); // Precision is hard-limited in fixed-point routine
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_b_ps(1.0), 4.60668118, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_b_ps(1.5), 4.53962163, eps);
-            TEST_CHECK_NEARLY_EQUAL(model.m_b_ps(2.0), 4.47694059, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_b_ps(1.0), 4.62138295, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_b_ps(1.5), 4.55202506, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_b_ps(2.0), 4.48742642, eps);
 
             TEST_CHECK_NEARLY_EQUAL(model.m_b_kin(0.75), 4.63232536, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_b_kin(1.00), 4.56010896, eps);

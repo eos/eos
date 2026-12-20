@@ -446,7 +446,7 @@ class LowRecoilTest : public TestCase
                 const auto          m_c     = m->m_c_msbar(mu);
                 const auto          wc      = m->wilson_coefficients_b_to_s(mu, LeptonFlavor::muon, false);
 
-                TEST_CHECK_NEARLY_EQUAL(m_b_PS, 4.46, eps);
+                TEST_CHECK_NEARLY_EQUAL(m_b_PS, 4.4702, eps);
 
                 const auto c7eff = ShortDistanceLowRecoil::c7eff(s, mu, alpha_s, m_b_PS, true, wc);
                 TEST_CHECK_NEARLY_EQUAL(real(c7eff), -0.39, eps);

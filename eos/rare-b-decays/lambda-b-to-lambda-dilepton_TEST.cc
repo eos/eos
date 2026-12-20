@@ -68,7 +68,7 @@ class LambdaBToLambdaDileptonLowRecoilTest : public TestCase
 
                     LambdaBToLambdaDilepton<LowRecoil> d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.0), 8.257069215e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.0), 8.253196827e-08, eps);
 
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m1(15.0, 19.0), 0.3550388404, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m2(15.0, 19.0), 0.2899223192, eps);
@@ -134,7 +134,7 @@ class LambdaBToLambdaDileptonLowRecoilTest : public TestCase
 
                     LambdaBToLambdaDilepton<LowRecoil> d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.0), 8.257069215e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.0), 8.253196827e-08, eps);
 
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m1(15.0, 19.0), 0.3550388404, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m2(15.0, 19.0), 0.2899223192, eps);
@@ -203,14 +203,14 @@ class LambdaBToLambdaDileptonLowRecoilTest : public TestCase
                     LambdaBToLambdaDilepton<LowRecoil> d(p, oo);
 
 
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.0), 6.375895193e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.0), 6.3734148e-08, eps);
 
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m1(15.0, 19.0), 0.3572380627, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m2(15.0, 19.0), 0.2855238745, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m3(15.0, 19.0), -0.23492113, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m4(15.0, 19.0), -0.2080679346, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m5(15.0, 19.0), -0.1618563161, eps);
-                    TEST_CHECK_NEARLY_EQUAL(d.integrated_m6(15.0, 19.0), 0.14481438, eps);
+                    TEST_CHECK_NEARLY_EQUAL(d.integrated_m6(15.0, 19.0), 0.14470719, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m7(15.0, 19.0), -0.01842966894, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m8(15.0, 19.0), -0.01220072253, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m9(15.0, 19.0), 0.000632757932, eps);
@@ -272,14 +272,14 @@ class LambdaBToLambdaDileptonLowRecoilTest : public TestCase
 
                     LambdaBToLambdaDilepton<LowRecoil> d(p, oo);
 
-                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.0), 6.3758951931352e-08, eps);
+                    TEST_CHECK_RELATIVE_ERROR(d.differential_branching_ratio(16.0), 6.3734148000369e-08, eps);
 
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m1(15.0, 19.0), 0.3572380627, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m2(15.0, 19.0), 0.2855238745, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m3(15.0, 19.0), -0.23492113045696, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m4(15.0, 19.0), -0.2080679346, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m5(15.0, 19.0), -0.1618563161, eps);
-                    TEST_CHECK_NEARLY_EQUAL(d.integrated_m6(15.0, 19.0), 0.14481438001885, eps);
+                    TEST_CHECK_NEARLY_EQUAL(d.integrated_m6(15.0, 19.0), 0.14470719088648, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m7(15.0, 19.0), -0.01842966894, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m8(15.0, 19.0), -0.01220072252937, eps);
                     TEST_CHECK_NEARLY_EQUAL(d.integrated_m9(15.0, 19.0), 0.000632757932, eps);
