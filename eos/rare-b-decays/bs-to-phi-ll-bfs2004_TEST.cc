@@ -2,7 +2,7 @@
 
 /*
  * Copyright (c) 2021 Méril Reboud
- * Copyright (c) 2025 Danny van Dyk
+ * Copyright (c) 2025-2026 Danny van Dyk
  * Copyright (c) 2025 Florian Herren
  *
  * This file is part of the EOS project. EOS is free software;
@@ -65,12 +65,12 @@ class BsToPhiDileptonBFS2004NaiveTest : public TestCase
                 BsToPhiDilepton d(p, oo);
                 auto            amps = d.amplitudes(q2);
 
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.23979e-10, 5.87060e-15), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(7.05843e-12, 5.87060e-15), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-5.56392e-11, 1.80190e-12), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(2.50889e-11, 1.80190e-12), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.85643e-11, -1.66085e-12), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(-2.31595e-11, -1.66085e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.23177e-10, -6.4011e-13), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(7.8954e-12, -6.4011e-13), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-5.57167e-11, 7.53625e-13), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(2.50147e-11, 7.53625e-13), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.86369e-11, -6.9463e-13), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(-2.30898e-11, -6.9463e-13), eps);
             }
         }
 } bs_to_phi_dilepton_BFS2004_naive_test;

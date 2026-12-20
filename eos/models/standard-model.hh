@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2018 Ahmet Kokulu
  * Copyright (c) 2018 Christoph Bobeth
  * Copyright (c) 2026 Dominik Suelmann
@@ -78,9 +78,11 @@ namespace eos
 
             /* QCD */
             virtual double alpha_s(const double &) const;
+            virtual double alpha_s(const double & mu, const unsigned & n_f) const;
             virtual double m_t_msbar(const double & mu) const;
             virtual double m_t_pole() const;
             virtual double m_b_kin(const double & mu_kin) const;
+            virtual double m_b_kin_with_charm(const double & mu_kin) const;
             virtual double m_b_msbar(const double & mu) const;
             virtual double m_b_pole(unsigned int loop_order = 3) const;
             virtual double m_b_ps(const double & mu_f) const;
@@ -233,7 +235,6 @@ namespace eos
             /* QCD parameters */
             UsedParameter _alpha_s_Z__deltabs2;
             UsedParameter _mu_t__deltabs2;
-            UsedParameter _mu_b__deltabs2;
             UsedParameter _mu_c__deltabs2;
 
             /* GSW parameters */
@@ -263,7 +264,6 @@ namespace eos
             /* QCD parameters */
             UsedParameter _alpha_s_Z__uc;
             UsedParameter _mu_t__uc;
-            UsedParameter _mu_b__uc;
             UsedParameter _mu_c__uc;
 
             /* GSW parameters */
@@ -295,7 +295,6 @@ namespace eos
             /* QCD parameters */
             UsedParameter _alpha_s_Z__deltabs1;
             UsedParameter _mu_t__deltabs1;
-            UsedParameter _mu_b__deltabs1;
             UsedParameter _mu_c__deltabs1;
 
             /* GSW parameters */

@@ -379,10 +379,11 @@ namespace eos
         protected:
             /* QCD parameters */
             UsedParameter _alpha_s_Z__uc;
-            UsedParameter _mu_b__uc;
+            UsedParameter _mu_0b__uc;
 
             /* Masses */
             UsedParameter _m_Z__uc;
+            UsedParameter _m_b_MSbar__uc;
 
             /* Renormalization scale */
             UsedParameter _mu__uc;
@@ -473,7 +474,6 @@ namespace eos
         protected:
             /* QCD parameters */
             UsedParameter _alpha_s_Z__deltabs1;
-            UsedParameter _mu_b__deltabs1;
 
             /* Masses */
             UsedParameter _m_Z__deltabs1;

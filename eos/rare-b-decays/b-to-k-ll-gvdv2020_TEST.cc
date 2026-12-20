@@ -173,7 +173,7 @@ class BToKDileptonJavierTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(imag(nff->H_plus(q2)), 0., eps);
 
             BToKDilepton c(p, oo);
-            TEST_CHECK_RELATIVE_ERROR(c.two_differential_decay_width(q2, 0), 1.498599e-19, eps);
+            TEST_CHECK_RELATIVE_ERROR(c.two_differential_decay_width(q2, 0), 1.498631e-19, eps);
             TEST_CHECK_EQUAL(c.two_differential_decay_width(q2, 1), 0.);
         }
 } b_to_k_dilepton_Javier_test;

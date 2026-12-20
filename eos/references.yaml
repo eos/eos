@@ -1733,6 +1733,13 @@ FNALMILC:2022A:
     id: oai:arXiv.org:2212.12648
   inspire-id: FermilabLattice:2022gku
   title: $D$-meson semileptonic decays to pseudoscalars from four-flavor lattice QCD
+FSS:2020A:
+  authors: Fael, Matteo and Sch{\"o}nwald, Kay and Steinhauser, Matthias
+  eprint:
+    archive: arXiv
+    id: oai:arXiv.org:2011.11655
+  inspire-id: Fael:2020njb
+  title: Relation between the $\overline{\mathrm{MS}}$ and the kinetic mass of heavy quarks
 FTW:2016A:
   authors: Frellesvig, Hjalte and Tommasini, Damiano and Wever, Christopher
   eprint:

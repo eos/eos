@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2021 Danny van Dyk
+ * Copyright (c) 2021-2026 Danny van Dyk
  * Copyright (c) 2022 Carolina Bolognani
  * Copyright (c) 2024 Stefan Meiser
  *
@@ -65,10 +65,10 @@ class AntiKaonLCDAsTest : public TestCase
                 Diagnostics                                         diagnostics = k.diagnostics();
                 static const std::vector<std::pair<double, double>> reference{
                     // Using running alpha_s from eos these values are reproduced by Carolina Bolognani
-                    std::make_pair(+1.00000, 1e-5), // c_rge(mu = 1.0 GeV)
-                    std::make_pair(+0.94850, 1e-5), // c_rge(mu = 2.0 GeV)
-                    std::make_pair(+0.92874, 1e-5), // c_rge(mu = 3.0 GeV)
-                    std::make_pair(+0.91708, 1e-5), // c_rge(mu = 4.0 GeV)
+                    std::make_pair(+1.00000, 1e-5),   // c_rge(mu = 1.0 GeV)
+                    std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
+                    std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
+                    std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -80,12 +80,12 @@ class AntiKaonLCDAsTest : public TestCase
 
                 // coefficients at mu = 1.0 GeV, 2.0 GeV and 3.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.a1(1.0), -0.0525, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.a1(2.0), -0.04350, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.a1(3.0), -0.04037, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.a1(2.0), -0.0439245, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.a1(3.0), -0.0408196, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(k.a2(1.0), 0.106, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.a2(2.0), 0.079020, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.a2(3.0), 0.070298, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.a2(2.0), 0.0802208, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.a2(3.0), 0.0715385, eps);
 
                 // scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.phi(0.0, 1.0), 0.0, eps);
@@ -96,9 +96,9 @@ class AntiKaonLCDAsTest : public TestCase
 
                 // scale mu = 2.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.phi(0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi(0.3, 2.0), 1.29591, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi(0.5, 2.0), 1.3222, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi(0.7, 2.0), 1.16435, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi(0.3, 2.0), 1.2960971, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi(0.5, 2.0), 1.3195033, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi(0.7, 2.0), 1.1632627, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.phi(1.0, 2.0), 0.0, eps);
             }
 
@@ -109,50 +109,50 @@ class AntiKaonLCDAsTest : public TestCase
                 // Using alpha_s, m_s_msbar, m_ud_msbar from eos, with omega3 and lambda3 tested as f3K.omega3(mu), reproduced by Carolina Bolognani
                 // coefficients at mu = 1.0 GeV, 2.0 GeV and 3.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.f3(1.0), 0.00450, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.f3(2.0), 0.00344, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.f3(3.0), 0.00309, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.mu3(1.0), 1.86254, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.f3(2.0), 0.003483, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.f3(3.0), 0.0031375, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.mu3(1.0), 1.8919783, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.mu3(2.0), 2.45562, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.mu3(3.0), 2.71990, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.eta3(1.0), 0.01548, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.eta3(2.0), 0.00897, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.eta3(3.0), 0.00728, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.mu3(3.0), 2.7137857, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.eta3(1.0), 0.0152273, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.eta3(2.0), 0.0090866, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.eta3(3.0), 0.0074074, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.omega3(1.0), -1.5, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.omega3(2.0), -1.05546, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.omega3(3.0), -0.91576, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.omega3(2.0), -1.0758453, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.omega3(3.0), -0.9367255, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.lambda3(1.0), 1.6, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.lambda3(2.0), 1.23634, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.lambda3(3.0), 1.10056, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.lambda3(2.0), 1.2574945, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.lambda3(3.0), 1.1250048, eps);
 
                 // phi3p, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.1, 1.0), 1.04067, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.2, 1.0), 1.06101, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.3, 1.0), 1.00200, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.1, 1.0), 1.0421405, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.2, 1.0), 1.0603395, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.3, 1.0), 1.0016312, eps);
 
                 // phi3p, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.1, 2.0), 1.02362, 10.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.2, 2.0), 1.02319, 10.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.3, 2.0), 0.98585, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.1, 2.0), 1.02505906563346, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.2, 2.0), 1.0244506874668, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.3, 2.0), 0.9864369490229, 10.0 * eps);
 
                 // phi3s, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.1, 1.0), 0.439681, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.2, 1.0), 0.870671, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.3, 1.0), 1.125266, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.1, 1.0), 0.4446007, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.2, 1.0), 0.875261, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.3, 1.0), 1.1298089, eps);
 
                 // phi3s, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.1, 2.0), 0.487512, 10.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.2, 2.0), 0.903761, 10.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.3, 2.0), 1.173090, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.1, 2.0), 0.48817485470923, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.2, 2.0), 0.90492104955636, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.3, 2.0), 1.17374938126405, 10.0 * eps);
 
                 // phi3s first derivative, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.1, 1.0), 5.052666, 50.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.2, 1.0), 3.439031, 50.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.3, 1.0), 1.710885, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.1, 1.0), 5.05415698117216, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.2, 1.0), 3.43546478643843, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.3, 1.0), 1.71325106403196, 50.0 * eps);
 
                 // phi3s first derivative, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.1, 2.0), 4.854949, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.1, 2.0), 4.86396743861668, 50.0 * eps);
                 TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.2, 2.0), 3.421594, 50.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.3, 2.0), 2.002037, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.3, 2.0), 1.99254814541747, 50.0 * eps);
             }
 
             /* Twist 4 */
@@ -161,66 +161,66 @@ class AntiKaonLCDAsTest : public TestCase
 
                 // coefficients at mu = 1.0 GeV, 2.0 GeV and 3.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.delta4(1.0), 0.18, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.delta4(2.0), 0.15437, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.delta4(3.0), 0.14544, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.delta4(2.0), 0.1555746, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.delta4(3.0), 0.146731, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(k.kappa4(1.0), -0.070363, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.kappa4(2.0), -0.083466, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.kappa4(1.0), -0.0713547, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.kappa4(2.0), -0.0835788, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.kappa4(3.0), -0.087433, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(k.omega4(1.0), 0.2, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.omega4(2.0), 0.137439, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.omega4(3.0), 0.118188, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.omega4(2.0), 0.1401295, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.omega4(3.0), 0.1208932, eps);
 
                 // phi4, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.1, 1.0), 0.3546348, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.2, 1.0), 0.7872947, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.3, 1.0), 1.1168668, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.1, 1.0), 0.3545249, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.2, 1.0), 0.7867497, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.3, 1.0), 1.1157668, eps);
 
                 // phi4, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.1, 2.0), 0.3137956, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.2, 2.0), 0.6885918, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.3, 2.0), 0.9807768, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.1, 2.0), 0.3154903, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.2, 2.0), 0.6925902, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.3, 2.0), 0.9861846, eps);
 
                 // phi4_d1, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.1, 1.0), 4.3817199, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.2, 1.0), 3.9886215, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.3, 1.0), 2.5065593, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.1, 1.0), 4.3786095, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.2, 1.0), 3.983316, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.3, 1.0), 2.5010515, eps);
 
                 // phi4_d1, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.1, 2.0), 3.7808052, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.2, 2.0), 3.4875212, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.3, 2.0), 2.2634101, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.1, 2.0), 3.8051227, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.2, 2.0), 3.5070643, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.3, 2.0), 2.271946, eps);
 
                 // phi4_d2, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.1, 1.0), 5.9155005, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.2, 1.0), -11.228389, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.3, 1.0), -17.091844, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.1, 1.0), 5.8821123, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.2, 1.0), -11.2395174, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.3, 1.0), -17.0857538, eps);
 
                 // phi4_d2, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.1, 2.0), 4.8356851, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.2, 2.0), -8.9271334, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.3, 2.0), -14.548637, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.1, 2.0), 4.871347, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.2, 2.0), -9.02685, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.3, 2.0), -14.6562662, eps);
 
                 // psi4, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.1, 1.0), 0.8047785210, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.2, 1.0), 0.0753944603, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.3, 1.0), -0.3907843998, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.1, 1.0), 0.8032751104, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.2, 1.0), 0.072864701, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.3, 1.0), -0.3926878698, eps);
 
                 // psi4, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.1, 2.0), 0.6777910058, 5.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.2, 2.0), 0.0473704719, 5.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.3, 2.0), -0.3401055477, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.1, 2.0), 0.68238164812307, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.2, 2.0), 0.0468748101917, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.3, 2.0), -0.34371031339531, 5.0 * eps);
 
                 // psi4_i, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.1, 1.0), 0.120139861, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.2, 1.0), 0.162056387, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.3, 1.0), 0.144083365, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.1, 1.0), 0.120400913, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.2, 1.0), 0.162094602, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.3, 1.0), 0.143883039, eps);
 
                 // psi4_i, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.1, 2.0), 0.105845125, 5.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.2, 2.0), 0.140082543, 5.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.3, 2.0), 0.123465300, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.1, 2.0), 0.10665572380022, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.2, 2.0), 0.14108842446734, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.3, 2.0), 0.12424377792813, 5.0 * eps);
             }
         }
 } anti_k_lcdas_test;
@@ -259,10 +259,10 @@ class KaonLCDAsTest : public TestCase
                 Diagnostics                                         diagnostics = k.diagnostics();
                 static const std::vector<std::pair<double, double>> reference{
                     // Using running alpha_s from eos these values are reproduced by Carolina Bolognani
-                    std::make_pair(+1.00000, 1e-5), // c_rge(mu = 1.0 GeV)
-                    std::make_pair(+0.94850, 1e-5), // c_rge(mu = 2.0 GeV)
-                    std::make_pair(+0.92874, 1e-5), // c_rge(mu = 3.0 GeV)
-                    std::make_pair(+0.91708, 1e-5), // c_rge(mu = 4.0 GeV)
+                    std::make_pair(+1.00000, 1e-5),   // c_rge(mu = 1.0 GeV)
+                    std::make_pair(+0.9510789, 1e-5), // c_rge(mu = 2.0 GeV)
+                    std::make_pair(+0.93167, 1e-5),   // c_rge(mu = 3.0 GeV)
+                    std::make_pair(+0.9201247, 1e-5), // c_rge(mu = 4.0 GeV)
                 };
 
                 TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
@@ -274,12 +274,12 @@ class KaonLCDAsTest : public TestCase
 
                 // coefficients at mu = 1.0 GeV, 2.0 GeV and 3.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.a1(1.0), -0.0525, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.a1(2.0), -0.04350, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.a1(3.0), -0.04037, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.a1(2.0), -0.0439245, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.a1(3.0), -0.0408196, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(k.a2(1.0), 0.106, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.a2(2.0), 0.079020, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.a2(3.0), 0.070298, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.a2(2.0), 0.0802208, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.a2(3.0), 0.0715385, eps);
 
                 // scale mu = 1.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.phi(0.0, 1.0), 0.0, eps);
@@ -290,9 +290,9 @@ class KaonLCDAsTest : public TestCase
 
                 // scale mu = 2.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.phi(0.0, 2.0), 0.0, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi(0.3, 2.0), 1.29591, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi(0.5, 2.0), 1.3222, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi(0.7, 2.0), 1.16435, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi(0.3, 2.0), 1.2960971, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi(0.5, 2.0), 1.3195033, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi(0.7, 2.0), 1.1632627, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.phi(1.0, 2.0), 0.0, eps);
             }
 
@@ -304,50 +304,50 @@ class KaonLCDAsTest : public TestCase
                 // Using alpha_s, m_s_msbar, m_ud_msbar from eos, with omega3 and lambda3 tested as f3K.omega3(mu), reproduced by Carolina Bolognani
                 // coefficients at mu = 1.0 GeV, 2.0 GeV and 3.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.f3(1.0), 0.00450, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.f3(2.0), 0.00344, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.f3(3.0), 0.00309, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.mu3(1.0), 1.86254, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.f3(2.0), 0.003483, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.f3(3.0), 0.0031375, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.mu3(1.0), 1.8919783, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.mu3(2.0), 2.45562, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.mu3(3.0), 2.71990, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.eta3(1.0), 0.01548, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.eta3(2.0), 0.00897, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.eta3(3.0), 0.00728, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.mu3(3.0), 2.7137857, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.eta3(1.0), 0.0152273, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.eta3(2.0), 0.0090866, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.eta3(3.0), 0.0074074, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.omega3(1.0), -1.5, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.omega3(2.0), -1.05546, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.omega3(3.0), -0.91576, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.omega3(2.0), -1.0758453, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.omega3(3.0), -0.9367255, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.lambda3(1.0), 1.6, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.lambda3(2.0), 1.23634, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.lambda3(3.0), 1.10056, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.lambda3(2.0), 1.2574945, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.lambda3(3.0), 1.1250048, eps);
 
                 // phi3p, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.1, 1.0), 1.04067, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.2, 1.0), 1.06101, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.3, 1.0), 1.00200, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.1, 1.0), 1.0421405, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.2, 1.0), 1.0603395, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.3, 1.0), 1.0016312, eps);
 
                 // phi3p, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.1, 2.0), 1.02362, 10.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.2, 2.0), 1.02319, 10.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.3, 2.0), 0.98585, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.1, 2.0), 1.02505906563346, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.2, 2.0), 1.0244506874668, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3p(0.3, 2.0), 0.9864369490229, 10.0 * eps);
 
                 // phi3s, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.1, 1.0), 0.439681, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.2, 1.0), 0.870671, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.3, 1.0), 1.125266, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.1, 1.0), 0.4446007, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.2, 1.0), 0.875261, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.3, 1.0), 1.1298089, eps);
 
                 // phi3s, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.1, 2.0), 0.487512, 10.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.2, 2.0), 0.903761, 10.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.3, 2.0), 1.173090, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.1, 2.0), 0.48817485470923, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.2, 2.0), 0.90492104955636, 10.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s(0.3, 2.0), 1.17374938126405, 10.0 * eps);
 
                 // phi3s first derivative, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.1, 1.0), 5.052666, 50.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.2, 1.0), 3.439031, 50.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.3, 1.0), 1.710885, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.1, 1.0), 5.05415698117216, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.2, 1.0), 3.43546478643843, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.3, 1.0), 1.71325106403196, 50.0 * eps);
 
                 // phi3s first derivative, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.1, 2.0), 4.854949, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.1, 2.0), 4.86396743861668, 50.0 * eps);
                 TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.2, 2.0), 3.421594, 50.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.3, 2.0), 2.002037, 50.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi3s_d1(0.3, 2.0), 1.99254814541747, 50.0 * eps);
             }
 
             /* Twist 4 */
@@ -356,66 +356,66 @@ class KaonLCDAsTest : public TestCase
 
                 // coefficients at mu = 1.0 GeV, 2.0 GeV and 3.0 GeV
                 TEST_CHECK_NEARLY_EQUAL(k.delta4(1.0), 0.18, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.delta4(2.0), 0.15437, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.delta4(3.0), 0.14544, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.delta4(2.0), 0.1555746, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.delta4(3.0), 0.146731, eps);
 
-                TEST_CHECK_NEARLY_EQUAL(k.kappa4(1.0), -0.070363, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.kappa4(2.0), -0.083466, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.kappa4(1.0), -0.0713547, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.kappa4(2.0), -0.0835788, eps);
                 TEST_CHECK_NEARLY_EQUAL(k.kappa4(3.0), -0.087433, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(k.omega4(1.0), 0.2, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.omega4(2.0), 0.137439, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.omega4(3.0), 0.118188, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.omega4(2.0), 0.1401295, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.omega4(3.0), 0.1208932, eps);
 
                 // phi4, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.1, 1.0), 0.3546348, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.2, 1.0), 0.7872947, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.3, 1.0), 1.1168668, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.1, 1.0), 0.3545249, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.2, 1.0), 0.7867497, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.3, 1.0), 1.1157668, eps);
 
                 // phi4, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.1, 2.0), 0.3137956, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.2, 2.0), 0.6885918, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.3, 2.0), 0.9807768, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.1, 2.0), 0.3154903, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.2, 2.0), 0.6925902, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4(0.3, 2.0), 0.9861846, eps);
 
                 // phi4_d1, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.1, 1.0), 4.3817199, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.2, 1.0), 3.9886215, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.3, 1.0), 2.5065593, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.1, 1.0), 4.3786095, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.2, 1.0), 3.983316, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.3, 1.0), 2.5010515, eps);
 
                 // phi4_d1, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.1, 2.0), 3.7808052, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.2, 2.0), 3.4875212, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.3, 2.0), 2.2634101, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.1, 2.0), 3.8051227, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.2, 2.0), 3.5070643, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d1(0.3, 2.0), 2.271946, eps);
 
                 // phi4_d2, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.1, 1.0), 5.9155005, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.2, 1.0), -11.228389, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.3, 1.0), -17.091844, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.1, 1.0), 5.8821123, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.2, 1.0), -11.2395174, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.3, 1.0), -17.0857538, eps);
 
                 // phi4_d2, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.1, 2.0), 4.8356851, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.2, 2.0), -8.9271334, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.3, 2.0), -14.548637, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.1, 2.0), 4.871347, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.2, 2.0), -9.02685, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.phi4_d2(0.3, 2.0), -14.6562662, eps);
 
                 // psi4, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.1, 1.0), 0.8047785210, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.2, 1.0), 0.0753944603, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.3, 1.0), -0.3907843998, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.1, 1.0), 0.8032751104, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.2, 1.0), 0.072864701, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.3, 1.0), -0.3926878698, eps);
 
                 // psi4, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.1, 2.0), 0.6777910058, 5.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.2, 2.0), 0.0473704719, 5.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.3, 2.0), -0.3401055477, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.1, 2.0), 0.68238164812307, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.2, 2.0), 0.0468748101917, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4(0.3, 2.0), -0.34371031339531, 5.0 * eps);
 
                 // psi4_i, scale mu = 1.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.1, 1.0), 0.120139861, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.2, 1.0), 0.162056387, eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.3, 1.0), 0.144083365, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.1, 1.0), 0.120400913, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.2, 1.0), 0.162094602, eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.3, 1.0), 0.143883039, eps);
 
                 // psi4_i, scale mu = 2.0 GeV
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.1, 2.0), 0.105845125, 5.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.2, 2.0), 0.140082543, 5.0 * eps);
-                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.3, 2.0), 0.123465300, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.1, 2.0), 0.10665572380022, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.2, 2.0), 0.14108842446734, 5.0 * eps);
+                TEST_CHECK_NEARLY_EQUAL(k.psi4_i(0.3, 2.0), 0.12424377792813, 5.0 * eps);
             }
         }
 } k_lcdas_test;

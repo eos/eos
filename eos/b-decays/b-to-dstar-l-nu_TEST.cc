@@ -446,10 +446,10 @@ class BToVectorLeptonNeutrinoTest : public TestCase
                 // the default lepton is muon
                 TEST_CHECK_RELATIVE_ERROR(d.normalized_integrated_branching_ratio(4.0, 10.68), 3431.13, eps);
                 auto ir = d.prepare(4.0, 10.68);
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_a_fb_leptonic(ir), 0.0409932, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_a_fb_leptonic(ir), 0.0409004, eps);
                 TEST_CHECK_RELATIVE_ERROR(d.integrated_f_L(ir), 0.50729, eps);
                 TEST_CHECK_RELATIVE_ERROR(d.integrated_a_c_1(ir), 0.184031, eps);
-                TEST_CHECK_RELATIVE_ERROR(d.integrated_a_c_2(ir), -0.0282197, eps);
+                TEST_CHECK_RELATIVE_ERROR(d.integrated_a_c_2(ir), -0.0281641, eps);
                 TEST_CHECK_RELATIVE_ERROR(d.integrated_a_c_3(ir), -0.42545, eps);
                 TEST_CHECK_RELATIVE_ERROR(d.integrated_a_t_1(ir), 0.0000348895, eps);
                 TEST_CHECK_RELATIVE_ERROR(d.integrated_a_t_2(ir), 0.000268975, eps);

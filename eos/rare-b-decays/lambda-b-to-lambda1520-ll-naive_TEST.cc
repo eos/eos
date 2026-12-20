@@ -2,7 +2,7 @@
 
 /*
  * Copyright (c) 2022 Méril Reboud
- * Copyright (c) 2025 Danny van Dyk
+ * Copyright (c) 2025-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -125,26 +125,26 @@ class LambdaBToLambda1520DileptonNaiveTest : public TestCase
                 LambdaBToLambda1520Dilepton d(p, oo);
                 auto                        amps = d.amplitudes(q2);
 
-                TEST_CHECK_RELATIVE_ERROR_C(amps.b_perp1_right, complex<double>(-0.0411362, 0.00215154), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.b_perp1_left, complex<double>(-0.0253152, 0.0014157), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.b_para1_right, complex<double>(-0.0417436, -0.000489896), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.b_para1_left, complex<double>(-0.0453458, -0.000322348), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp1_right, complex<double>(0.0104327, -0.000545661), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp1_left, complex<double>(0.00642029, -0.000359041), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para1_right, complex<double>(0.0108680, -0.000461563), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para1_left, complex<double>(0.00747410, -0.000303705), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp0_right, complex<double>(0.00081105, -0.0169579), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp0_left, complex<double>(-0.123883, -0.0111582), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para0_right, complex<double>(-0.00446388, 0.00319248), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para0_left, complex<double>(0.0190109, 0.00210063), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.b_perp1_right, complex<double>(-0.0411974, 0.0021566543), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.b_perp1_left, complex<double>(-0.025376802, 0.0014208124), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.b_para1_right, complex<double>(-0.0418076, -0.0004910612), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.b_para1_left, complex<double>(-0.04540989, -0.00032351307), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp1_right, complex<double>(0.010448216, -0.0005469566), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp1_left, complex<double>(0.006435899, -0.00036033716), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para1_right, complex<double>(0.01088438, -0.0004626599), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para1_left, complex<double>(0.007490439, -0.00030480219), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp0_right, complex<double>(0.0008002074, -0.016998227), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp0_left, complex<double>(-0.12389393, -0.011198499), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para0_right, complex<double>(-0.004468406, 0.00320007), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para0_left, complex<double>(0.019006393, 0.0021082186), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_perpt_right, complex<double>(-0.0629889, 0.00292971), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_perpt_left, complex<double>(0.0629889, -0.00292971), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_parat_right, complex<double>(0.0121739, -0.000566226), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_parat_left, complex<double>(-0.0121739, 0.000566226), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perpS_right, complex<double>(-0.000716257, -0.000716257), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perpS_left, complex<double>(0.00286503, 0.00358129), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_paraS_right, complex<double>(0.000689419, 0.000689419), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_paraS_left, complex<double>(-0.00275768, -0.0034471), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perpS_right, complex<double>(-0.0007152061, -0.0007152061), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perpS_left, complex<double>(0.0028608243, 0.0035760304), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_paraS_right, complex<double>(0.000688334, 0.000688334), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_paraS_left, complex<double>(-0.0027533361, -0.0034416701), eps);
             }
         }
 } lambda_b_to_lambda1520_ll_naive_test;

@@ -2,7 +2,7 @@
 
 /*
  * Copyright (c) 2022 Méril Reboud
- * Copyright (c) 2025 Danny van Dyk
+ * Copyright (c) 2025-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -88,6 +88,6 @@ class LambdaBToLambda1520GammaNaiveTest : public TestCase
 
             LambdaBToLambda1520Gamma d(p, oo);
 
-            TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 847315588516., eps);
+            TEST_CHECK_RELATIVE_ERROR(d.branching_ratio(), 849915579568.5, eps);
         }
 } lambdab_to_lambda1520_gamma_naive_test;

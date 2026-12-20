@@ -10,11 +10,18 @@
 - **Breaking:** Replace the option ``assume-isospin`` of the ``e^+e^- -> ccbar`` observables by ``assume-symmetry``, which takes the values ``none`` (default), ``isospin``, or ``su3f``; ``assume-isospin=true`` corresponds to ``assume-symmetry=isospin``. The option ``assume-isospin`` is ignored, and its use triggers a one-time warning (S. Mutke)
 - **Breaking:** Correct the spin factor of the ``e^+e^- -> ccbar`` cross sections to ``3/4``, i.e., the three polarisations of the intermediate ``1^--`` state over the four spin states of the unpolarised ``e^+e^-`` pair, in lieu of ``2l+1``. All P-wave cross sections, and therefore the resonant part of ``e^+e^-->ccbar::R(E)``, decrease by a factor of four, and ``e^+e^-->e^+e^-::sigma(E)`` by a factor of ``3/4``; since the ``e^+e^-`` couplings of the resonances are small, values fitted with a previous version must be multiplied by a factor of about two (S. Mutke)
 - Update the default masses of the ``D^0``, ``D^+``, ``D_s``, ``D^{*0}``, and ``D^{*+}`` mesons and of the ``psi(2S)``, ``psi(3770)``, ``psi(4040)``, and ``psi(4415)`` charmonia to the PDG's live values as of October 2026 (S. Mutke)
+- Solve the renormalization group equation of ``alpha_s`` exactly by Newton iteration, in lieu of the truncated expansion in ``1/ln(mu^2/Lambda^2)``, and decouple ``alpha_s`` at the bottom- and charm-quark thresholds and recouple it at the top-quark threshold following [CKS:2000A]; predictions that depend on ``alpha_s`` far from ``mu = M_Z`` change accordingly, as do the default values of the ``b->s`` Wilson coefficients (D. van Dyk)
+- Run the MSbar masses of all quarks with ``alpha_s`` at a fixed number of active flavors in each step of the running, consistently with the decoupling of ``alpha_s``; the masses change by up to ``5e-3`` below ``QCD::mu_c`` and by about ``5e-4`` above ``QCD::mu_b`` (D. van Dyk)
+- Use ``alpha_s`` with a fixed number of active flavors in the SM and WET Wilson coefficients of the ``b->s``, ``b->snunu``, ``Delta B = 2``, and ``c->u`` sectors, including the conversion of the top-quark pole mass to the MSbar scheme; in the ``c->u`` sector, ``alpha_s`` is decoupled at ``uc::mu_b`` [dB:2017A], which the WET now uses in lieu of ``QCD::mu_b``. The default values of ``b->see::Re{c10}``, ``b->smumu::Re{c10}``, and ``sbnunu::Re{cVL}`` change accordingly (D. van Dyk)
+- Use ``alpha_s`` with a fixed number of active flavors in the evolution of the light-meson LCDAs and of the heavy-meson LCDAs [FLvD:2022A], and in the HQET ``b->c`` form factors, so that these no longer jump at the flavor thresholds (D. van Dyk)
+- Use ``alpha_s`` with a fixed number of active flavors in ``m_b_kin``, ``m_b_ps``, and ``m_c_kin``, so that these no longer jump when ``mass::b(MSbar)`` crosses ``QCD::mu_b`` (D. van Dyk)
 
 ### Added
 
 - Let a task declare more than one output (D. van Dyk)
 - Test ``f_plus_T`` for ``B->pi``, ``B->K``, ``B_s->K``, ``B->D``, and ``B_s->D_s``, and the helicity form factors for ``B->K^*``, ``B_s->K^*``, ``B_s->phi``, ``B->D^*``, and ``B_s->D_s^*`` in the G2026 parametrisation #1315 (M. Verzeletti)
+- Add ``alpha_s(mu, n_f)`` to the models, which returns ``alpha_s`` with a fixed number ``n_f`` of active flavors (D. van Dyk)
+- Add ``m_b_kin_with_charm(mu_kin)`` to the models, which returns the kinetic mass of the bottom quark including the effects of the charm-quark mass at ``O(alpha_s^3)`` [FSS:2020A] (D. van Dyk)
 
 ### Deprecated
 
@@ -28,6 +35,10 @@
 - Fix ``eos.Analysis.sample`` and ``eos.Analysis.sample_pmc``, and therefore the ``sample-mcmc`` and ``sample-pmc`` tasks, which since v1.0.9 used the posterior density as their target in the space of cumulative prior probabilities, in lieu of the likelihood alone, and thereby counted every informative prior twice; results obtained with Gaussian or constraint-based priors are affected, results with uniform priors are not, and neither are ``optimize`` and ``sample-nested`` (D. van Dyk)
 - Let ``eos.Analysis.sample_pmc``, and therefore the ``sample-pmc`` task, drop proposal draws outside of the unit hypercube, which carry zero weight but were returned with non-finite parameter values, turning weighted averages of the samples into ``NaN`` (D. van Dyk)
 - Fix the ``sample-pmc`` task with ``initial_proposal='pmc'``, which failed since v1.0.2 because it read the previous samples from the ``eos.data.PMCSampler`` object, which no longer stores them; the previous samples, weights, and posterior values are now read from the importance samples of the previous run (D. van Dyk)
+- Correct two coefficients of the relation between the pole and the MSbar masses of a quark at ``O(alpha_s^2)`` and ``O(alpha_s^3)`` [MvR:1999A], which changes the MSbar mass of the top quark by about ``1e-5`` (D. van Dyk)
+- Set the default values of the ``c->u`` Wilson coefficients to their SM values at ``uc::mu = 1.3 GeV``, from which they differed by up to ``9%`` (D. van Dyk)
+- Use 4 light flavors in the relation between the PS and MSbar masses of the bottom quark [B:1998A], which raises ``m_b_ps(2 GeV)`` by about ``10 MeV`` (D. van Dyk)
+- Compute the pole masses of the bottom and charm quarks from ``m_b(m_b)`` and ``m_c(m_c)`` with ``alpha_s`` and coefficients for 4 and 3 light flavors, respectively [CERN:2003A]; at three loops, the default ``m_b_pole`` rises from ``4.73 GeV`` to ``4.93 GeV`` and ``m_c_pole`` from ``1.61 GeV`` to ``1.98 GeV``. ``B->X_sgamma::BR`` now uses the two-loop bottom-quark pole mass (D. van Dyk)
 
 ## [v1.1.1] - 2026-11-10
 

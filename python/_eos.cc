@@ -1118,6 +1118,15 @@ BOOST_PYTHON_MODULE(_eos)
             :rtype: float
         )",
                  args("self", "mu_kin"))
+            .def("m_b_kin_with_charm", &Model::m_b_kin_with_charm, R"(
+            Returns the bottom-quark kinetic mass :math:`m_b^{\text{kin}}(\mu_{\text{kin}})` in GeV, including the effects
+            of the charm-quark mass at :math:`\mathcal{O}(\alpha_s^3)`.
+
+            :param mu_kin: The kinetic cutoff scale in GeV.
+            :type mu_kin: float
+            :rtype: float
+        )",
+                 args("self", "mu_kin"))
             .def("m_b_msbar", &Model::m_b_msbar, R"(
             Returns the bottom-quark :math:`\overline{\text{MS}}` mass :math:`\overline{m}_b(\mu)` in GeV.
 
@@ -1191,14 +1200,24 @@ BOOST_PYTHON_MODULE(_eos)
         )",
                  args("self", "mu", "lepton_flavor", "cp_conjugate"))
             // alpha_s
-            .def("alpha_s", &Model::alpha_s, R"(
+            .def("alpha_s", static_cast<double (ModelComponent<components::QCD>::*)(const double &) const>(&Model::alpha_s), R"(
             Returns the strong coupling :math:`\alpha_s(\mu)` at the renormalization scale ``mu``.
 
             :param mu: The renormalization scale in GeV.
             :type mu: float
             :rtype: float
         )",
-                 args("self", "mu"));
+                 args("self", "mu"))
+            .def("alpha_s", static_cast<double (ModelComponent<components::QCD>::*)(const double &, const unsigned &) const>(&Model::alpha_s), R"(
+            Returns the strong coupling :math:`\alpha_s^{(n_f)}(\mu)` with ``n_f`` active flavors at the renormalization scale ``mu``.
+
+            :param mu: The renormalization scale in GeV.
+            :type mu: float
+            :param n_f: The number of active flavors, from 3 to 6.
+            :type n_f: int
+            :rtype: float
+        )",
+                 args("self", "mu", "n_f"));
 
     class_<ObservableCache::ObservableId>("ObservableId", R"(
             Represents an opaque handle to an observable within an :class:`ObservableCache <eos.ObservableCache>`.
