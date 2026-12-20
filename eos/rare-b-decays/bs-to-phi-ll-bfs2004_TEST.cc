@@ -65,12 +65,12 @@ class BsToPhiDileptonBFS2004NaiveTest : public TestCase
                 BsToPhiDilepton d(p, oo);
                 auto            amps = d.amplitudes(q2);
 
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.23992e-10, -2.9118e-16), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(7.0666e-12, -2.9118e-16), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-5.56888e-11, 1.78336e-12), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(2.50162e-11, 1.78336e-12), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.86108e-11, -1.64376e-12), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(-2.30925e-11, -1.64376e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.23967e-10, 4.6454e-15), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(7.1054e-12, 4.6454e-15), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-5.56232e-11, 1.79402e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(2.51082e-11, 1.79402e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.85508e-11, -1.65358e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(-2.31759e-11, -1.65358e-12), eps);
             }
         }
 } bs_to_phi_dilepton_BFS2004_naive_test;

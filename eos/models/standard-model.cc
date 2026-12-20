@@ -356,7 +356,7 @@ namespace eos
     {
         double m_b_MSbar = _m_b_MSbar__qcd();
 
-        return QCD::m_q_ps(m_b_MSbar, alpha_s(m_b_MSbar, 4), mu_f, 5.0, QCD::beta_function_nf_5);
+        return QCD::m_q_ps(m_b_MSbar, alpha_s(m_b_MSbar, 4), mu_f, 4.0, QCD::beta_function_nf_4);
     }
 
     /* Charm */

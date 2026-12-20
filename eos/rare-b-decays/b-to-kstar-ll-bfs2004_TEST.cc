@@ -121,7 +121,7 @@ class BToKstarDileptonBFS2004BobethCompatibilityTest : public TestCase
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(+4.337275083e-11, +3.591794269e-11), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-4.197870851e-11, +1.635117491e-11), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(+5.963768892e-11, +3.601537199e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(+4.35539557935965e-11, +5.1912580210754e-12), 2.2 * eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(+4.35664035238041e-11, +5.3258395335479e-12), 2.2 * eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(+9.326590159e-11, +1.116294121e-10), eps);
             }
 

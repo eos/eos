@@ -114,18 +114,18 @@ class BToKstarDileptonGvDV2020Test : public TestCase
                 BToKstarDilepton d(p, oo);
                 auto             amps = d.amplitudes(q2);
 
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -1.3753889e-10, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -2.9776024e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), 7.332369e-12, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), -1.8963245e-12, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), 6.006554e-12, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), 7.343703e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), 1.0804631e-10, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), 9.3074e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 1.6049485e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), -2.6467725e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), 6.313976e-11, eps);
-                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), 7.43063e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_left), -1.3753668e-10, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_left), -2.9775303e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_long_right), 7.33469e-12, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_long_right), -1.8955582e-12, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_left), 6.008712e-12, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_left), 7.343892e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_para_right), 1.0804816e-10, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_para_right), 9.307588e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_left), 1.6047613e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_left), -2.646966e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(real(amps.a_perp_right), 6.313789e-11, eps);
+                TEST_CHECK_RELATIVE_ERROR(imag(amps.a_perp_right), 7.430471e-11, eps);
                 TEST_CHECK_RELATIVE_ERROR(real(amps.a_time), -1.45112e-10, eps);
                 TEST_CHECK_RELATIVE_ERROR(imag(amps.a_time), -2.79261e-11, eps);
             }
