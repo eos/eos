@@ -101,7 +101,7 @@ namespace eos
              *
              * @param m_q         quark mass in the MSbar scheme at the scale m_q
              * @param alpha_s     alpha_s at the scale m_q
-             * @param nf          number of active QCD flavors that control the calculation
+             * @param nf          number of light quark flavors
              */
             static double m_q_pole(const double & m_q, const double & alpha_s, const double & nf, unsigned int loop_order = 3);
 

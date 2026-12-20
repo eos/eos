@@ -309,46 +309,10 @@ namespace eos
     double
     SMComponent<components::QCD>::m_b_pole(unsigned int loop_order) const
     {
-        // The true (central) pole mass of the bottom is very close to the values
-        // that can be calculated by the following quadratic polynomial.
-        // This holds vor 4.13 <= m_b_MSbar <= 4.37, which corresponds to the values from [PDG:2010A].
-        using Coefficients                         = std::array<double, 4>;
-        static const std::array<Coefficients, 4> c = {
-            {
-             // m0,                a,                 b,                   c
-                { 0.0, 0.0, 1.0, 0.0 },                                                              // trivial order
-                { 3.8870091768922093, 4.156247812901621, 1.2735213574282815, -0.25935468202619605 }, // loop order 1
-                { 3.962932009714688, 4.38323050264802, 1.2544893957664187, -0.26527600396378315 },   // loop order 2
-                { 4.19, 4.7266, 1.14485, -0.168099 }                                                 // loop order 3
-            }
-        };
-        if (loop_order > c.size() - 1)
-        {
-            throw InternalError("SMComponent<components::QCD>::m_b_pole: maximum loop order (" + stringify(c.size() - 1) + ") exceeded (" + stringify(loop_order) + ")");
-        }
-        double m_b_MSbar = _m_b_MSbar__qcd();
+        const double m_b_MSbar = _m_b_MSbar__qcd();
 
-        // Initial guess
-        //                a                               m0                  b                                          m0                  c
-        double m_b_pole = c[loop_order][1] + (m_b_MSbar - c[loop_order][0]) * c[loop_order][2] + power_of<2>(m_b_MSbar - c[loop_order][0]) * c[loop_order][3];
-
-        // Iterative fixed-point procedure
-        for (int i = 0; i < 10; ++i)
-        {
-            m_b_MSbar   = m_b_msbar(m_b_pole);
-            // Neglect the dependence of alpha_s on the loop order
-            double next = QCD::m_q_pole(m_b_MSbar, alpha_s(m_b_pole), 5.0, loop_order);
-
-            double delta = (m_b_pole - next) / m_b_pole;
-            m_b_pole     = next;
-
-            if (std::abs(delta) < 1e-3)
-            {
-                return m_b_pole;
-            }
-        }
-
-        throw InternalError("SMComponent<components::QCD>::m_b_pole: fixed-point procedure did not converge");
+        // cf. [CERN:2003A], with n_l = 4 light flavors
+        return QCD::m_q_pole(m_b_MSbar, this->alpha_s(m_b_MSbar, 4), 4.0, loop_order);
     }
 
     double
