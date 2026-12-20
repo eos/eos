@@ -117,12 +117,12 @@ class BToKstarDileptonBFS2004BobethCompatibilityTest : public TestCase
                 BToKstarDilepton d(p, oo);
                 auto             amps = d.amplitudes(q2);
 
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.120616135e-10, +6.005404351e-12), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(+4.337275083e-11, +3.591794269e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-4.197870851e-11, +1.635117491e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(+5.963768892e-11, +3.601537199e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(+4.35664035238041e-11, +5.3258395335479e-12), 2.2 * eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(+9.326590159e-11, +1.116294121e-10), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.116181979e-10, +5.477455534e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(+4.385347808e-11, +3.53971743e-11), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-4.221028453e-11, +1.544020666e-11), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(+5.920813985e-11, +3.495765714e-11), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(+4.39141943909506e-11, +6.2351321076667e-12), 2.2 * eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(+9.365041736e-11, +1.126719025e-10), eps);
             }
 
             // scalar and tensor
@@ -208,14 +208,14 @@ class BToKstarDileptonBFS2004BobethCompatibilityTest : public TestCase
                 auto                amps = d.amplitudes(q2);
 
                 double eps = 3e-2;
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.121022032e-10, 5.991646324e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_left, complex<double>(-1.125566486e-10, 5.460223639e-12), eps);
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_long_right, complex<double>(4.333216107e-11, 3.590418466e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.380422814e-11, 5.087871248e-12), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_left, complex<double>(4.414902537e-11, 6.066732798e-12), eps);
 
                 eps = 1.2e-2;
                 TEST_CHECK_RELATIVE_ERROR_C(amps.a_perp_right, complex<double>(9.326263994e-11, 1.117078741e-10), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-4.176304959e-11, 1.651237347e-11), eps);
-                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(5.964843896e-11, 3.602848917e-11), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_left, complex<double>(-4.247651453e-11, 1.559952863e-11), eps);
+                TEST_CHECK_RELATIVE_ERROR_C(amps.a_para_right, complex<double>(5.893305945e-11, 3.511527589e-11), eps);
 
                 // nearly identically implemented, only difference from alpha_s
                 eps = 2e-4;

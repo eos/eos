@@ -223,7 +223,7 @@ class CMassesTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(4.2), 0.92282841, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_c_msbar(1.27), 1.270000, eps);
 
-            TEST_CHECK_NEARLY_EQUAL(model.m_c_pole(), 1.592934, eps);
+            TEST_CHECK_NEARLY_EQUAL(model.m_c_pole(), 1.94345035, eps);
 
             TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(0.75), 1.20757081, eps);
             TEST_CHECK_NEARLY_EQUAL(model.m_c_kin(1.00), 1.06864415, eps);
