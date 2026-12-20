@@ -149,9 +149,9 @@ class BToXsGammaNLOTest : public TestCase
                     TEST_CHECK_DIAGNOSTICS(diagnostics, reference);
                 }
 
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.6), 3.1446038e-04, eps);
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.8), 3.0998961e-04, eps);
-                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(2.0), 3.0085557e-04, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.6), 3.2603713e-04, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(1.8), 3.2169330e-04, eps);
+                TEST_CHECK_NEARLY_EQUAL(decay.integrated_branching_ratio(2.0), 3.1325398e-04, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.6), 2.2179437, 1e-5);
                 TEST_CHECK_NEARLY_EQUAL(decay.photon_energy_moment_1(1.8), 2.226363, 1e-5);

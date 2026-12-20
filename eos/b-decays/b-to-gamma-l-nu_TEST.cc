@@ -2,7 +2,7 @@
 
 /*
  * Copyright (c) 2022 Philip Lüghausen
- * Copyright (c) 2023-2026 Danny van Dyk
+ * Copyright (c) 2023-2027 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -21,6 +21,7 @@
 #include <eos/b-decays/b-to-gamma-l-nu.hh>
 #include <eos/maths/integrate-impl.hh>
 #include <eos/maths/integrate.hh>
+#include <eos/models/standard-model.hh>
 #include <eos/observable.hh>
 
 #include <test/test.hh>
@@ -58,7 +59,7 @@ class BToGammaLeptonNeutrinoTest : public TestCase
             p["B->gamma::M^2@FLvD2022QCDF"]   = 1.25;
             p["decay-constant::B_u"]          = 0.192;
             p["mass::B_u"]                    = 5.27929;
-            p["mass::b(MSbar)"]               = 4.45470022069619; // fix m_b_pole@1-loop to 4.8
+            p["mass::b(MSbar)"]               = 4.384784905468111; // fix m_b_pole@1-loop to 4.8
             p["mass::rho^+"]                  = 0.77526;
             p["B::lambda_E^2"]                = 0.0625;
             p["B::lambda_H^2"]                = 0.125;
@@ -66,6 +67,8 @@ class BToGammaLeptonNeutrinoTest : public TestCase
             p["CKM::abs(V_ub)"]               = 3.7e-3;
             p["life_time::B_u"]               = 1.638e-12;
             p["WET::G_Fermi"]                 = 1.166378e-5;
+
+            TEST_CHECK_NEARLY_EQUAL(StandardModel(p).m_b_pole(1), 4.8, 1e-6);
 
             // Compare to the exponential model
             p["B_u::omega_0@FLvD2022"]  = 0.2; // Corresponds to lambda_B
