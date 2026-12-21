@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2011-2025 Danny van Dyk
+ * Copyright (c) 2011-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -148,6 +148,176 @@ class OptionsTest : public TestCase
             }
         }
 } options_test;
+
+class OptionsUsageTest : public TestCase
+{
+    public:
+        OptionsUsageTest() :
+            TestCase("options_usage_test")
+        {
+        }
+
+        virtual void
+        run() const
+        {
+            // Raising the usage state
+            {
+                Options o{
+                    { "a"_ok, "1"_ov },
+                    { "b"_ok, "2"_ov },
+                    { "c"_ok, "3"_ov },
+                    { "d"_ok, "4"_ov },
+                };
+
+                TEST_CHECK(OptionUsage::none == o.usage("a"_ok));
+                TEST_CHECK((std::vector<qnp::OptionKey>{ "a"_ok, "b"_ok, "c"_ok, "d"_ok }) == o.unused_keys());
+
+                TEST_CHECK(o.has("a"_ok));
+                TEST_CHECK(OptionUsage::queried == o.usage("a"_ok));
+
+                TEST_CHECK_EQUAL("2"_ov, o.get("b"_ok, "0"_ov));
+                TEST_CHECK(OptionUsage::read == o.usage("b"_ok));
+
+                TEST_CHECK_EQUAL("3"_ov, o["c"_ok]);
+                TEST_CHECK(OptionUsage::read == o.usage("c"_ok));
+
+                // never lowered
+                TEST_CHECK(o.has("c"_ok));
+                TEST_CHECK(OptionUsage::read == o.usage("c"_ok));
+
+                TEST_CHECK((std::vector<qnp::OptionKey>{ "a"_ok, "d"_ok }) == o.unused_keys());
+
+                // absent keys
+                TEST_CHECK(! o.has("e"_ok));
+                TEST_CHECK_EQUAL("5"_ov, o.get("e"_ok, "5"_ov));
+                TEST_CHECK_THROWS(UnknownOptionError, o.usage("e"_ok));
+            }
+
+            // Accessors that leave the usage state alone
+            {
+                Options o{
+                    { "a"_ok, "1"_ov },
+                };
+                Options p{
+                    { "a"_ok, "1"_ov },
+                };
+
+                TEST_CHECK("1"_ov == o.peek("a"_ok).value());
+                TEST_CHECK(! o.peek("b"_ok).has_value());
+                TEST_CHECK(o == p);
+                TEST_CHECK_EQUAL("a=1", o.as_string());
+                for (const auto & [key, value] : o)
+                {
+                    TEST_CHECK("a"_ok == key);
+                    TEST_CHECK("1"_ov == value);
+                }
+
+                TEST_CHECK(OptionUsage::none == o.usage("a"_ok));
+            }
+
+            // Copies share the usage state
+            {
+                Options o{
+                    { "a"_ok, "1"_ov },
+                };
+                Options c = o;
+
+                TEST_CHECK_EQUAL("1"_ov, c["a"_ok]);
+                TEST_CHECK(OptionUsage::read == o.usage("a"_ok));
+            }
+
+            // Merging
+            {
+                Options lhs{
+                    { "a"_ok, "1"_ov },
+                    { "b"_ok, "2"_ov },
+                };
+                Options rhs{
+                    { "b"_ok, "3"_ov },
+                    { "c"_ok, "4"_ov },
+                };
+
+                Options result = lhs + rhs;
+                TEST_CHECK_EQUAL("1"_ov, result["a"_ok]);
+                TEST_CHECK_EQUAL("3"_ov, result["b"_ok]);
+                TEST_CHECK_EQUAL("4"_ov, result["c"_ok]);
+
+                TEST_CHECK(OptionUsage::read == lhs.usage("a"_ok));
+                TEST_CHECK(OptionUsage::none == lhs.usage("b"_ok));
+                TEST_CHECK(OptionUsage::read == rhs.usage("b"_ok));
+                TEST_CHECK(OptionUsage::read == rhs.usage("c"_ok));
+                TEST_CHECK((std::vector<qnp::OptionKey>{ "b"_ok }) == lhs.unused_keys());
+                TEST_CHECK(rhs.unused_keys().empty());
+            }
+
+            // Redeclaration keeps the usage state
+            {
+                Options o{
+                    { "a"_ok, "1"_ov },
+                };
+
+                TEST_CHECK_EQUAL("1"_ov, o["a"_ok]);
+                o.declare("a"_ok, "2"_ov);
+                TEST_CHECK(OptionUsage::read == o.usage("a"_ok));
+
+                o.declare("b"_ok, "3"_ov);
+                TEST_CHECK(OptionUsage::none == o.usage("b"_ok));
+            }
+
+            // Option classes read their value
+            {
+                Options o{
+                    { "a"_ok, "x"_ov },
+                    { "b"_ok, "y"_ov },
+                };
+
+                SwitchOption    a(o, "a"_ok, { "x"_ov, "y"_ov });
+                SpecifiedOption b(o,
+                                  OptionSpecification{
+                                      "b"_ok,
+                                      { "x"_ov, "y"_ov }
+                });
+
+                TEST_CHECK(o.unused_keys().empty());
+            }
+
+            // Classification of unused options of a name
+            {
+                Options name_options{
+                    { "a"_ok, "1"_ov },
+                    { "b"_ok, "2"_ov },
+                    { "c"_ok, "3"_ov },
+                    { "d"_ok, "4"_ov },
+                    { "e"_ok, "5"_ov },
+                };
+                Options superseding_options{
+                    { "c"_ok, "6"_ov },
+                    { "d"_ok, "4"_ov },
+                };
+
+                TEST_CHECK_EQUAL("1"_ov, name_options["a"_ok]);
+                TEST_CHECK(name_options.has("b"_ok));
+
+                const auto result = unused_options(name_options, superseding_options);
+                TEST_CHECK_EQUAL(3u, result.size());
+
+                TEST_CHECK("b"_ok == result[0].key);
+                TEST_CHECK("2"_ov == result[0].value);
+                TEST_CHECK(UnusedOption::Reason::ignored == result[0].reason);
+
+                TEST_CHECK("c"_ok == result[1].key);
+                TEST_CHECK("3"_ov == result[1].value);
+                TEST_CHECK(UnusedOption::Reason::overridden == result[1].reason);
+
+                TEST_CHECK("e"_ok == result[2].key);
+                TEST_CHECK("5"_ov == result[2].value);
+                TEST_CHECK(UnusedOption::Reason::unused == result[2].reason);
+
+                // classification leaves the usage state alone
+                TEST_CHECK(OptionUsage::none == superseding_options.usage("c"_ok));
+            }
+        }
+} options_usage_test;
 
 class NameOptionTest : public TestCase
 {

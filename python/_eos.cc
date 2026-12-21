@@ -834,7 +834,15 @@ BOOST_PYTHON_MODULE(_eos)
                  args("self"));
 
     // Options
+    enum_<OptionUsage>("OptionUsage", R"(
+            How far an option has been consumed: never looked up, looked up without reading its value, or read.
+        )")
+            .value("none", OptionUsage::none)
+            .value("queried", OptionUsage::queried)
+            .value("read", OptionUsage::read);
+
     ::impl::std_pair_to_python_converter<const qnp::OptionKey, qnp::OptionValue> converter_options_iter;
+    ::impl::std_vector_to_python_converter<qnp::OptionKey>                       converter_vector_option_key;
     class_<Options>("Options", R"(
             Represents the set of options provided to an observable.
 
@@ -871,7 +879,52 @@ BOOST_PYTHON_MODULE(_eos)
             :type key: str
             :rtype: bool
         )",
-                 args("self", "key"));
+                 args("self", "key"))
+            .def("usage", &Options::usage, R"(
+            Returns how far the option with the given key has been consumed.
+
+            :param key: The key of the option.
+            :type key: str
+            :rtype: eos.OptionUsage
+        )",
+                 args("self", "key"))
+            .def("unused_keys", &Options::unused_keys, R"(
+            Returns the keys of all options whose values have not been read.
+
+            :rtype: list of eos.qnpOptionKey
+        )",
+                 args("self"));
+
+    // UnusedOption
+    enum_<UnusedOption::Reason>("UnusedOptionReason", R"(
+            Why the value of an option has not been read: it is superseded by a different value, it is looked up but its value is not read, or it is never looked up.
+        )")
+            .value("overridden", UnusedOption::Reason::overridden)
+            .value("ignored", UnusedOption::Reason::ignored)
+            .value("unused", UnusedOption::Reason::unused);
+
+    ::impl::std_vector_to_python_converter<UnusedOption> converter_vector_unused_option;
+    class_<UnusedOption>("UnusedOption", R"(
+            Represents an option of a name whose value has not been read.
+
+            Objects of this class cannot be created directly; they are obtained from :func:`unused_options <eos.unused_options>`.
+        )",
+                         no_init)
+            .def_readonly("key", &UnusedOption::key, "The key of the option.")
+            .def_readonly("value", &UnusedOption::value, "The value of the option.")
+            .def_readonly("reason", &UnusedOption::reason, "Why the value of the option has not been read.");
+
+    def("unused_options", &unused_options, args("name_options", "superseding_options"), R"(
+        Returns the options of a name whose values have not been read.
+
+        Options superseded by the same value are not reported.
+
+        :param name_options: The options of the name, e.g. as obtained from :meth:`QualifiedName.options_part <eos.QualifiedName.options_part>`.
+        :type name_options: eos.Options
+        :param superseding_options: The options that supersede the options of the name.
+        :type superseding_options: eos.Options
+        :rtype: list of eos.UnusedOption
+    )");
 
     // OptionSpecification
     ::impl::std_vector_to_python_converter<std::string> converter_option_specifications;

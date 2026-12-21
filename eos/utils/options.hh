@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2025      Florian Herren
  *
  * This file is part of the EOS project. EOS is free software;
@@ -30,6 +30,7 @@
 #include <eos/utils/wrapped_forward_iterator.hh>
 
 #include <algorithm>
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <variant>
@@ -59,6 +60,16 @@ namespace eos
     struct UnspecifiedOptionError : public Exception
     {
             UnspecifiedOptionError(const qnp::OptionKey & key, const std::string & allowed = "") throw();
+    };
+
+    /*!
+     * How far an option has been consumed; the state of a key is never lowered.
+     */
+    enum class OptionUsage : std::uint8_t
+    {
+        none,
+        queried,
+        read
     };
 
     /*!
@@ -110,6 +121,17 @@ namespace eos
             bool empty() const;
             ///@}
 
+            ///@name Usage tracking
+            ///@{
+            /// Look up the value of a key without changing its usage.
+            std::optional<qnp::OptionValue> peek(const qnp::OptionKey & key) const;
+
+            OptionUsage usage(const qnp::OptionKey & key) const;
+
+            /// Keys whose value has not been read.
+            std::vector<qnp::OptionKey> unused_keys() const;
+            ///@}
+
             ///@name Iteration over our options
             ///@{
             struct OptionIteratorTag;
@@ -124,6 +146,33 @@ namespace eos
 
     /// Merge operator.
     Options operator+ (const Options & lhs, const Options & rhs);
+
+    /*!
+     * An option of a name whose value has not been read.
+     */
+    struct UnusedOption
+    {
+            enum class Reason : std::uint8_t
+            {
+                overridden, ///< superseded by a different value
+                ignored,    ///< looked up, but its value was not read
+                unused      ///< never looked up
+            };
+
+            qnp::OptionKey   key;
+            qnp::OptionValue value;
+            Reason           reason;
+    };
+
+    /*!
+     * Determine the options of a name whose values have not been read.
+     *
+     * Options superseded by the same value are not reported.
+     *
+     * @param name_options        The options of the name.
+     * @param superseding_options The options that supersede the options of the name.
+     */
+    std::vector<UnusedOption> unused_options(const Options & name_options, const Options & superseding_options);
 
     /*!
      * Metadata of an Option, providing key, allowed values, and default value.

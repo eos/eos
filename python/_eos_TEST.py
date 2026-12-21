@@ -157,6 +157,7 @@ BINDINGS_FACTORIES = {
     'SignalPDFSection':         lambda: list(eos.SignalPDFs().sections())[0],
     'Unit':                     lambda: eos.Unit.GeV(),
     'UnbinnedObservations':     lambda: _eos.UnbinnedObservations([ 1.0, 2.0 ], 1),
+    'UnusedOption':             lambda: _eos.unused_options(eos.QualifiedName('B->D::f_+(q2);foo=bar').options_part(), _eos.Options())[0],
     '_Constraints':             lambda: eos.Constraints(),
     '_Observables':             lambda: eos.Observables(),
     '_Parameters':              lambda: _PARAMETERS,
@@ -333,6 +334,8 @@ BINDINGS_TESTS = {
     ('Options', '__iter__'):                     lambda o: list(o),
     ('Options', '__str__'):                      lambda o: str(o),
     ('Options', 'declare'):                      ('l', 'mu'),
+    ('Options', 'unused_keys'):                  (),
+    ('Options', 'usage'):                        ('form-factors',),
 
     ('Parameter', '__float__'):                  lambda p: float(p),
     ('Parameter', 'central'):                    (),
@@ -404,6 +407,10 @@ BINDINGS_TESTS = {
     ('UnbinnedObservations', 'set'):             ([ 3.0 ],),
     ('UnbinnedObservations', 'size'):            (),
     ('UnbinnedObservations', 'values'):          (),
+
+    ('UnusedOption', 'key'):                     (),
+    ('UnusedOption', 'reason'):                  (),
+    ('UnusedOption', 'value'):                   (),
 
     ('Unit', 'Femtometer2'):                     (),
     ('Unit', 'GeV'):                             (),
@@ -528,6 +535,7 @@ BINDINGS_TESTS = {
     (MODULE, 'register_benchmarks'):             (),
     (MODULE, 'register_python_observable'):      lambda _: _eos.register_python_observable('test::python-observable',
                                                      _ExternalObservableProvider(), '', eos.Unit.Unity()),
+    (MODULE, 'unused_options'):                  (_OPTIONS, _eos.Options()),
 }
 
 

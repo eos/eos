@@ -14,7 +14,6 @@ priors:
 posteriors:
   - name: FF
     global_options:
-      model: CKM
       form-factors: BCL2008
     likelihood:
       - lattice

@@ -314,6 +314,22 @@ class ClassMethodTests(unittest.TestCase):
         chi2_2 = (results['logz'][-1] - logz_analytic)**2 / results['logzerr'][-1]**2 # Assuming 2% error on the log(Z) value
         self.assertLess(chi2_2, 4.5494e-1, 'chi^2 for log(Z) exceeds 50% integrated probability for 1 degree of freedom')
 
+    def test_unused_global_options(self):
+
+        analysis_args = {
+            'priors': [
+                { 'parameter': 'B->D::alpha^f+_0@BSZ2015', 'min': 0.0, 'max': 1.0, 'type': 'uniform' },
+            ],
+            'likelihood': [ 'B->D::f_++f_0@HPQCD:2015A' ],
+            'global_options': { 'form-factors': 'BSZ2015', 'foo': 'bar' },
+        }
+
+        with self.assertLogs('EOS', level='INFO') as logs:
+            analysis = eos.Analysis(**analysis_args)
+
+        self.assertEqual([str(key) for key in analysis.global_options.unused_keys()], ['foo'])
+        self.assertIn('INFO:EOS:likelihood does not use the global option(s): foo', logs.output)
+
     def test_pyhf_likelihood(self):
 
         try:

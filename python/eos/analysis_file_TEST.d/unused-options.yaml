@@ -1,0 +1,31 @@
+# The constraint name carries an option no one reads, the observable name carries an option that a
+# global option overrides, and of the three global options only 'baz' is read by neither the
+# likelihood nor the prediction. Deep validation must report exactly these.
+likelihoods:
+  - name: TH-pi
+    constraints:
+      - 'B->pi::f_++f_0@RBC+UKQCD:2015A;form-factors=BCL2008-4,foo=bar'
+
+priors:
+  - name: FF-pi
+    descriptions:
+      - { 'parameter': 'B->pi::f_+(0)@BCL2008', 'min': 0.21, 'max': 0.32, 'type': 'uniform' }
+
+posteriors:
+  - name: unused-options
+    prior:
+      - FF-pi
+    likelihood:
+      - TH-pi
+    global_options:
+      form-factors: 'BCL2008-4'
+      l: 'mu'
+      baz: 'qux'
+
+predictions:
+  - name: pred
+    observables:
+      - name: 'B->pilnu::BR'
+        kinematics: { q2_min: 0.0, q2_max: 12.0 }
+      - name: 'B->pi::f_+(q2);form-factors=BCL2008'
+        kinematics: { q2: 1.0 }
