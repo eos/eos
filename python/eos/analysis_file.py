@@ -351,11 +351,8 @@ class AnalysisFile:
         posterior = self._posteriors[_posterior]
         prediction = self.predictions[_prediction]
 
-        global_options = posterior.global_options
-        fixed_parameters = posterior.fixed_parameters
-
-        global_options.update(prediction.global_options)
-        fixed_parameters.update(prediction.fixed_parameters)
+        global_options = posterior.global_options | prediction.global_options
+        fixed_parameters = posterior.fixed_parameters | prediction.fixed_parameters
 
         for (p, v) in fixed_parameters.items():
             parameters.set(p, v)
