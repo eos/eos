@@ -155,6 +155,16 @@ class TestAnalysisFile(unittest.TestCase):
         af = eos.AnalysisFile(_TESTD / 'minimal-analysis-file.yaml')
         self.assertEqual(af.format_version, 1)
 
+    def test_prediction_settings_do_not_leak(self):
+        # the global options and fixed parameters of one prediction do not apply to another
+        af = eos.AnalysisFile(_TESTD / 'prediction-settings.yaml')
+        af.observables('posterior', 'pred-A', eos.Parameters())
+
+        parameters = eos.Parameters()
+        observables = af.observables('posterior', 'pred-B', parameters)
+        self.assertNotIn('l', [str(key) for key, _ in observables[0].options()])
+        self.assertNotEqual(parameters['B->pi::f_+(0)@BCL2008'].evaluate(), 0.123)
+
 
 class TestAnalysisFileConstructionErrors(unittest.TestCase):
     """The mandatory-structure and uniqueness checks in ``__init__`` must raise."""

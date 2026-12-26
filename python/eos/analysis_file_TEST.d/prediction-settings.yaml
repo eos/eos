@@ -1,0 +1,34 @@
+# The global options and fixed parameters of prediction 'pred-A' must not apply to 'pred-B'.
+likelihoods:
+  - name: TH-pi
+    constraints:
+      - 'B->pi::f_++f_0@RBC+UKQCD:2015A'
+
+priors:
+  - name: FF-pi
+    descriptions:
+      - { 'parameter': 'B->pi::f_+(0)@BCL2008', 'min': 0.21, 'max': 0.32, 'type': 'uniform' }
+
+posteriors:
+  - name: posterior
+    prior:
+      - FF-pi
+    likelihood:
+      - TH-pi
+    global_options:
+      form-factors: 'BCL2008-4'
+
+predictions:
+  - name: pred-A
+    global_options:
+      l: 'e'
+    fixed_parameters:
+      'B->pi::f_+(0)@BCL2008': 0.123
+    observables:
+      - name: 'B->pilnu::BR'
+        kinematics: { q2_min: 0.0, q2_max: 12.0 }
+
+  - name: pred-B
+    observables:
+      - name: 'B->pilnu::BR'
+        kinematics: { q2_min: 0.0, q2_max: 12.0 }
