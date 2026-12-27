@@ -194,6 +194,13 @@ namespace eos
 
     template <typename Process_>
     double
+    SEFormFactors<Process_, PToP>::f_m(const double & q2) const
+    {
+        return this->_f_m_from_f_0(q2, _mB, _mP);
+    }
+
+    template <typename Process_>
+    double
     SEFormFactors<Process_, PToP>::f_p_series(const double & q2) const
     {
         std::array<complex<double>, 5> coefficients;

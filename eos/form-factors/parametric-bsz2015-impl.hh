@@ -409,6 +409,13 @@ namespace eos
 
     template <typename Process_>
     double
+    BSZ2015FormFactors<Process_, PToP>::f_m(const double & s) const
+    {
+        return this->_f_m_from_f_0(s, _mB, _mP);
+    }
+
+    template <typename Process_>
+    double
     BSZ2015FormFactors<Process_, PToP>::f_plus_T(const double & s) const
     {
         return real(f_plus_T(complex<double>(s)));

@@ -3,7 +3,7 @@
 /*
  * Copyright (c) 2020 Christoph Bobeth
  * Copyright (c) 2023 Nico Gubernari
- * Copyright (c) 2024-2026 Danny van Dyk
+ * Copyright (c) 2024-2027 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -350,6 +350,10 @@ class BGL1997FormFactorsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff.f_t(-2.0), 0.091379, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.f_t(+1.0), 0.0998383, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.f_t(+4.0), 0.110027, eps);
+
+                // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2, including its limit for q^2 -> 0
+                TEST_CHECK_RELATIVE_ERROR(ff.f_m(4.0), (0.353446 - 0.382318) * (5.279 * 5.279 - 1.870 * 1.870) / 4.0, 1.0e-4);
+                TEST_CHECK_RELATIVE_ERROR(ff.f_m(0.0), (ff.f_m(-0.001) + ff.f_m(+0.001)) / 2.0, 1.0e-4);
 
                 TEST_CHECK_NEARLY_EQUAL(ff.saturation_0m_a(), 0.0, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff.saturation_0p_v(), 4.28612e-04, eps);

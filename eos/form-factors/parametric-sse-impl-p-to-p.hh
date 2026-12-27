@@ -2,7 +2,7 @@
 
 /*
  * Copyright (c) 2015 Frederik Beaujean
- * Copyright (c) 2026 Danny van Dyk
+ * Copyright (c) 2026-2027 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -150,6 +150,13 @@ namespace eos
     SSEFormFactors<Process_, PToP>::f_0(const double & s) const
     {
         return real(f_0(complex<double>(s)));
+    }
+
+    template <typename Process_>
+    double
+    SSEFormFactors<Process_, PToP>::f_m(const double & s) const
+    {
+        return this->_f_m_from_f_0(s, _mB, _mP);
     }
 
     template <typename Process_>

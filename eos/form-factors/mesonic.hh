@@ -2,7 +2,7 @@
 
 /*
  * Copyright (c) 2022 Stephan Kuerten
- * Copyright (c) 2010-2026 Danny van Dyk
+ * Copyright (c) 2010-2027 Danny van Dyk
  * Copyright (c) 2015 Christoph Bobeth
  * Copyright (c) 2022 Philip Lüghausen
  * Copyright (c) 2010 Christian Wacker
@@ -199,13 +199,17 @@ namespace eos
 
     template <> class FormFactors<PToP> : public virtual ParameterUser
     {
+        protected:
+            // Computes f_- from f_+ and f_0, for parametrizations that fulfill f_0(0) = f_+(0)
+            double _f_m_from_f_0(const double & s, const double & m_1, const double & m_2) const;
+
         public:
             virtual ~FormFactors();
 
             virtual double f_p(const double & s) const = 0;
             virtual double f_0(const double & s) const = 0;
             virtual double f_t(const double & s) const = 0;
-            virtual double f_m(const double & s) const;
+            virtual double f_m(const double & s) const = 0;
 
             // Conventions of GvDV:2020A eq. (A.5)
             virtual double f_plus_T(const double & s) const = 0;

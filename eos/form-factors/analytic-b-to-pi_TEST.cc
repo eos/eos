@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2014-2025 Danny van Dyk
+ * Copyright (c) 2014-2027 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -317,6 +317,11 @@ class AnalyticFormFactorBToPiDKMMO2008Test : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_p(10.0), 0.4964, 15 * eps);
                 // f_0(0) = f_+(0)
                 TEST_CHECK_NEARLY_EQUAL(ff_no_rescale.f_0(10.0), 0.3725, 7 * eps);
+
+                // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2 holds in absence of the Borel rescaling and of the NNLO estimate
+                const double delta_m2 = p["mass::B_u"] * p["mass::B_u"] - p["mass::pi^0"] * p["mass::pi^0"];
+                TEST_CHECK_RELATIVE_ERROR(ff_no_rescale.f_m(10.0), (ff_no_rescale.f_0(10.0) - ff_no_rescale.f_p(10.0)) * delta_m2 / 10.0, 1.0e-3);
+                TEST_CHECK_RELATIVE_ERROR(ff_no_rescale.f_m(0.0), (ff_no_rescale.f_m(-0.1) + ff_no_rescale.f_m(+0.1)) / 2.0, 1.0e-3);
 
                 // The values for f_T used here differe from the published manuscript due to a typeo
                 // in the formulas for the leading-order expression. The shift is ~2%, and the values

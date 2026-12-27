@@ -73,6 +73,10 @@ class BToPiBSZ2015FormFactorsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff->f_0(15.0), 1.53862, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff->f_0(20.0), 2.00499, eps);
 
+                // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2, including its limit for q^2 -> 0
+                TEST_CHECK_RELATIVE_ERROR(ff->f_m(0.0), -0.183984846317, 1.0e-7);
+                TEST_CHECK_RELATIVE_ERROR(ff->f_m(10.0), -0.381225139978, 1.0e-7);
+
                 p["B->pi::alpha^fT_0@BSZ2015"] = 1.0;
                 p["B->pi::alpha^fT_1@BSZ2015"] = -1.0;
                 p["B->pi::alpha^fT_2@BSZ2015"] = 2.5;

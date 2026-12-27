@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2026 Danny van Dyk
+ * Copyright (c) 2026-2027 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -71,6 +71,10 @@ class DToPiSEFormFactorsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff.saturation_1p_t5(), 0.0, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(ff.f_0(0.0), ff.f_p(0.0), eps);
+
+                // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2, including its limit for q^2 -> 0
+                TEST_CHECK_RELATIVE_ERROR(ff.f_m(1.5), (0.0705271685 - 0.186557004) * (1.867 * 1.867 - 0.135 * 0.135) / 1.5, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff.f_m(0.0), (ff.f_m(-0.001) + ff.f_m(+0.001)) / 2.0, eps);
             }
 
             {
@@ -102,6 +106,10 @@ class DToPiSEFormFactorsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff.saturation_1m_t(), 0.0025, eps);
 
                 TEST_CHECK_NEARLY_EQUAL(ff.f_0(0.0), ff.f_p(0.0), eps);
+
+                // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2, including its limit for q^2 -> 0
+                TEST_CHECK_RELATIVE_ERROR(ff.f_m(1.5), (0.285822655 - 0.454553539) * (1.968 * 1.968 - 0.492 * 0.492) / 1.5, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff.f_m(0.0), (ff.f_m(-0.001) + ff.f_m(+0.001)) / 2.0, eps);
             }
         }
 } d_to_pi_se_form_factors_test;

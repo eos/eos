@@ -249,6 +249,7 @@ namespace eos
             virtual double f_p(const double & s) const;
             virtual double f_t(const double & s) const;
             virtual double f_0(const double & s) const;
+            virtual double f_m(const double & s) const;
             virtual double f_plus_T(const double & s) const;
     };
 
