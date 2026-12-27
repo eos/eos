@@ -1,4 +1,4 @@
-# Copyright (c) 2023-2026 Danny van Dyk
+# Copyright (c) 2023-2027 Danny van Dyk
 # Copyright (c) 2023      Philip Lüghausen
 #
 # This file is part of the EOS project. EOS is free software;
@@ -23,7 +23,6 @@ from .item import Item, ItemFactory, ItemColorCycler
 
 import copy as _copy
 import eos
-import inspect
 import matplotlib
 import matplotlib.pyplot as plt
 import yaml as _yaml
@@ -452,28 +451,6 @@ class TwoDimensionalPlot(Plot):
                     for diagnostic in item.validate_semantics(context)
                 )
 
-    _api_doc = inspect.cleandoc("""
-    Drawing a 2D Plot Along a Single Set of Axes
-    --------------------------------------------
-
-    This plot's type is ``2D``, which is the default plot type. It produces a two-dimensional plot
-    along a single set of axes. The plot can contain multiple plot items.
-
-    The following keys are mandatory:
-
-        * ``items``: A list of items to be drawn in the plot.
-
-    The following keys are optional:
-
-        * ``aspect``: A float, which represents the aspect ratio of the plot.
-        * ``grid``: An object of type :class:`eos.figure.Grid``, which contains the grid properties.
-        * ``legend``: An object of type :class:`eos.figure.Legend``, which contains the legend properties.
-        * ``title``: A string, which contains the title of the plot.
-        * ``xaxis``: An object of type :class:`eos.figure.XAxis`, which contains the x axis properties.
-        * ``yaxis``: An object of type :class:`eos.figure.YAxis`, which contains the y axis properties.
-
-    """)
-
     def __post_init__(self):
         pass
 
@@ -554,15 +531,6 @@ class EmptyPlot(Plot):
 
     Can be used in a grid as empty space instead of a plot. It does not accept any parameters.
     """
-
-    _api_doc = inspect.cleandoc("""
-    Drawing an Empty Plot
-    ---------------------
-
-    This plot's type is ``empty``. It produces an empty plot, which can be used in a grid as empty space.
-    It carries the figure's watermark if a grid's ``watermark_plot`` selects it.
-
-    """)
 
     def __post_init__(self):
         pass
