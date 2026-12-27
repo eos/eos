@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2020-2026 Danny van Dyk
+ * Copyright (c) 2020-2027 Danny van Dyk
  * Copyright (c) 2020      Nico Gubernari
  * Copyright (c) 2020      Christoph Bobeth
  * Copyright (c) 2025      Maximilian Hoverath
@@ -541,6 +541,13 @@ namespace eos
         const double blaschke = _traits.blaschke_1m(s);
 
         return series / phi / blaschke;
+    }
+
+    template <typename Process_>
+    double
+    BGL1997FormFactors<Process_, PToP>::f_m(const double & s) const
+    {
+        return this->_f_m_from_f_0(s, _mB, _mP);
     }
 
     template <typename Process_>

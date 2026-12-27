@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010, 2011, 2013-2016, 2018 Danny van Dyk
+ * Copyright (c) 2010-2027 Danny van Dyk
  * Copyright (c) 2015 Christoph Bobeth
  *
  * This file is part of the EOS project. EOS is free software;
@@ -218,6 +218,12 @@ namespace eos
         const double zs = _calc_z(s), z0 = _calc_z(0.0);
 
         return _f0_t() / (1 - s / _m_Bs2) * (1 + _b1_t() * (zs - z0 + 0.5 * (zs * zs - z0 * z0)));
+    }
+
+    double
+    KMPW2010FormFactors<PToP>::f_m(const double & s) const
+    {
+        return this->_f_m_from_f_0(s, _m_B, _m_K);
     }
 
     double

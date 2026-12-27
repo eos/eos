@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et tw=120 foldmethod=syntax : */
 
 /*
- * Copyright (c) 2020-2026 Danny van Dyk
+ * Copyright (c) 2020-2027 Danny van Dyk
  * Copyright (c) 2020      Nico Gubernari
  * Copyright (c) 2020      Christoph Bobeth
  * Copyright (c) 2025      Maximilian Hoverath
@@ -365,6 +365,7 @@ namespace eos
             // Note that EOS's definition of f0 = fp + t / sqrt(tm * tp) * fm differs from the one in [BGL:1997A]
             virtual double f_0(const double & s) const;
             virtual double f_t(const double & s) const;
+            virtual double f_m(const double & s) const;
 
             double a_0_0() const;
 

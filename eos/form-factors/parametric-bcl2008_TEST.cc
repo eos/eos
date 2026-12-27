@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010, 2011, 2014, 2015, 2018 Danny van Dyk
+ * Copyright (c) 2010-2027 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -107,6 +107,10 @@ class BCL2008FormFactorsTest : public TestCase
                 TEST_CHECK_NEARLY_EQUAL(ff->f_0(10.0), 1.45892, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff->f_0(15.0), 1.91416, eps);
                 TEST_CHECK_NEARLY_EQUAL(ff->f_0(20.0), 2.80533, eps);
+
+                // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2, including its limit for q^2 -> 0
+                TEST_CHECK_RELATIVE_ERROR(ff->f_m(0.0), 0.03150547135226, 1.0e-7);
+                TEST_CHECK_RELATIVE_ERROR(ff->f_m(10.0), 0.006357784485666, 1.0e-7);
             }
         }
 } bcl2008_form_factors_test;

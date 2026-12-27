@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2023 Danny van Dyk
+ * Copyright (c) 2010-2027 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -84,6 +84,13 @@ namespace eos
 
     template <typename Process_>
     double
+    BCL2008FormFactorBase<Process_, 3u, false>::f_m(const double & s) const
+    {
+        return this->_f_m_from_f_0(s, Process_::m_B, Process_::m_P);
+    }
+
+    template <typename Process_>
+    double
     BCL2008FormFactorBase<Process_, 3u, false>::f_plus_T(const double &) const
     {
         throw InternalError("This form factor parametrization has no inputs for tensor form factors.");
@@ -148,6 +155,13 @@ namespace eos
         throw InternalError("This form factor parametrization has no inputs for tensor form factors.");
 
         return 0.0;
+    }
+
+    template <typename Process_>
+    double
+    BCL2008FormFactorBase<Process_, 4u, false>::f_m(const double & s) const
+    {
+        return this->_f_m_from_f_0(s, Process_::m_B, Process_::m_P);
     }
 
     template <typename Process_>
@@ -221,6 +235,13 @@ namespace eos
         throw InternalError("This form factor parametrization has no inputs for tensor form factors.");
 
         return 0.0;
+    }
+
+    template <typename Process_>
+    double
+    BCL2008FormFactorBase<Process_, 5u, false>::f_m(const double & s) const
+    {
+        return this->_f_m_from_f_0(s, Process_::m_B, Process_::m_P);
     }
 
     template <typename Process_>

@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2021-2026 Danny van Dyk
+ * Copyright (c) 2021-2027 Danny van Dyk
  * Copyright (c) 2021-2022 Muslem Rahimi
  * Copyright (c) 2022 Méril Reboud
  *
@@ -319,6 +319,7 @@ namespace eos
             virtual double f_p(const double & s) const;
             virtual double f_0(const double & s) const;
             virtual double f_t(const double & s) const;
+            virtual double f_m(const double & s) const;
 
             virtual double f_plus_T(const double & s) const;
 

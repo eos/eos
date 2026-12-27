@@ -128,6 +128,11 @@ class BToKG2026FormFactorsTest : public TestCase
                 TEST_CHECK_RELATIVE_ERROR(ff.f_t(-15.0), 0.084602925, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff.f_t(3.0), 0.16545090, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff.f_t(25.0), 1.5162935, eps);
+
+                // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2, including its limit for q^2 -> 0
+                TEST_CHECK_RELATIVE_ERROR(ff.f_m(3.0), (0.083367774 - 0.11501982) * (5.279 * 5.279 - 0.494 * 0.494) / 3.0, eps);
+                TEST_CHECK_RELATIVE_ERROR(ff.f_m(0.0), (ff.f_m(-0.001) + ff.f_m(+0.001)) / 2.0, eps);
+
                 // The f_plus_T checks below use an independent Python implementation
                 TEST_CHECK_NEARLY_EQUAL(ff.f_plus_T(0.0), 0.0, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff.f_plus_T(-15.0), -0.041641218, eps);

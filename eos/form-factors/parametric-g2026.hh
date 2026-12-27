@@ -399,6 +399,7 @@ namespace eos
             virtual double f_p(const double & q2) const;
             virtual double f_0(const double & q2) const;
             virtual double f_t(const double & q2) const;
+            virtual double f_m(const double & q2) const;
 
             // Unused but needed to satisfy the FormFactors interface
             virtual double f_plus_T(const double & q2) const;

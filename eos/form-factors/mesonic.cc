@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2026 Danny van Dyk
+ * Copyright (c) 2010-2027 Danny van Dyk
  * Copyright (c) 2015      Christoph Bobeth
  * Copyright (c) 2018      Ahmet Kokulu
  * Copyright (c) 2019-2026 Nico Gubernari
@@ -326,9 +326,15 @@ namespace eos
     FormFactors<PToP>::~FormFactors() = default;
 
     double
-    FormFactors<PToP>::f_m(const double & /*s*/) const
+    FormFactors<PToP>::_f_m_from_f_0(const double & s, const double & m_1, const double & m_2) const
     {
-        return std::numeric_limits<double>::quiet_NaN();
+        const auto ratio = [this](const double & q2) -> double { return (this->f_0(q2) - this->f_p(q2)) / q2; };
+
+        // the ratio is regular at q2 = 0, but numerically of the form 0 / 0; interpolate linearly across this point
+        static const double h = 1.0e-4;
+        const double        r = std::abs(s) < h ? ((h - s) * ratio(-h) + (h + s) * ratio(h)) / (2.0 * h) : ratio(s);
+
+        return (m_1 * m_1 - m_2 * m_2) * r;
     }
 
     double

@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2026 Danny van Dyk
+ * Copyright (c) 2026-2027 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -65,6 +65,10 @@ class BToPiSSEFormFactorsTest : public TestCase
                 TEST_CHECK_RELATIVE_ERROR(ff->f_p(10.0), 0.35133196523016341, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->f_0(10.0), 0.25619406664625294, eps);
                 TEST_CHECK_RELATIVE_ERROR(ff->f_t(10.0), -0.05125633612234586, eps);
+
+                // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2, including its limit for q^2 -> 0
+                TEST_CHECK_RELATIVE_ERROR(ff->f_m(0.0), -0.106015974807, 1.0e-7);
+                TEST_CHECK_RELATIVE_ERROR(ff->f_m(10.0), -0.264955394261, 1.0e-7);
             }
         }
 } b_to_pi_sse_form_factors_test;

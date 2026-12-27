@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2014-2025 Danny van Dyk
+ * Copyright (c) 2014-2027 Danny van Dyk
  * Copyright (c) 2019-2020 Domagoj Leljak
  * Copyright (c) 2023      Carolina Bolognani
  *
@@ -1976,6 +1976,25 @@ namespace eos
             }
 
             double
+            f_m(const double & _q2) const
+            {
+                // the NLO terms have a removable singularity at q2 = 0
+                const double q2 = (std::abs(_q2) > 1e-3) ? _q2 : 1e-3;
+
+                const double MB2         = MB * MB;
+                const double M2_rescaled = this->M2() * this->rescale_factor_0(q2);
+                const double fB          = decay_constant();
+                const double F_lo        = F_lo_tw2(q2, M2_rescaled) + F_lo_tw3(q2, M2_rescaled) + F_lo_tw4(q2, M2_rescaled);
+                const double F_nlo       = F_nlo_tw2(q2, M2_rescaled) + F_nlo_tw3(q2, M2_rescaled);
+                const double Ftil_lo     = Ftil_lo_tw3(q2, M2_rescaled) + Ftil_lo_tw4(q2, M2_rescaled);
+                const double Ftil_nlo    = Ftil_nlo_tw2(q2, M2_rescaled) + Ftil_nlo_tw3(q2, M2_rescaled);
+                const double alpha_s     = model->alpha_s(mu);
+
+                // coefficient of q2 / (MB^2 - mP^2) in f_0, i.e., without the NNLO estimate that only enters f_+
+                return std::exp(MB2 / M2_rescaled) / (2.0 * MB2 * fB) * (2.0 * (Ftil_lo + alpha_s / (3.0 * M_PI) * Ftil_nlo) - (F_lo + alpha_s / (3.0 * M_PI) * F_nlo));
+            }
+
+            double
             f_t(const double & q2) const
             {
                 const double MB2         = MB * MB;
@@ -2165,6 +2184,13 @@ namespace eos
     AnalyticFormFactorBToPseudoscalarDKMMO2008<q1_, q2_, qs_>::f_t(const double & q2) const
     {
         return this->_imp->f_t(q2);
+    }
+
+    template <QuarkFlavor q1_, QuarkFlavor q2_, QuarkFlavor qs_>
+    double
+    AnalyticFormFactorBToPseudoscalarDKMMO2008<q1_, q2_, qs_>::f_m(const double & q2) const
+    {
+        return this->_imp->f_m(q2);
     }
 
     template <QuarkFlavor q1_, QuarkFlavor q2_, QuarkFlavor qs_>

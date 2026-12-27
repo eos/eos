@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2026 Danny van Dyk
+ * Copyright (c) 2010-2027 Danny van Dyk
  * Copyright (c) 2015      Christoph Bobeth
  *
  * This file is part of the EOS project. EOS is free software;
@@ -399,5 +399,9 @@ class BToKKMPW2010FormFactorsTest : public TestCase
             TEST_CHECK_NEARLY_EQUAL(ff->f_0(16.1), 0.5946449022903, eps);
             TEST_CHECK_NEARLY_EQUAL(ff->f_0(18.4), 0.6449812193912, eps);
             TEST_CHECK_NEARLY_EQUAL(ff->f_0(20.7), 0.7011445924499, eps);
+
+            // f_- = (f_0 - f_+) (m_B^2 - m_P^2) / q^2, including its limit for q^2 -> 0
+            TEST_CHECK_RELATIVE_ERROR(ff->f_m(0.0), -0.146998742069, 1.0e-7);
+            TEST_CHECK_RELATIVE_ERROR(ff->f_m(2.3), -0.1835432112459, 1.0e-7);
         }
 } b_to_k_kmpw2010_form_factors_test;
