@@ -11,6 +11,8 @@
 - **Breaking:** Correct the spin factor of the ``e^+e^- -> ccbar`` cross sections to ``3/4``, i.e., the three polarisations of the intermediate ``1^--`` state over the four spin states of the unpolarised ``e^+e^-`` pair, in lieu of ``2l+1``. All P-wave cross sections, and therefore the resonant part of ``e^+e^-->ccbar::R(E)``, decrease by a factor of four, and ``e^+e^-->e^+e^-::sigma(E)`` by a factor of ``3/4``; since the ``e^+e^-`` couplings of the resonances are small, values fitted with a previous version must be multiplied by a factor of about two (S. Mutke)
 - Update the default masses of the ``D^0``, ``D^+``, ``D_s``, ``D^{*0}``, and ``D^{*+}`` mesons and of the ``psi(2S)``, ``psi(3770)``, ``psi(4040)``, and ``psi(4415)`` charmonia to the PDG's live values as of October 2026 (S. Mutke)
 - **Breaking:** Rename the reference ``FNALMILC:2022A`` to ``FNAL+MILC:2022A``, in line with the other Fermilab/MILC references, and accordingly the constraint ``D->K::f_++f_0@FNALMILC:2022A`` to ``D->K::f_++f_0@FNAL+MILC:2022A``; analysis files that use the old constraint name must be updated (J. Hieronymus)
+- Make ``mass::D^+`` and ``mass::D^0`` aliases of ``mass::D_d`` and ``mass::D_u``, respectively; changing either name of a pair now changes both (D. van Dyk)
+- Let ``eos-data check`` report absent, incomplete, and unclaimed outputs of ``create-constraint`` as errors (D. van Dyk)
 
 ### Added
 
@@ -44,6 +46,12 @@
 - Let ``eos.Analysis.sample_pmc``, and therefore the ``sample-pmc`` task, drop proposal draws outside of the unit hypercube, which carry zero weight but were returned with non-finite parameter values, turning weighted averages of the samples into ``NaN`` (D. van Dyk)
 - Fix the ``sample-pmc`` task with ``initial_proposal='pmc'``, which failed since v1.0.2 because it read the previous samples from the ``eos.data.PMCSampler`` object, which no longer stores them; the previous samples, weights, and posterior values are now read from the importance samples of the previous run (D. van Dyk)
 - Fix constructing the ``BSZ2015`` and ``SSE`` parametrizations of the ``D->pi`` and ``D_s->K`` form factors, which threw because their resonance masses were missing (J. Hieronymus)
+- Fix the display of ``eos.Analysis`` and ``eos.AnalysisFile`` objects with constraint or transform priors (D. van Dyk)
+- Fix the use of pyhf likelihoods together with constraint or transform priors in an analysis file (D. van Dyk)
+- Let ``eos.Analysis`` reject transform priors that repeat a parameter by using one of its aliases, which previously varied the same parameter twice (D. van Dyk)
+- Fix posteriors with several pyhf likelihoods in an analysis file, which previously evaluated each of these likelihoods using the workspace and parameter map of the last one; results obtained from such posteriors are affected. A constraint prior may now also cover parameters that are declared by any of the workspaces (D. van Dyk)
+- Let ``eos.Observable.make`` accept the aliases of a parameter, in addition to its canonical name (D. van Dyk)
+- Implement ``f_-`` for all parametrizations of the P->P form factors, so that the pseudo observables ``...::f_-(q2)`` no longer return NaN (D. van Dyk)
 
 ## [v1.1.1] - 2026-11-10
 
