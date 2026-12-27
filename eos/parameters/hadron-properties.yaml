@@ -56,6 +56,7 @@ groups:
           comments: 'cf. [PDG:2012A], p. 39'
       # D meson masses
       'mass::D_d' :
+          alias_of: [ 'mass::D^+' ]
           central: +1.86966
           min:     +1.86961
           max:     +1.86971
@@ -69,21 +70,8 @@ groups:
           latex:   'm_{D_{d,0}}'
           unit:     'GeV'
           comments: 'cf. [PDG-Live], September 2026'
-      'mass::D^+' :
-          central: +1.86966
-          min:     +1.86961
-          max:     +1.86971
-          latex:   'm_{D^\pm}'
-          unit:     'GeV'
-          comments: 'cf. [PDG-Live], October 2026'
       'mass::D_u' :
-          central: +1.86484
-          min:     +1.86480
-          max:     +1.86488
-          latex:   'm_{D^0}'
-          unit:     'GeV'
-          comments: 'cf. [PDG-Live], October 2026'
-      'mass::D^0' :
+          alias_of: [ 'mass::D^0' ]
           central: +1.86484
           min:     +1.86480
           max:     +1.86488
