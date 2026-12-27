@@ -1,4 +1,4 @@
-# Copyright (c) 2023-2026 Danny van Dyk
+# Copyright (c) 2023-2027 Danny van Dyk
 # Copyright (c) 2026      Dominik Suelmann
 # Copyright (c) 2023      Philip Lueghausen
 #
@@ -21,7 +21,6 @@ from eos.analysis_file_context import AnalysisFileContext
 from eos.deserializable import Deserializable
 from eos.diagnostic import _check_qualified
 
-import inspect
 import eos
 import matplotlib as _matplotlib
 import matplotlib.collections
@@ -489,47 +488,6 @@ class ObservableItem(Item):
     resolution:int=field(default=100)
     variable:str
 
-    _api_doc = inspect.cleandoc("""\
-    Plotting Observables
-    --------------------
-
-    Plot items of type ``observable`` are used to display one of the built-in `observables <../reference/observables.html>`_.
-
-    The following keys are mandatory:
-
-        * ``observable`` (:class:`QualifiedName <eos.QualifiedName>`) -- The name of the observable that will be plotted.
-        Must identify one of the observables known to EOS; see `the complete list of observables <../reference/observables.html>`_.
-        * ``range`` (*list* or *tuple* of two *float*) --The tuple of [minimal, maximal] values of the specified kinematic variable
-        for which the observable will be evaluated.
-        * ``variable`` (*str*) -- The name of the kinematic or parameter variable to which the x-axis will be mapped; see
-        `the complete list of parameters <../reference/parameters.html>`_.
-
-    The following keys are optional:
-
-        * ``fixed_kinematics`` (*dict[str, float]*) -- A dictionary of additional kinematic variables and the values to which they shall be fixed.
-        * ``fixed_parameters`` (*dict[eos.QualifiedName, float]*) -- A dictionary of EOS parameters and the values to which they shall be fixed.
-
-    Example:
-
-    .. code-block::
-
-        figure_args = '''
-        plot:
-          legend: { position: 'upper center' }
-          xaxis: { label: r'$q^2$',                range: [0.0, 11.6]   }
-          yaxis: { label: r'$d\\mathcal{B}/dq^2$', range: [0.0, 5.0e-3] }
-          items:
-            - { type: 'observable', observable: 'B->Dlnu::dBR/dq2', options: { 'l': 'mu' },  label: r'$\\ell = \\mu$',
-                variable: 'q2', range: { min: 0.02, max: 11.6, num: 5800 }
-              }
-            - { type: 'observable', observable: 'B->Dlnu::dBR/dq2', options: { 'l': 'tau' }, label: r'$\\ell = \\tau$',
-                variable: 'q2', range: { min: 3.17, max: 11.6, num: 421 }
-              }
-        '''
-        figure = eos.figure.FigureFactory.from_yaml(figure_args)
-        figure.draw()
-    """)
-
     def __post_init__(self):
         super().__post_init__()
         eos.debug(f'Handling item to plot {self.observable}')
@@ -785,55 +743,6 @@ class UncertaintyBandItem(Item):
     resolution:int=field(default=100)
     variable:str|None=field(default=None)
     observable:str|None=field(default=None)
-
-    _api_doc = inspect.cleandoc("""\
-    Plotting Uncertainty Bands
-    --------------------------
-
-    Plot items of type ``uncertainty`` are used to display uncertainty bands at 68% probability
-    for one of the built-in `observables <../reference/observables.html>`_. This item type requires that
-    a predictive distribution of the observables has been previously produced.
-
-    The following key is mandatory:
-
-        * ``datafile`` (*str*, path to an existing data file of type *eos.data.Prediction*) -- The path to
-        a data file that was generated with the ``predict-observables`` task.
-
-    The following keys are optional:
-
-        * ``band`` (a *list* or *set* containing any combination of ``'area'``, ``'outer'``, or ``'median'``) -- The setting for the illustration of the uncertainty band.
-        If ``'area'`` is provided, the band's areas are filled.
-        If ``'outer'`` is provided, the band's outer lines are drawn.
-        If ``'median'`` is provided, the band's median line is drawn.
-        Defaults to ``{'area', 'outer', 'median'}``.
-        * ``interpolation`` (*str*) -- The type of interpolation to be used for the band. Can be either ``linear`` (default) or ``cubic``.
-        * ``range`` (*tuple* of two *float* values) -- The range of the kinematic variable to be plotted on the x-axis. Defaults to the full range of the variable in the data file.
-        * ``resolution`` (*int*) -- The number of points to be used for the interpolation of the band. Defaults to 100.
-        * ``variable`` (*str*) -- The name of the kinematic variable that is plotted on the x-axis. Defaults to the first kinematic variable in the data file.
-        * ``observable`` (*str*) -- The name of the observable that is plotted. This name can include options. Defaults to the first observable in the data file.
-
-    Example:
-
-    .. code-block::
-
-        figure_args = '''
-        plot:
-          xaxis: { label: r'$q^2$', unit: r'$\\textnormal{GeV}^2$', range: [0.0, 11.63] }
-          yaxis: { label: r'$d\\mathcal{B}/dq^2$',                 range: [0.0,  5e-3] }
-          legend: { position: 'upper center' }
-          items:
-            - { type: 'uncertainty', label: r'$\\ell=\\mu$',
-                variable: 'q2', range: [0.02, 11.63],
-                datafile: './predictions-base/FF-LQCD-SSE/pred-B-to-D-mu-nu'
-              }
-            - { type: 'uncertainty', label: r'$\\ell=\\tau$',
-                variable: 'q2', range: [3.17, 11.63], resolution: 1000,
-                datafile: './predictions-base/FF-LQCD-SSE/pred-B-to-D-tau-nu'
-              }
-        '''
-        figure = eos.figure.FigureFactory.from_yaml(figure_args)
-        figure.draw()
-    """)
 
     def __post_init__(self):
         super().__post_init__()
@@ -1179,37 +1088,6 @@ class OneDimensionalHistogramItem(Item):
     variable:str
     range:tuple[float, float]|None=field(default=None)
 
-    _api_doc = inspect.cleandoc("""\
-    Plotting One-Dimensional Histograms
-    -----------------------------------
-
-    Plot items of type ``histogram1D`` are used to display samples of a probability density, be it a prior, a posterior, or a signal PDF.
-    The following key is mandatory:
-
-        * ``datafile`` (*str*, path to an existing data file of type *eos.data.ImportanceSamples* or *eos.data.Prediction*) -- The path to
-        a data file that was generated with one of the ``sample-nested`` or ``predict-observables`` tasks.
-
-    The following keys are optional:
-
-        * ``bins`` (*int*) -- The number of histogram bins. Defaults to 50.
-        * ``variable`` (*str*) -- The name of the variable that is plotted on the x-axis. Defaults to the first variable in the data file.
-        * ``range`` (*tuple* of two *float* values) -- The range of the variable to be plotted on the x-axis. Defaults to the full range of the variable in the data file.
-
-    Example:
-
-    .. code-block::
-
-        figure_args = '''
-        plot:
-          xaxis: { label: '$|V_{cb}|$', range: [38.e-3, 47.e-3] }
-          legend: { position: 'upper left' }
-          items:
-            - { type: 'histogram1D', variable: 'CKM::abs(V_cb)', datafile: './inference-base/CKM/samples', color: 'C0' }
-        '''
-        figure = eos.figure.FigureFactory.from_yaml(figure_args)
-        figure.draw()
-
-    """)
     def __post_init__(self):
         super().__post_init__()
         if self.bins < 2:
@@ -1287,24 +1165,6 @@ class TwoDimensionalHistogramItem(Item):
     bins:int=field(default=50)
     xrange:tuple[float,float]|None=field(default=None)
     yrange:tuple[float,float]|None=field(default=None)
-
-    _api_doc = inspect.cleandoc("""
-    Plotting Two-Dimensional Histograms
-    ------------------------------------
-
-    Plot items of type ``histogram2D`` are used to display samples of a two-dimensional probability density, be it a prior, a posterior, or a prediction.
-
-    The following keys are mandatory:
-
-        * ``datafile`` (*str*, path to an existing data file of type *eos.data.ImportanceSamples* or *eos.data.Prediction*) -- The path to
-          a data file that was generated with one of the ``sample-nested`` or ``predict-observables`` tasks.
-        * ``variables`` (*tuple* of two *str*) -- The names of the two variables that are plotted on the x- and y-axis, respectively.
-
-    The following keys are optional:
-        * ``bins`` (*int*) -- The number of histogram bins. Defaults to 50.
-        * ``xrange`` (*tuple* of two *float* values) -- The range of the variable to be plotted on the x-axis. Defaults to the full range of the variable in the data file.
-        * ``yrange`` (*tuple* of two *float* values) -- The range of the variable to be plotted on the y-axis. Defaults to the full range of the variable in the data file.
-    """)
 
     def __post_init__(self):
         super().__post_init__()
@@ -1408,43 +1268,6 @@ class OneDimensionalKernelDensityEstimateItem(Item):
     range:tuple[float, float]|None=field(default=None)
     variable:str
     xsamples:int=field(default=100)
-
-    _api_doc = inspect.cleandoc("""
-    Plotting One-Dimensional Kernel Density Estimates
-    -------------------------------------------------
-
-    Plot items of type ``kde1D`` are used to display a one-dimensional kernel density estimate (KDE) of a variable, be it a prior, a posterior, or a prediction.
-
-    The following keys are mandatory:
-
-        * ``datafile`` (*str*, path to an existing data file of type *eos.data.ImportanceSamples* or *eos.data.Prediction*) -- The path to
-          a data file that was generated with one of the ``sample-nested`` or ``predict-observables`` tasks.
-        * ``variable`` (*str*) -- The name of the variable that is plotted on the x-axis.
-
-    The following keys are optional:
-
-        * ``bandwidth`` (*float*) -- The relative bandwidth factor that multiplies the automatically determined bandwidth of the KDE (optional).
-        * ``level`` (*float* or *None*) -- The credibility level that shall be visualized in percent (optional). Defaults to 68.3%. None means that no credibility level is visualized.
-        * ``range`` (*tuple* of two *float* values) -- The range of the variable to be plotted on the x-axis. Defaults to the full range of the variable in the data file.
-        * ``xsamples`` (*int*) -- The number of samples to be used for the x-axis. Defaults to 100.
-
-    Example:
-
-    .. code-block::
-
-        figure_args = '''
-        plot:
-          xaxis: { label: '$|V_{cb}|$', range: [38.e-3, 47.e-3] }
-          legend: { position: 'upper left' }
-          items:
-            - { type: 'kde1D',       variable: 'CKM::abs(V_cb)', datafile: './inference-base/CKM/samples', color: 'C0',
-                label: 'posterior'
-              }
-        '''
-        figure = eos.figure.FigureFactory.from_yaml(figure_args)
-        figure.draw()
-
-    """)
 
     def __post_init__(self):
         super().__post_init__()
@@ -1582,27 +1405,6 @@ class TwoDimensionalKernelDensityEstimateItem(Item):
     variables:tuple[str,str]
     xrange:tuple[float,float]|None=field(default=None)
     yrange:tuple[float,float]|None=field(default=None)
-
-    _api_doc = inspect.cleandoc("""
-    Plotting Two-Dimensional Kernel Density Estimates
-    -------------------------------------------------
-
-    Plot items of type ``kde2D`` are used to display a two-dimensional kernel density estimate (KDE) of two variables, be it a prior, a posterior, or a prediction.
-
-    The following keys are mandatory:
-
-        * ``datafile`` (*str*, path to an existing data file of type *eos.data.ImportanceSamples* or *eos.data.Prediction*) -- The path to
-          a data file that was generated with one of the ``sample-nested`` or ``predict-observables`` tasks.
-        * ``variables`` (*tuple* of two *str*) -- The names of the two variables that are plotted on the x- and y-axis, respectively.
-
-    The following keys are optional:
-
-        * ``bandwidth`` (*float*) -- The relative bandwidth factor that multiplies the automatically determined bandwidth of the KDE (optional).
-        * ``contours`` (*set* of *str*) -- The types of contours to be drawn. Can be any combination of ``'lines'``, ``'areas'``, or ``'labels'``. Defaults to ``{'lines'}``.
-        * ``levels`` (*list* of *float*) -- The credibility levels that shall be visualized in percent (optional). Defaults to ``[0, 68, 95]``.
-        * ``xrange`` (*tuple* of two *float* values) -- The range of the variable to be plotted on the x-axis. Defaults to the full range of the variable in the data file.
-        * ``yrange`` (*tuple* of two *float* values) -- The range of the variable to be plotted on the y-axis. Defaults to the full range of the variable in the data file.
-    """)
 
     def __post_init__(self):
         super().__post_init__()
@@ -1826,29 +1628,6 @@ class TwoDimensionalContoursItem(Item):
     xrange:tuple[float,float]|None=field(default=None)
     yrange:tuple[float,float]|None=field(default=None)
 
-    _api_doc = inspect.cleandoc("""
-    Plotting Two-Dimensional Contours
-    ---------------------------------
-
-    Plot items of type ``contours2D`` are used to display the credibility contours of a two-dimensional
-    probability density, be it a prior, a posterior, or a prediction. The density is estimated from a
-    two-dimensional histogram of the samples, i.e. without the smoothing applied by a kernel density estimate.
-
-    The following keys are mandatory:
-
-        * ``datafile`` (*str*, path to an existing data file of type *eos.data.ImportanceSamples* or *eos.data.Prediction*) -- The path to
-          a data file that was generated with one of the ``sample-nested`` or ``predict-observables`` tasks.
-        * ``variables`` (*tuple* of two *str*) -- The names of the two variables that are plotted on the x- and y-axis, respectively.
-
-    The following keys are optional:
-
-        * ``bins`` (*int*) -- The number of histogram bins along each axis used to estimate the density. Defaults to 100.
-        * ``contours`` (*set* of *str*) -- The types of contours to be drawn. Can be any combination of ``'lines'``, ``'areas'``, or ``'labels'``. Defaults to ``{'lines'}``.
-        * ``levels`` (*list* of *float*) -- The credibility levels that shall be visualized in percent (optional). Defaults to ``[68, 95, 99]``.
-        * ``xrange`` (*tuple* of two *float* values) -- The range of the variable to be plotted on the x-axis. Defaults to the full range of the variable in the data file.
-        * ``yrange`` (*tuple* of two *float* values) -- The range of the variable to be plotted on the y-axis. Defaults to the full range of the variable in the data file.
-    """)
-
     def __post_init__(self):
         super().__post_init__()
 
@@ -2065,54 +1844,6 @@ class ConstraintItem(Item):
     def validate_semantics(self, context):
         if self.observable is not None:
             yield from _check_qualified(context, self.observable, 'observable', ('observable',))
-
-    _api_doc = inspect.cleandoc("""\
-    Plotting Constraints
-    --------------------
-
-    Plot items of type ``constraints`` are used to display one of the built-in `experimental or theoretical constraints <../reference/constraints.html>`_.
-    The following keys are mandatory:
-
-        * ``constraints`` (:class:`QualifiedName <eos.QualifiedName>` or iterable thereof) -- The name or the list of names of the constraints
-        that will be plotted. Must identify at least one of the constraints known to EOS; see `the complete list of constraints <../reference/constraints.html>`_.
-        * ``variable`` (*str*) -- The name of the kinematic variable to which the x axis will be mapped.
-
-    When plotting multivariate constraints, the following key is also mandatory:
-
-        * ``observable`` (:class:`QualifiedName <eos.QualifiedName>`) -- The name of the observable whose constraints will be plotted.
-        Must identify one of the observables known to EOS; see `the complete list of observables <../reference/observables.html>`_.
-        This is only mandatory in multivariate constraints, since these can constrain more than one observable simultaneously.
-
-    The following keys are optional:
-
-        * ``range`` (list of int) -- The interval in which the observable is plotted in the case of a multivariate constraint.
-        * ``rescale_by_width`` (*bool*) -- Rescales binned constraints by the inverse of the bin width. This is often required
-        to compare theory (integrated) predictions and experimental (averaged) measurements. Defaults to false.
-
-    Example:
-
-    .. code-block::
-
-        figure_args = '''
-        plot:
-          xaxis: { label: r'$q^2$', unit: r'$\\textnormal{GeV}^2$', range: [0.0, 11.63] }
-          yaxis: { label: r'$d\\mathcal{B}/dq^2$',                 range: [0.0,  5e-3] }
-          legend: { position: 'lower left' }
-          items:
-            - { type: 'observable', observable: 'B->Dlnu::dBR/dq2;l=e,q=d', label: r'$\\ell=e$',
-                variable: 'q2', range: { min: 0.02, max: 11.63, num: 100}, color: 'black'
-              }
-            - { type: 'constraint', 'constraints': 'B^0->D^+e^-nu::BRs@Belle:2015A',  observable: 'B->Dlnu::BR', label: r'Belle 2015 $\\ell=e,\\, q=d$',
-                variable: 'q2', rescale_by_width: true
-              }
-            - { type: 'constraint', 'constraints': 'B^0->D^+mu^-nu::BRs@Belle:2015A', observable: 'B->Dlnu::BR', label: r'Belle 2015 $\\ell=\\mu,\\, q=d$',
-                variable: 'q2', rescale_by_width: true
-              }
-        '''
-        figure = eos.figure.FigureFactory.from_yaml(figure_args)
-        figure.draw()
-
-    """)
 
     def __post_init__(self):
         super().__post_init__()
@@ -2544,7 +2275,7 @@ class ConstraintResidueItem(Item):
     :type observable: eos.QualifiedName | None
     :param range: The interval in which the observable is plotted in the case of a multivariate constraint.
     :type range: tuple[int, int] | None
-    :param parameters: The set of parameters used to evaluate the constraint's observables, given as a dictionary mapping parameter names to their values. Values given here take precedence over those loaded from ``mode_file``.
+    :param parameters: The set of parameters used to evaluate the constraint's observables, given as a dictionary mapping parameter names to their values. Values given here take precedence over those loaded from ``mode_file``. Defaults to the EOS default parameters.
     :type parameters: dict[eos.QualifiedName, float] | None
     :param options: The set of options used to evaluate the constraint's observables.
     :type options: dict[str, str] | None
@@ -2552,7 +2283,7 @@ class ConstraintResidueItem(Item):
     :type rescale_by_width: bool
     :param mode_file: Path to a stored :class:`eos.data.Mode`, whose best-fit parameter values are used to evaluate the constraint's observables. Values given via ``parameters`` override the corresponding entries loaded from this file.
     :type mode_file: str | None
-    :param style: The drawing style, either ``'pull'`` (default) or ``'delta'``. ``'pull'`` draws each residue as a bar showing the deviation in units of standard deviations; ``'delta'`` draws each residue as an error bar showing the absolute deviation.
+    :param style: The drawing style, either ``'pull'`` (default) or ``'delta'``. ``'pull'`` draws each residue as a bar showing the deviation in units of standard deviations; ``'delta'`` draws each residue as an error bar showing the absolute deviation, with a horizontal error bar that indicates the bin width of binned constraints.
     :type style: str
 
     Example:
@@ -2593,61 +2324,6 @@ class ConstraintResidueItem(Item):
     def validate_semantics(self, context):
         if self.observable is not None:
             yield from _check_qualified(context, self.observable, 'observable', ('observable',))
-
-    _api_doc = inspect.cleandoc("""\
-    Plotting Constraints
-    --------------------
-
-    Plot items of type ``constraints`` are used to display one of the built-in `experimental or theoretical constraints <../reference/constraints.html>`_.
-    The following keys are mandatory:
-
-        * ``constraints`` (:class:`QualifiedName <eos.QualifiedName>` or iterable thereof) -- The name or the list of names of the constraints
-        that will be plotted. Must identify at least one of the constraints known to EOS; see `the complete list of constraints <../reference/constraints.html>`_.
-        * ``variable`` (*str*) -- The name of the kinematic variable to which the x axis will be mapped.
-
-    When plotting multivariate constraints, the following key is also mandatory:
-
-        * ``observable`` (:class:`QualifiedName <eos.QualifiedName>`) -- The name of the observable whose constraints will be plotted.
-        Must identify one of the observables known to EOS; see `the complete list of observables <../reference/observables.html>`_.
-        This is only mandatory in multivariate constraints, since these can constrain more than one observable simultaneously.
-
-    The following keys are optional:
-
-        * ``range`` (list of int) -- The interval in which the observable is plotted in the case of a multivariate constraint.
-        * ``parameters`` (dict of [eos.QualifiedName, float]) -- The set of parameters used to evaluate the constraint's observables,
-        given as a dictionary mapping parameter names to their values. If None, EOS default parameters will be used. Values given
-        here take precedence over those loaded from ``mode_file``.
-        * ``options`` (dict of [str, str]) -- The set of options used to evaluate the constraint's observables
-        * ``rescale_by_width`` (*bool*) -- Rescales binned constraints by the inverse of the bin width. This is often required
-        to compare theory (integrated) predictions and experimental (averaged) measurements. Defaults to false.
-        * ``mode_file`` (*str*) -- Path to a stored :class:`eos.data.Mode`, e.g. as written by :func:`eos.tasks.find_mode`.
-        Its best-fit parameter values are used to evaluate the constraint's observables. Values given via ``parameters``
-        override the corresponding entries loaded from this file.
-        * ``style`` (*str*) -- The drawing style, either ``'pull'`` (default) or ``'delta'``. ``'pull'`` draws each residue
-        as a bar showing the deviation in units of standard deviations; ``'delta'`` draws each residue as an error bar
-        showing the absolute deviation, using a horizontal error bar to indicate the bin width of binned constraints.
-
-    Example:
-
-    .. code-block::
-
-        figure_args = '''
-        plot:
-          xaxis: { label: r'$q^2$', unit: r'$\\textnormal{GeV}^2$', range: [0.0, 11.63] }
-          yaxis: { label: r'pull',                                  range: [-3,  3] }
-          legend: { position: 'lower left' }
-          items:
-            - { type: 'constraint-residue', 'constraints': 'B^0->D^+e^-nu::BRs@Belle:2015A',  observable: 'B->Dlnu::BR', label: r'Belle 2015 $\\ell=e,\\, q=d$',
-                variable: 'q2', 'parameters': {"mass::e": 1.0}, rescale_by_width: true
-              }
-            - { type: 'constraint-residue', 'constraints': 'B^0->D^+mu^-nu::BRs@Belle:2015A', observable: 'B->Dlnu::BR', label: r'Belle 2015 $\\ell=\\mu,\\, q=d$',
-                variable: 'q2', 'parameters': {"mass::e": 1.0}, rescale_by_width: true
-              }
-        '''
-        figure = eos.figure.FigureFactory.from_yaml(figure_args)
-        figure.draw()
-
-    """)
 
     def __post_init__(self):
         super().__post_init__()

@@ -1,4 +1,4 @@
-# Copyright (c) 2023-2026 Danny van Dyk
+# Copyright (c) 2023-2027 Danny van Dyk
 # Copyright (c) 2023      Philip Lueghausen
 #
 # This file is part of the EOS project. EOS is free software;
@@ -25,7 +25,6 @@ from .common import Watermark
 from .data import DataFile
 
 import copy as _copy
-import inspect
 import matplotlib.pyplot as plt
 import numpy as np
 import yaml as _yaml
@@ -90,24 +89,6 @@ class SingleFigure(Figure):
     plot:Plot
     size:tuple[float, float]=field(default=(6.4, 4.8))
     watermark:Watermark=field(default_factory=Watermark)
-
-    _api_doc = inspect.cleandoc("""
-    Producing a Figure with a single Plot
-    -------------------------------------
-
-    This figure's type is ``single``, which is the default type of figure. It displays a single plot.
-
-    The following keys are mandatory:
-
-        * ``plot`` (:class:`Plot <eos.figure.plot.Plot>`) -- The plot to be drawn in the figure. This can be any of the
-            :class:`Plot <eos.figure.plot.Plot>` descendants.
-
-    The following keys are optional:
-
-        * ``size`` (*tuple[float, float]*) -- The size of the figure in inches. Defaults to (6.4, 4.8).
-
-
-    """)
 
     def __post_init__(self):
         self._figure, self._ax = plt.subplots(figsize=self.size)
@@ -235,24 +216,6 @@ class InsetFigure(Figure):
     size:tuple[float, float]=field(default=(6.4, 4.8))
     watermark:Watermark=field(default_factory=Watermark)
 
-    _api_doc = inspect.cleandoc("""
-    Producing a Figure with an Inset Plot
-    -------------------------------------
-
-    This figure's type is `inset`. It display a main plot covering the full area of the figure, and a smaller inset plot in one corner.
-
-    The following keys are mandatory:
-
-        * ``plot`` (:class:`Plot <eos.figure.plot.Plot>`) -- The main plot to be drawn in the figure. This can be any of the
-            :class:`Plot <eos.figure.plot.Plot>` descendants.
-        * ``inset`` (:class:`Inset <eos.figure.common.Inset>`) -- The inset plot to be drawn in the figure. This should be an instance of
-            :class:`Inset <eos.figure.common.Inset>`.
-
-    The following keys are optional:
-
-        * ``size`` (*tuple[float, float]*) -- The size of the figure in inches. Defaults to (6.4, 4.8).
-    """)
-
     def __post_init__(self):
         self._figure, self._ax = plt.subplots(figsize=self.size)
 
@@ -340,42 +303,6 @@ class GridFigure(Figure):
     height_ratios:list[float]|None=field(default=None)
     width_ratios:list[float]|None=field(default=None)
 
-    _api_doc = inspect.cleandoc("""
-    Producing a Figure with a Grid of Plots
-    ---------------------------------------
-
-    This figure's type is ``grid``. It produces a grid of plots.
-
-    The following keys are mandatory:
-
-        * ``plots`` (*list* of :class:`Plot <eos.figure.plot.Plot>`) -- The list of plots to be drawn in the figure. Each plot can be any of the
-            :class:`Plot <eos.figure.plot.Plot>` descendants. The list of plots are assigned to the grid positions in row-major order, i.e. the
-            first plot is assigned to the first row and first column, the second plot to the first row and second column, etc.
-
-        * ``shape`` (*tuple[int, int]*) -- The shape of the figure's grid, specifying the number of rows and columns in that order.
-
-    The following keys are optional:
-
-        * ``size`` (*tuple[float, float]*) -- The size of the figure in inches. Defaults to (3.0 * ncol, 3.0 * nrow).
-
-        * ``watermark_plot`` (*int* or *tuple[int, int]* or *str*) -- The plot that carries the watermark, given either as a flattened
-            (row-major) index, as a 2D ``(row, col)`` address, or as ``'all'`` to stamp every plot that is not ``empty``. An explicitly
-            selected plot is stamped even if it is ``empty``. If omitted, the bottom-right plot that is not ``empty`` carries the watermark.
-
-        * ``tight_layout`` (*bool*) -- Whether to lay out the grid with ``tight_layout``. Defaults to True. Set to False to keep an
-            explicit ``padding`` (e.g. ``(0, 0)`` for abutting panels), which ``tight_layout`` would otherwise undo.
-
-        * ``shared_axes`` (*str* or *None*) -- Which axes the panels share, one of ``None``, ``'x'``, ``'y'``, or ``'both'``. ``'x'`` shares
-            the x-axis per column, ``'y'`` shares the y-axis per row, ``'both'`` shares both; a shared axis gives one common range per group
-            and tick labels only on the outer edge. Defaults to None (independent axes).
-
-        * ``height_ratios`` (*list[float]*) -- The relative height of each row, one entry per row, e.g. ``[4, 1]`` for a 2-row grid whose
-            second row is a quarter as tall as the first. Defaults to None (equal heights).
-
-        * ``width_ratios`` (*list[float]*) -- The relative width of each column, analogous to ``height_ratios``. Defaults to None (equal widths).
-
-
-    """)
     def __post_init__(self):
         nrow, ncol = self.shape
         figsize = self.size if self.size is not None else (3.0 * ncol, 3.0 * nrow)
@@ -477,7 +404,8 @@ class CornerFigure(Figure):
     r"""Produces a corner figure, i.e., a figure with a triangular arrangement of 1D and 2D marginal PDFs.
 
     Distributions of the variables are shown on the diagonal, while correlations are plotted on the lower-left corner.
-    A data file that refers to an :class:`eos.data.Mode` is shown as a vertical line on the diagonal and as a point elsewhere.
+    A data file that refers to an :class:`eos.data.Mode` is shown as a vertical line on the diagonal and as a point elsewhere;
+    at least one data file must not be a mode.
 
     :param contents: The list of :class:`DataFile <eos.figure.DataFile>` objects to be used, each containing the path to the data file, its label, and optionally its color.
     :type contents: list[:class:`DataFile <eos.figure.DataFile>`]
@@ -496,30 +424,6 @@ class CornerFigure(Figure):
     kde:bool=False
     watermark:Watermark=field(default_factory=Watermark)
     watermark_plot:int|tuple[int, int]|str|None=field(default=None)
-
-    _api_doc = inspect.cleandoc("""
-    Producing a Corner Figure
-    -------------------------
-
-    This figure's type is ``corner``. It produces a corner figure, i.e., a figure with a triangular arrangement of 1D and 2D marginal PDFs.
-
-    The following keys are mandatory:
-        * ``contents`` (*list* of :class:`DataFile <eos.figure.data.DataFile>`) -- The list of data files to be drawn in the figure.
-          Each data file should be a dictionary containing the path to the data file, a label and optionally a color, a line style, a line width, an opacity, and the credibility levels of a KDE.
-          A data file that refers to an :class:`eos.data.Mode` is shown as a vertical line on the diagonal and as a point elsewhere;
-          at least one data file must not be a mode.
-
-    The following keys are optional:
-        * ``variables`` (*list[str]*) -- The list of variable names to be considered. Defaults to None, in which case all variables contained in the first data file are shown.
-
-        * ``watermark`` (:class:`Watermark <eos.figure.common.Watermark>`) -- The specification where and how to draw the EOS watermark.
-
-        * ``watermark_plot`` (*int* or *tuple[int, int]* or *str*) -- The plot that carries the watermark, given either as a flattened
-            (row-major) index, as a 2D ``(row, col)`` address, or as ``'all'`` to stamp every plot that is not ``empty``. An explicitly
-            selected plot is stamped even if it is ``empty``, e.g. one of those filling the upper-right triangle. If omitted, the plot
-            in the bottom-left corner carries the watermark.
-
-    """)
 
     def __post_init__(self):
         if not self.contents:
