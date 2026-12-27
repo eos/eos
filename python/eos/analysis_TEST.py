@@ -6,6 +6,7 @@ import eos
 import numpy as np
 import yaml
 import json
+import tempfile
 from pathlib import Path
 
 def pypmc_is_missing():
@@ -407,6 +408,33 @@ class ClassMethodTests(unittest.TestCase):
 
             for expected, obtained in zip(expected_best_fit_point, best_fit_point):
                 self.assertAlmostEqual(expected, obtained, eps)
+
+
+    def test_pyhf_likelihood_multivariate_priors(self):
+        "Pyhf parameters covered by a transform or constraint prior do not receive an additional pyhf prior."
+
+        workspace = Path(__file__).resolve().parent / 'analysis_TEST.d' / 'workspace.json'
+        constraint = 'B->K::FormFactors[parametric,LCSR]@GKvD:2018A'
+        cases = [
+            ('pyhf::mu', { 'type': 'transform', 'parameters': ['pyhf::mu'], 'shift': [0.0], 'transform': [[1.0]],
+                           'min': [0.0], 'max': [10.0] }),
+            # mass::pi^- is an alias of mass::pi^+
+            ('mass::pi^+', { 'type': 'transform', 'parameters': ['mass::pi^-'], 'shift': [0.0], 'transform': [[1.0]],
+                             'min': [0.0], 'max': [10.0] }),
+            ('mass::pi^+', { 'type': 'uniform', 'parameter': 'mass::pi^-', 'min': 0.0, 'max': 10.0 }),
+            ('B->K::alpha^f+_0@BSZ2015', { 'type': 'constraint', 'constraint': constraint }),
+        ]
+        for name, prior in cases:
+            with self.subTest(name=name, type=prior['type']), tempfile.TemporaryDirectory() as d:
+                f = Path(d) / 'analysis.yaml'
+                f.write_text(yaml.safe_dump({
+                    'priors': [ { 'name': 'MU', 'descriptions': [prior] } ],
+                    'likelihoods': [ { 'name': 'EXP-pyhf', 'pyhf': { 'file': str(workspace), 'parameter_map': { 'mu': name } } } ],
+                    'posteriors': [ { 'name': 'EXP-pyhf', 'prior': ['MU'], 'likelihood': ['EXP-pyhf'] } ],
+                }))
+                analysis = eos.AnalysisFile(str(f)).analysis('EXP-pyhf')
+                self.assertEqual(analysis.varied_parameter_names.count(name), 1)
+                self.assertIn('pyhf::correlated_bkg_uncertainty', analysis.varied_parameter_names)
 
 
     def _gaussian_prior_and_likelihood(self):

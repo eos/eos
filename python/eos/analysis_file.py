@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # vim: set sw=4 sts=4 et tw=120 :
 
-# Copyright (c) 2020-2026 Danny van Dyk
+# Copyright (c) 2020-2027 Danny van Dyk
 # Copyright (c) 2023 Lorenz Gärtner
 # Copyright (c) 2026 Mark E Smith
 # Copyright (c) 2023, 2026 Lorenz Gärtner
@@ -252,10 +252,22 @@ class AnalysisFile:
 
                 # extend prior
                 pyhf_priors = eos.PyhfLogLikelihood.factory(cache, workspace, parameter_map).priors()
-                existing_priors = [p.parameter for p in prior]
-                # only add missing pyhf priors
+                existing_priors = []
+                for p in prior:
+                    if p.type == 'constraint':
+                        constraint_name = eos.QualifiedName(p.constraint)
+                        log_prior = eos.Constraints()[constraint_name].make_prior(parameters, constraint_name.options_part())
+                        existing_priors.extend(vp.name() for vp in log_prior.varied_parameters())
+                    elif p.type == 'transform':
+                        existing_priors.extend(p.parameters)
+                    else:
+                        existing_priors.append(p.parameter)
+                # only add missing pyhf priors; compare canonical names, since either side may use an alias
+                def canonical(name):
+                    return parameters[name].name() if parameters.has(name) else name
+                existing_priors = { canonical(name) for name in existing_priors }
                 for pyhf_prior in pyhf_priors:
-                    if pyhf_prior['parameter'] not in existing_priors:
+                    if canonical(pyhf_prior['parameter']) not in existing_priors:
                         eos.info(f'pyhf workspace parameter {pyhf_prior["parameter"]} added to prior; manually specify this prior to overwrite settings')
                         prior.append(PriorDescription.from_dict(**pyhf_prior))
 
