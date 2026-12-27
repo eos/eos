@@ -296,10 +296,13 @@ class UniformPriorDescription(_AnalysisFileDeserializable):
     :type min: float
     :param max: The upper bound of the prior's support.
     :type max: float
+    :param periodic: If True, the prior will be assumed periodic. Optional, default to False.
+    :type periodic: bool
     """
     parameter:str
     min:float
     max:float
+    periodic:bool=False
     type:str=field(repr=False, init=False, default="uniform")
 
 @dataclass
