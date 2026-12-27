@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Danny van Dyk
+# Copyright (c) 2026-2027 Danny van Dyk
 #
 # This file is part of the EOS project. EOS is free software;
 # you can redistribute it and/or modify it under the terms of the GNU General
@@ -15,6 +15,7 @@
 
 import json
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest import mock
@@ -310,6 +311,51 @@ class ReproducibleOutputTests(DatasetCheckTestCase):
         absent, _ = self.dataset.run()
         finding = next(finding for finding in absent.findings if 'absent' in finding.message)
         self.assertEqual(finding.details['output_path'], 'model-comparison/missing')
+
+    def test_constraint_outputs(self):
+        name = 'B->D::FormFactors@Test:2026A'
+        output = f'constraints/{name}'
+        step = self.step('create-constraint', {'posterior': 'p', 'constraint_name': name})
+
+        findings = self.findings([step])
+        self.assertEqual(
+            [(finding.severity, finding.message, finding.details['output_path']) for finding in findings],
+            [(Severity.ERROR, 'Expected task output is absent.', output)],
+        )
+
+        self.dataset.write(f'{output}/log')
+        findings = self.findings([step])
+        self.assertEqual([finding.details['missing_files'] for finding in findings], [('constraint.yaml',)])
+
+        self.dataset.yaml(f'{output}/constraint.yaml', {name: {'type': 'MultivariateGaussian(Covariance)'}})
+        self.assertEqual(self.findings([step]), [])
+
+        findings = self.findings([])
+        self.assertEqual(
+            [(finding.severity, finding.message, finding.details['output_path']) for finding in findings],
+            [(Severity.ERROR, 'Recognized EOS output object is not claimed by any analysis step.', output)],
+        )
+
+    def test_declared_constraint_is_not_stray(self):
+        name = 'B->D::FormFactors@Test:2026A'
+        filename = f'constraints/{name}/constraint.yaml'
+        self.dataset.yaml(filename, {name: {'type': 'MultivariateGaussian(Covariance)'}})
+        # only the declared file is exempt, not its entire directory
+        imported = f'constraints/{name}/imported.yaml'
+        self.dataset.yaml(imported, {name: {'type': 'MultivariateGaussian(Covariance)'}})
+        link = Path(tempfile.mkdtemp()) / 'dataset'
+        self.addCleanup(shutil.rmtree, link.parent)
+        link.symlink_to(self.dataset.root)
+        for declared, count in (
+            (f'./{filename}', 0), (str(self.dataset.root / filename), 0), (str(link / filename), 0), (f'./{imported}', 1),
+        ):
+            with self.subTest(declared=declared):
+                document = analysis_document(steps=[])
+                document['constraints'] = [{'name': name, 'type': 'external', 'filename': declared}]
+                self.dataset.valid(analysis=document)
+                result, _ = self.dataset.run()
+                findings = [finding for finding in result.findings if finding.check_id == 'outputs.reproducibility']
+                self.assertEqual(len(findings), count)
 
     def test_invalid_output_name_is_not_claimed(self):
         step = self.step(task='find-mode', arguments={'posterior': 'p', 'label': 'a b'})

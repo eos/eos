@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Danny van Dyk
+# Copyright (c) 2026-2027 Danny van Dyk
 #
 # This file is part of the EOS project. EOS is free software;
 # you can redistribute it and/or modify it under the terms of the GNU General
@@ -32,7 +32,7 @@ import yaml
 from ..diagnostic import Severity
 from .data_checks import (
     CacheKey, CheckContext, CheckFactory, CheckScope, Finding,
-    _finding, _relative_path, _usable_string,
+    _finding, _relative_path, _resolve_inside, _usable_string,
 )
 
 
@@ -41,8 +41,14 @@ MAX_DATASET_SIZE = 1024 * 1024 * 1024
 _ORCID = re.compile(r'^(\d{4})-(\d{4})-(\d{4})-(\d{3}[\dX])$')
 _MARKDOWN_TARGET = re.compile(r'!?\[[^\]]*\]\((?:<([^>]+)>|([^\s)]+))(?:\s+[^)]*)?\)')
 _HTML_TARGET = re.compile(r'''(?:href|src)\s*=\s*["']([^"']+)["']''', re.IGNORECASE)
-_OUTPUT_ROOTS = frozenset({'data', 'model-comparison'})
+# Maps each root to the file that marks a task's output directory, e.g. constraints/NAME/constraint.yaml.
+_OUTPUT_ROOTS = {
+    'constraints': 'constraint.yaml',
+    'data': 'description.yaml',
+    'model-comparison': 'description.yaml',
+}
 # Deterministic and cheap functions of other outputs, which must remain in the dataset.
+# Constraints are excluded, since they are too small to warrant their removal.
 _REGENERABLE_TASKS = frozenset({'create-mask', 'model-comparison', 'predict-observables'})
 
 
@@ -382,10 +388,11 @@ def _missing_output_files(
     names: set[str],
     output_classes: Mapping[str, type],
 ) -> tuple[str, ...]:
-    if 'description.yaml' not in names:
-        return ('description.yaml',)
+    marker = _OUTPUT_ROOTS[output.parts[0]]
+    if marker not in names:
+        return (marker,)
     try:
-        document = yaml.safe_load((context.dataset_root / output / 'description.yaml').read_text(encoding='utf-8'))
+        document = yaml.safe_load((context.dataset_root / output / marker).read_text(encoding='utf-8'))
     except (OSError, UnicodeError, yaml.YAMLError):
         return ()
     output_type = document.get('type') if isinstance(document, Mapping) else None
@@ -402,7 +409,7 @@ def _recognized_outputs(
     results: list[PurePosixPath] = []
     layout_patterns = _output_template_patterns(templates)
     for entry in _inventory(context):
-        if entry.path.name != 'description.yaml' or not entry.path.parts or entry.path.parts[0] not in _OUTPUT_ROOTS:
+        if not entry.path.parts or entry.path.name != _OUTPUT_ROOTS.get(entry.path.parts[0]):
             continue
         try:
             document = yaml.safe_load((context.dataset_root / entry.path).read_text(encoding='utf-8'))
@@ -417,6 +424,16 @@ def _recognized_outputs(
         ):
             results.append(output)
     return tuple(sorted(set(results), key=lambda path: path.as_posix()))
+
+
+def _declared_constraint_files(context: CheckContext, document: Mapping[str, Any]) -> set[PurePosixPath]:
+    declarations = document.get('constraints')
+    if not isinstance(declarations, list):
+        return set()
+    root = context.dataset_root
+    filenames = (entry.get('filename') for entry in declarations if isinstance(entry, Mapping))
+    files = (_resolve_inside(root, Path(filename)) for filename in filenames if _usable_string(filename))
+    return { PurePosixPath(_relative_path(root, file).as_posix()) for file in files if file is not None }
 
 
 def check_reproducible_outputs(context: CheckContext) -> Iterable[Finding]:
@@ -449,8 +466,10 @@ def check_reproducible_outputs(context: CheckContext) -> Iterable[Finding]:
     for path in available_files:
         directory_files[PurePosixPath(path).parent].add(PurePosixPath(path).name)
     claims: dict[PurePosixPath, list[dict[str, str]]] = defaultdict(list)
+    declared: set[PurePosixPath] = set()
     for analysis_path in context.analysis_paths:
         document = documents[analysis_path]
+        declared |= _declared_constraint_files(context, document)
         steps = document.get('steps', [])
         if steps is None:
             steps = []
@@ -603,9 +622,8 @@ def check_reproducible_outputs(context: CheckContext) -> Iterable[Finding]:
                 path=Path(output.as_posix()),
                 details={'output_path': output.as_posix(), 'claims': tuple(output_claims)},
             )
-    claimed = set(claims)
     for output in _recognized_outputs(context, templates, output_classes):
-        if output not in claimed:
+        if output not in claims and output / _OUTPUT_ROOTS[output.parts[0]] not in declared:
             yield _finding(
                 check_id, Severity.ERROR,
                 'Recognized EOS output object is not claimed by any analysis step.',
