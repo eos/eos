@@ -213,7 +213,15 @@ namespace impl
                 {
                     // PySequence_GetItem() returns a new reference, released by the handle
                     object item(handle<>(PySequence_GetItem(obj_ptr, i)));
-                    v->push_back(extract<T>(item));
+
+                    // the explicit check avoids a spurious -Wmaybe-uninitialized
+                    extract<T> element(item);
+                    if (! element.check())
+                    {
+                        PyErr_Format(PyExc_TypeError, "cannot convert sequence element %d of type '%s'", i, Py_TYPE(item.ptr())->tp_name);
+                        throw_error_already_set();
+                    }
+                    v->push_back(element());
                 }
                 data->convertible = storage;
             }

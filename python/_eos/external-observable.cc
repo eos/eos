@@ -130,7 +130,12 @@ namespace eos
             throw InternalError("ExternalObservableEntry encountered a factory that posesses no 'kinematic_variables' attribute");
         }
 
-        _kinematic_variables = std::vector<std::string>(stl_input_iterator<std::string>(kinematic_variables), stl_input_iterator<std::string>());
+        for (stl_input_iterator<object> k(kinematic_variables), end; k != end; ++k)
+        {
+            // a named extractor avoids a spurious -Wmaybe-uninitialized
+            extract<std::string> kinematic_variable(*k);
+            _kinematic_variables.push_back(kinematic_variable());
+        }
     }
 
     ExternalObservableEntry::~ExternalObservableEntry() = default;

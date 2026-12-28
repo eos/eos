@@ -53,9 +53,11 @@ namespace eos
 
         // resolve the names of the varied parameters into the base class' container
         object names = _python_prior.attr("varied_parameters");
-        for (stl_input_iterator<std::string> n(names), end; n != end; ++n)
+        for (stl_input_iterator<object> n(names), end; n != end; ++n)
         {
-            _varied_parameters.push_back(_parameters[*n]);
+            // a named extractor avoids a spurious -Wmaybe-uninitialized
+            extract<std::string> name(*n);
+            _varied_parameters.push_back(_parameters[name()]);
         }
     }
 
