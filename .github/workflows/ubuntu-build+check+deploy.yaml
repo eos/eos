@@ -135,6 +135,7 @@ jobs:
   ubuntu-check:
     needs: ubuntu-build
     strategy:
+      fail-fast: false
       matrix:
         cfg:
           - { os: resolute, cxx: g++, cxxflags: '-O2 -g -march=x86-64' }
@@ -160,17 +161,18 @@ jobs:
         run: |
           tar fx _src.tar
           tar fx _build.tar
+          # distcheck does not forward the compiler to its nested configure run.
+          CHECK_CXX="${{ matrix.cfg.cxx }}"
           # Record the warnings here rather than in the build job: this build includes
           # the tests, and does not use LTO, which hides the optimiser's warnings.
           # clang's SARIF output is experimental and is skipped.
-          CXX_OVERRIDE=()
           if [[ "${{ matrix.cfg.cxx }}" == g++* ]] ; then
               export SARIF_DIR="$(pwd)/_sarif"
               mkdir -p "${SARIF_DIR}"
-              CXX_OVERRIDE=(CXX="$(pwd)/_src/.github/scripts/g++-with-sarif.bash")
+              CHECK_CXX="$(pwd)/_src/.github/scripts/g++-with-sarif.bash"
           fi
           pushd _build
-          make -j4 distcheck DISTCHECK_CONFIGURE_FLAGS="--enable-python --prefix=/usr" VERBOSE=1 "${CXX_OVERRIDE[@]}"
+          make -j4 distcheck DISTCHECK_CONFIGURE_FLAGS="--enable-python --prefix=/usr" VERBOSE=1 CXX="${CHECK_CXX}"
           popd
 
       - name: Collect compiler warnings (merge SARIF)
