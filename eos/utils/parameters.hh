@@ -366,6 +366,9 @@ namespace eos
             /// Copy-constructor.
             Parameter(const Parameter & other);
 
+            /// Copy-assignment; refers to the same parameter as other, and does not modify any numeric value.
+            Parameter & operator= (const Parameter & other) = default;
+
             /// Destructor.
             ~Parameter();
 
