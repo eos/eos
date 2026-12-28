@@ -67,49 +67,9 @@ jobs:
         shell: bash
         run: |
           pushd _build
-          # For g++, emit one SARIF file per translation unit alongside
-          # each object file. Appending the flag to CXX leaves the
-          # configured CXXFLAGS/AM_CXXFLAGS (and thus the set of warnings)
-          # untouched. clang's SARIF output is experimental and is skipped.
-          DIAG=""
-          [[ "${{ matrix.cfg.cxx }}" == g++* ]] && DIAG="-fdiagnostics-format=sarif-file"
-          make -j4 all CXX="${{ matrix.cfg.cxx }} ${DIAG}"
+          make -j4 all
           popd
           tar caf _build.tar _build
-
-      - name: Collect compiler warnings (merge SARIF)
-        if: always() && startsWith(matrix.cfg.cxx, 'g++')
-        shell: bash
-        run: |
-          python3 _src/.github/scripts/collect-warnings.py \
-            --build-dir _build --src-dir _src \
-            --sarif-out eos.sarif --list-out warnings.txt
-          # Record the ref/sha the SARIF was produced for, so the companion
-          # ``workflow_run`` workflow can attribute the code-scanning results
-          # to the correct commit/PR -- including pull requests from forks,
-          # whose read-only token cannot upload SARIF from this job.
-          {
-            echo "ref=${{ github.ref }}"
-            echo "sha=${{ github.sha }}"
-          } > sarif-metadata.txt
-
-      - name: Upload warnings list as artifact
-        if: always() && startsWith(matrix.cfg.cxx, 'g++')
-        uses: actions/upload-artifact@v7
-        with:
-          name: eos-warnings-${{ matrix.cfg.os }}-${{ matrix.cfg.cxx }}-${{ github.sha }}
-          path: |
-            eos.sarif
-            warnings.txt
-            sarif-metadata.txt
-
-      - name: Fail on new compiler warnings
-        if: always() && startsWith(matrix.cfg.cxx, 'g++')
-        shell: bash
-        run: |
-          python3 _src/.github/scripts/collect-warnings.py \
-            --list-in warnings.txt \
-            --baseline _src/.github/warnings-baseline.txt
 
       - name: Upload configured source as artifact
         uses: actions/upload-artifact@v7
@@ -200,9 +160,54 @@ jobs:
         run: |
           tar fx _src.tar
           tar fx _build.tar
+          # Record the warnings here rather than in the build job: this build includes
+          # the tests, and does not use LTO, which hides the optimiser's warnings.
+          # clang's SARIF output is experimental and is skipped.
+          CXX_OVERRIDE=()
+          if [[ "${{ matrix.cfg.cxx }}" == g++* ]] ; then
+              export SARIF_DIR="$(pwd)/_sarif"
+              mkdir -p "${SARIF_DIR}"
+              CXX_OVERRIDE=(CXX="$(pwd)/_src/.github/scripts/g++-with-sarif.bash")
+          fi
           pushd _build
-          make -j4 distcheck DISTCHECK_CONFIGURE_FLAGS="--enable-python --prefix=/usr" VERBOSE=1
+          make -j4 distcheck DISTCHECK_CONFIGURE_FLAGS="--enable-python --prefix=/usr" VERBOSE=1 "${CXX_OVERRIDE[@]}"
           popd
+
+      - name: Collect compiler warnings (merge SARIF)
+        if: always() && startsWith(matrix.cfg.cxx, 'g++')
+        shell: bash
+        run: |
+          # The diagnostics refer to the unpacked source distribution.
+          DISTDIR=$(make -s -C _build --eval='print-distdir: ; @echo $(distdir)' print-distdir)
+          python3 _src/.github/scripts/collect-warnings.py \
+            --sarif-dir _sarif --src-dir "_build/${DISTDIR}" \
+            --sarif-out eos.sarif --list-out warnings.txt
+          # Record the ref/sha the SARIF was produced for, so the companion
+          # ``workflow_run`` workflow can attribute the code-scanning results
+          # to the correct commit/PR -- including pull requests from forks,
+          # whose read-only token cannot upload SARIF from this job.
+          {
+            echo "ref=${{ github.ref }}"
+            echo "sha=${{ github.sha }}"
+          } > sarif-metadata.txt
+
+      - name: Upload warnings list as artifact
+        if: always() && startsWith(matrix.cfg.cxx, 'g++')
+        uses: actions/upload-artifact@v7
+        with:
+          name: eos-warnings-${{ matrix.cfg.os }}-${{ matrix.cfg.cxx }}-${{ github.sha }}
+          path: |
+            eos.sarif
+            warnings.txt
+            sarif-metadata.txt
+
+      - name: Fail on new compiler warnings
+        if: always() && startsWith(matrix.cfg.cxx, 'g++')
+        shell: bash
+        run: |
+          python3 _src/.github/scripts/collect-warnings.py \
+            --list-in warnings.txt \
+            --baseline _src/.github/warnings-baseline.txt
 
   ubuntu-examples:
     needs: ubuntu-build
