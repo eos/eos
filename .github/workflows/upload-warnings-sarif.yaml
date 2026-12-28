@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      # The build job (which runs untrusted fork code) holds no
+      # The check job (which runs untrusted fork code) holds no
       # write-scoped token. It records the ref/sha and uploads the merged
       # SARIF as an artifact instead; this ``workflow_run`` companion runs
       # in the base-repository context with ``security-events: write`` and

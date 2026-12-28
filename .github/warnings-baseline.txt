@@ -1,4 +1,4 @@
 # Baseline of accepted g++ compiler warnings, one "path<TAB>rule<TAB>message"
-# entry per line. Regenerate from a build tree with:
+# entry per line. Regenerate from the eos-warnings-* artifact of a workflow run with:
 #   python3 .github/scripts/collect-warnings.py \
-#     --build-dir <build> --src-dir <src> --write-baseline .github/warnings-baseline.txt
+#     --list-in warnings.txt --write-baseline .github/warnings-baseline.txt
