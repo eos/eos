@@ -147,7 +147,8 @@ class DftContainerDoubleRankOneTest : public TestCase
                     container({ i }) = static_cast<double>(i);
                 }
 
-                container = std::move(container);
+                auto & self = container;
+                container   = std::move(self);
 
                 const double eps = std::numeric_limits<double>::epsilon();
                 for (std::size_t i = 0; i < 10; ++i)
@@ -325,7 +326,8 @@ class DftContainerComplexDoubleRankOneTest : public TestCase
                     container({ i }) = std::complex<double>(static_cast<double>(i), -static_cast<double>(i + 1));
                 }
 
-                container = std::move(container);
+                auto & self = container;
+                container   = std::move(self);
 
                 const double eps = std::numeric_limits<double>::epsilon();
                 for (std::size_t i = 0; i < 10; ++i)

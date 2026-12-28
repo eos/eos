@@ -219,7 +219,7 @@ class ParametersTest : public TestCase
                 // latex substitutions { "f+" -> "f_+", "f0" -> "f_0", "fT" -> "f_T" }.
 
                 // all instances of the cartesian product must be present, ...
-                for (const std::string & ff : { "f+", "f0", "fT" })
+                for (const std::string ff : { "f+", "f0", "fT" })
                 {
                     for (unsigned i = 0; i <= 4; ++i)
                     {

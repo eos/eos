@@ -247,7 +247,7 @@ class KinematicsTest : public TestCase
                 ++i;
                 TEST_CHECK(k.end() == i);
 
-                TEST_CHECK_NO_THROW(-0.5 == k["z"].evaluate());
+                TEST_CHECK(-0.5 == k["z"].evaluate());
             }
 
             // Derived variables
