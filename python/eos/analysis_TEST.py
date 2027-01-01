@@ -184,6 +184,31 @@ class ClassMethodTests(unittest.TestCase):
             )
 
 
+    def test_repeating_priors_aliases(self):
+        "A parameter must not be repeated under the name of one of its aliases."
+
+        def transform(*names):
+            n = len(names)
+            return { 'type': 'transform', 'parameters': list(names), 'shift': [0.0] * n, 'transform': np.eye(n).tolist(),
+                     'min': [0.13] * n, 'max': [0.15] * n }
+
+        def uniform(name):
+            return { 'type': 'uniform', 'parameter': name, 'min': 0.13, 'max': 0.15 }
+
+        # mass::pi^- is an alias of mass::pi^+
+        for priors in [
+            [ transform('mass::pi^-'), uniform('mass::pi^+') ],
+            [ transform('mass::pi^-'), uniform('mass::pi^-') ],
+            [ uniform('mass::pi^+'), transform('mass::pi^-') ],
+            [ transform('mass::pi^+', 'mass::pi^-') ],
+        ]:
+            with self.subTest(priors=priors), self.assertRaisesRegex(ValueError, 'is repeated'):
+                eos.Analysis(priors=priors, likelihood=[])
+
+        analysis = eos.Analysis(priors=[ transform('mass::pi^-') ], likelihood=[])
+        self.assertEqual(analysis.varied_parameter_names, ['mass::pi^+'])
+
+
     def test_repr_html_multivariate_priors(self):
         "Priors without a 'parameter' key are rendered by their constraint or parameter names."
         analysis = eos.Analysis(priors=[
