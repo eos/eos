@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2026 Danny van Dyk
+ * Copyright (c) 2010-2027 Danny van Dyk
  * Copyright (c) 2011 Christian Wacker
  * Copyright (c) 2018, 2019 Ahmet Kokulu
  * Copyright (c) 2018, 2019 Nico Gubernari
@@ -194,14 +194,10 @@ namespace eos
             }
         }
 
-        // check if 'name' matches a parameter
-        if (name.options().empty())
+        // check if 'name' matches a parameter or one of its aliases
+        if (name.options().empty() && parameters.has(name))
         {
-            auto i = std::find_if(parameters.begin(), parameters.end(), [&](const Parameter & p) { return p.name() == name.str(); });
-            if (parameters.end() != i)
-            {
-                return ObservablePtr(new ObservableStub(parameters, name));
-            }
+            return ObservablePtr(new ObservableStub(parameters, name));
         }
 
         throw UnknownObservableError("Expression '" + name.full() + "' is neither a known Observable nor a Parameter");
