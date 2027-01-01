@@ -437,6 +437,47 @@ class ClassMethodTests(unittest.TestCase):
                 self.assertIn('pyhf::correlated_bkg_uncertainty', analysis.varied_parameter_names)
 
 
+    def test_pyhf_likelihoods_with_two_workspaces(self):
+        "Each pyhf likelihood uses its own workspace, and a constraint prior may cover the parameters of any of them."
+
+        workspace = json.loads((Path(__file__).resolve().parent / 'analysis_TEST.d' / 'workspace.json').read_text())
+        constraint = {
+            'type': 'MultivariateGaussian(Covariance)', 'observables': ['test-pyhf::mu1', 'test-pyhf::mu2'],
+            'kinematics': [{}, {}], 'options': [{}, {}], 'means': [1.0, 1.0], 'covariance': [[1.0, 0.0], [0.0, 1.0]],
+        }
+        eos.Constraints().insert('test-pyhf::mu1+mu2@TEST:2027A', yaml.safe_dump(constraint))
+
+        with tempfile.TemporaryDirectory() as d:
+            likelihoods = []
+            for i in (1, 2):
+                # the workspaces differ only by their observations
+                workspace['observations'][0]['data'] = [60.0 * i, 80.0 * i]
+                f = Path(d) / f'workspace{i}.json'
+                f.write_text(json.dumps(workspace))
+                likelihoods.append({ 'name': f'L{i}', 'pyhf': { 'file': str(f), 'parameter_map': { 'mu': f'test-pyhf::mu{i}' } } })
+
+            orders = [['L1'], ['L2'], ['L1', 'L2'], ['L2', 'L1']]
+            f = Path(d) / 'analysis.yaml'
+            f.write_text(yaml.safe_dump({
+                'priors': [ { 'name': 'MU', 'descriptions': [ { 'type': 'constraint', 'constraint': 'test-pyhf::mu1+mu2@TEST:2027A' } ] },
+                            { 'name': 'NONE', 'descriptions': [] } ],
+                'likelihoods': likelihoods,
+                'posteriors': [ { 'name': '-'.join(o), 'prior': ['MU' if len(o) == 2 else 'NONE'], 'likelihood': o } for o in orders ],
+            }))
+            af = eos.AnalysisFile(str(f))
+            values = {}
+            for order in orders:
+                analysis = af.analysis('-'.join(order))
+                names = analysis.varied_parameter_names
+                self.assertEqual(len(names), len(set(names)))
+                self.assertIn('pyhf::correlated_bkg_uncertainty', names)
+                values['-'.join(order)] = analysis._log_likelihood.evaluate()
+
+        self.assertNotAlmostEqual(values['L1'], values['L2'])
+        self.assertAlmostEqual(values['L1-L2'], values['L1'] + values['L2'])
+        self.assertAlmostEqual(values['L2-L1'], values['L1'] + values['L2'])
+
+
     def _gaussian_prior_and_likelihood(self):
         # Gaussian prior N(4.18, 0.02) and Gaussian likelihood N(4.20, 0.02); the posterior is N(4.19, 0.02 / sqrt(2))
         analysis = eos.Analysis(

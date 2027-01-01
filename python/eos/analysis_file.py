@@ -240,6 +240,7 @@ class AnalysisFile:
         manual_constraints = []
         external_likelihood = []
         signal_pdfs = []
+        pyhf_priors = []
         for lh in posterior.likelihood:
             likelihood.extend(self._likelihoods[lh].constraints)
             manual_constraints.extend(self._likelihoods[lh].manual_constraints)
@@ -250,40 +251,39 @@ class AnalysisFile:
                 parameter_map = self._likelihoods[lh].pyhf.parameter_map
                 cache = eos.ObservableCache(parameters)
 
-                # extend prior
-                pyhf_priors = eos.PyhfLogLikelihood.factory(cache, workspace, parameter_map).priors()
-                existing_priors = []
-                for p in prior:
-                    if p.type == 'constraint':
-                        constraint_name = eos.QualifiedName(p.constraint)
-                        log_prior = eos.Constraints()[constraint_name].make_prior(parameters, constraint_name.options_part())
-                        existing_priors.extend(vp.name() for vp in log_prior.varied_parameters())
-                    elif p.type == 'transform':
-                        existing_priors.extend(p.parameters)
-                    else:
-                        existing_priors.append(p.parameter)
-                # only add missing pyhf priors; compare canonical names, since either side may use an alias
-                def canonical(name):
-                    return parameters[name].name() if parameters.has(name) else name
-                existing_priors = { canonical(name) for name in existing_priors }
-                for pyhf_prior in pyhf_priors:
-                    if canonical(pyhf_prior['parameter']) not in existing_priors:
-                        eos.info(f'pyhf workspace parameter {pyhf_prior["parameter"]} added to prior; manually specify this prior to overwrite settings')
-                        prior.append(PriorDescription.from_dict(**pyhf_prior))
+                # constructing the likelihood also declares the parameters of its workspace
+                pyhf_priors.extend(eos.PyhfLogLikelihood.factory(cache, workspace, parameter_map).priors())
 
-                # create likelihood block
-                llh_block = eos.LogLikelihoodBlock.External(
-                                cache,
-                                lambda cache: eos.PyhfLogLikelihood.factory(cache, workspace, parameter_map)
-                                )
-
-                external_likelihood.extend([llh_block])
+                # bind the loop variables now, since the factory is called again after this loop
+                external_likelihood.append(eos.LogLikelihoodBlock.External(
+                    cache,
+                    lambda cache, workspace=workspace, parameter_map=parameter_map: eos.PyhfLogLikelihood.factory(cache, workspace, parameter_map)
+                ))
 
             # create an unbinned likelihood
             if self._likelihoods[lh].type == 'unbinned':
                 block, qualified_name, options = self._unbinned_likelihood_block(self._likelihoods[lh], posterior, global_options, parameters, context)
                 external_likelihood.append(block)
                 signal_pdfs.append((self._likelihoods[lh].pdf, qualified_name, options))
+
+        # only add missing pyhf priors, once the parameters of all workspaces are declared
+        if pyhf_priors:
+            covered = set()
+            for p in prior:
+                if p.type == 'constraint':
+                    constraint_name = eos.QualifiedName(p.constraint)
+                    log_prior = eos.Constraints()[constraint_name].make_prior(parameters, constraint_name.options_part())
+                    covered.update(vp.name() for vp in log_prior.varied_parameters())
+                else:
+                    names = p.parameters if p.type == 'transform' else [p.parameter]
+                    # compare canonical names, since either side may use an alias
+                    covered.update(parameters[name].name() for name in names)
+            for pyhf_prior in pyhf_priors:
+                name = parameters[pyhf_prior['parameter']].name()
+                if name not in covered:
+                    eos.info(f'pyhf workspace parameter {pyhf_prior["parameter"]} added to prior; manually specify this prior to overwrite settings')
+                    prior.append(PriorDescription.from_dict(**pyhf_prior))
+                    covered.add(name)
 
         fixed_parameters = posterior.fixed_parameters
 
