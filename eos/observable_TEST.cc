@@ -1,6 +1,6 @@
 /*
  * Copyright (c) 2021      Méril Reboud
- * Copyright (c) 2021-2026 Danny van Dyk
+ * Copyright (c) 2021-2027 Danny van Dyk
  * Copyright (c) 2024      Lorenz Gärtner
  *
  * This file is part of the EOS project. EOS is free software;
@@ -65,6 +65,16 @@ class ObservableTest : public TestCase
 
                 auto observable = Observable::make("mass::ratio", p, k, o);
                 TEST_CHECK_NEARLY_EQUAL(observable->evaluate(), 0.059464662, 10e-5);
+            }
+
+            /* Test using a parameter and its alias as observables */
+            {
+                Parameters p    = Parameters::Defaults();
+                p["mass::pi^+"] = 0.14;
+
+                TEST_CHECK_NEARLY_EQUAL(Observable::make("mass::pi^+", p, Kinematics(), Options())->evaluate(), 0.14, 1.0e-10);
+                TEST_CHECK_NEARLY_EQUAL(Observable::make("mass::pi^-", p, Kinematics(), Options())->evaluate(), 0.14, 1.0e-10);
+                TEST_CHECK_THROWS(UnknownObservableError, Observable::make("mass::unknown", p, Kinematics(), Options()));
             }
 
             /* Test insertion and evaluation of a cacheable observable */
