@@ -1,7 +1,7 @@
 #!/usr/bin/python
 # vim: set sw=4 sts=4 et tw=120 :
 
-# Copyright (c) 2018-2026 Danny van Dyk
+# Copyright (c) 2018-2027 Danny van Dyk
 # Copyright (c) 2024 Carolina Bolognani
 # Copyright (c) 2023 Lorenz Gärtner
 #
@@ -208,11 +208,11 @@ class Analysis:
             elif 'parameters' in prior:
                 prior_type = prior['type']
                 parameters = prior['parameters']
-                for p in parameters:
-                    if p in self.varied_parameter_names:
-                        raise ValueError(f'Parameter \'{p}\' is repeated in a multivariate prior.')
-                    self.varied_parameters.append(self.parameters[p])
-                    self.varied_parameter_names.append(p)
+                for p in (self.parameters[name] for name in parameters):
+                    if p.name() in self.varied_parameter_names:
+                        raise ValueError(f'Parameter \'{p.name()}\' is repeated in a multivariate prior.')
+                    self.varied_parameters.append(p)
+                    self.varied_parameter_names.append(p.name())
 
                 if prior_type=='transform':
                     minv = list[float](prior['min'])
