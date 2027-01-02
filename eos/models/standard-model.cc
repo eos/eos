@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  * Copyright (c) 2018 Ahmet Kokulu
  * Copyright (c) 2018, 2021 Christoph Bobeth
  * Copyright (c) 2022 Philip Lüghausen
@@ -188,54 +188,69 @@ namespace eos
     double
     SMComponent<components::QCD>::alpha_s(const double & mu) const
     {
-        double alpha_s_0 = _alpha_s_Z__qcd, mu_0 = _m_Z__qcd;
-
-        if (mu >= _m_Z__qcd)
+        if (mu >= _mu_t__qcd)
         {
-            if (mu < _mu_t__qcd)
-            {
-                return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_5);
-            }
-
-            alpha_s_0 = QCD::alpha_s(_mu_t__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5);
-            mu_0      = _mu_t__qcd;
-
-            return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_6);
+            return this->alpha_s(mu, 6);
         }
 
         if (mu >= _mu_b__qcd)
         {
-            return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_5);
+            return this->alpha_s(mu, 5);
         }
-
-        alpha_s_0 = QCD::alpha_s(_mu_b__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5);
-        mu_0      = _mu_b__qcd;
 
         if (mu >= _mu_c__qcd)
         {
-            return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_4);
+            return this->alpha_s(mu, 4);
         }
 
-        alpha_s_0 = QCD::alpha_s(_mu_c__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_4);
-        mu_0      = _mu_c__qcd;
+        return this->alpha_s(mu, 3);
+    }
 
-        if (mu >= _lambda_qcd__qcd)
+    double
+    SMComponent<components::QCD>::alpha_s(const double & mu, const unsigned & n_f) const
+    {
+        if (mu < _lambda_qcd__qcd)
         {
-            return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_3);
+            throw InternalError("SMComponent<components::QCD>::alpha_s: Cannot run alpha_s to mu < lambda_qcd");
         }
 
-        throw InternalError("SMComponent<components::QCD>::alpha_s: Cannot run alpha_s to mu < lambda_qcd");
+        const double alpha_s_0 = _alpha_s_Z__qcd, mu_0 = _m_Z__qcd;
+
+        switch (n_f)
+        {
+            case 6:
+                {
+                    const double alpha_s_t = QCD::alpha_s_recouple_os(QCD::alpha_s(_mu_t__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5), _mu_t__qcd, _m_t_pole__qcd, 5.0);
+                    return QCD::alpha_s(mu, alpha_s_t, _mu_t__qcd, QCD::beta_function_nf_6);
+                }
+
+            case 5: return QCD::alpha_s(mu, alpha_s_0, mu_0, QCD::beta_function_nf_5);
+
+            case 4:
+            case 3:
+                {
+                    const double alpha_s_b = QCD::alpha_s_decouple_si(QCD::alpha_s(_mu_b__qcd, alpha_s_0, mu_0, QCD::beta_function_nf_5), _mu_b__qcd, _m_b_MSbar__qcd, 4.0);
+                    if (4 == n_f)
+                    {
+                        return QCD::alpha_s(mu, alpha_s_b, _mu_b__qcd, QCD::beta_function_nf_4);
+                    }
+
+                    const double alpha_s_c = QCD::alpha_s_decouple_si(QCD::alpha_s(_mu_c__qcd, alpha_s_b, _mu_b__qcd, QCD::beta_function_nf_4), _mu_c__qcd, _m_c_MSbar__qcd, 3.0);
+                    return QCD::alpha_s(mu, alpha_s_c, _mu_c__qcd, QCD::beta_function_nf_3);
+                }
+
+            default: throw InternalError("SMComponent<components::QCD>::alpha_s: n_f = " + stringify(n_f) + " is not supported");
+        }
     }
 
     double
     SMComponent<components::QCD>::m_t_msbar(const double & mu) const
     {
-        double alpha_s_m_t_pole   = this->alpha_s(_m_t_pole__qcd);
-        double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__qcd, alpha_s_m_t_pole, 5.0);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__qcd, this->alpha_s(_m_t_pole__qcd, 6), 5.0);
 
         if ((_mu_b__qcd <= mu) && (mu < _mu_t__qcd))
         {
-            return QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, this->alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+            return QCD::m_q_msbar(m_t_msbar_m_t_pole, this->alpha_s(_m_t_pole__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
         }
 
         throw InternalError("SMComponent<components::QCD>::m_t_msbar: Running of m_t_MSbar to mu >= mu_t or to mu < m_b not yet implemented");
@@ -251,22 +266,31 @@ namespace eos
     SMComponent<components::QCD>::m_b_kin(const double & mu_kin) const
     {
         double m_b_MSbar  = _m_b_MSbar__qcd();
-        double alpha_mu_0 = alpha_s(m_b_MSbar);
+        double alpha_mu_0 = alpha_s(m_b_MSbar, 5);
 
         return QCD::m_q_kin(m_b_MSbar, alpha_mu_0, mu_kin, QCD::beta_function_nf_5);
     }
 
     double
+    SMComponent<components::QCD>::m_b_kin_with_charm(const double & mu_kin) const
+    {
+        static const double mu_c = 3.0;
+
+        const double m_b_MSbar = _m_b_MSbar__qcd();
+
+        return QCD::m_b_kin_with_charm(m_b_MSbar, this->alpha_s(m_b_MSbar, 4), m_b_MSbar, this->m_c_msbar(mu_c), mu_c, mu_kin);
+    }
+
+    double
     SMComponent<components::QCD>::m_b_msbar(const double & mu) const
     {
-        double m_b_MSbar  = _m_b_MSbar__qcd();
-        double alpha_mu_0 = alpha_s(m_b_MSbar);
+        const double m_b_MSbar = _m_b_MSbar__qcd();
 
         if (mu > m_b_MSbar)
         {
             if (mu < _mu_t__qcd)
             {
-                return QCD::m_q_msbar(m_b_MSbar, alpha_mu_0, alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+                return QCD::m_q_msbar(m_b_MSbar, this->alpha_s(m_b_MSbar, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_b_msbar: Running of m_b_MSbar to mu > mu_t not yet implemented");
@@ -275,7 +299,7 @@ namespace eos
         {
             if (mu >= _mu_c__qcd)
             {
-                return QCD::m_q_msbar(m_b_MSbar, alpha_mu_0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_b_MSbar, this->alpha_s(m_b_MSbar, 4), this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_b_msbar: Running of m_b_MSbar to mu < mu_c not yet implemented");
@@ -285,46 +309,10 @@ namespace eos
     double
     SMComponent<components::QCD>::m_b_pole(unsigned int loop_order) const
     {
-        // The true (central) pole mass of the bottom is very close to the values
-        // that can be calculated by the following quadratic polynomial.
-        // This holds vor 4.13 <= m_b_MSbar <= 4.37, which corresponds to the values from [PDG:2010A].
-        using Coefficients                         = std::array<double, 4>;
-        static const std::array<Coefficients, 4> c = {
-            {
-             // m0,                a,                 b,                   c
-                { 0.0, 0.0, 1.0, 0.0 },                                                              // trivial order
-                { 3.8870091768922093, 4.156247812901621, 1.2735213574282815, -0.25935468202619605 }, // loop order 1
-                { 3.962932009714688, 4.38323050264802, 1.2544893957664187, -0.26527600396378315 },   // loop order 2
-                { 4.19, 4.7266, 1.14485, -0.168099 }                                                 // loop order 3
-            }
-        };
-        if (loop_order > c.size() - 1)
-        {
-            throw InternalError("SMComponent<components::QCD>::m_b_pole: maximum loop order (" + stringify(c.size() - 1) + ") exceeded (" + stringify(loop_order) + ")");
-        }
-        double m_b_MSbar = _m_b_MSbar__qcd();
+        const double m_b_MSbar = _m_b_MSbar__qcd();
 
-        // Initial guess
-        //                a                               m0                  b                                          m0                  c
-        double m_b_pole = c[loop_order][1] + (m_b_MSbar - c[loop_order][0]) * c[loop_order][2] + power_of<2>(m_b_MSbar - c[loop_order][0]) * c[loop_order][3];
-
-        // Iterative fixed-point procedure
-        for (int i = 0; i < 10; ++i)
-        {
-            m_b_MSbar   = m_b_msbar(m_b_pole);
-            // Neglect the dependence of alpha_s on the loop order
-            double next = QCD::m_q_pole(m_b_MSbar, alpha_s(m_b_pole), 5.0, loop_order);
-
-            double delta = (m_b_pole - next) / m_b_pole;
-            m_b_pole     = next;
-
-            if (std::abs(delta) < 1e-3)
-            {
-                return m_b_pole;
-            }
-        }
-
-        throw InternalError("SMComponent<components::QCD>::m_b_pole: fixed-point procedure did not converge");
+        // cf. [CERN:2003A], with n_l = 4 light flavors
+        return QCD::m_q_pole(m_b_MSbar, this->alpha_s(m_b_MSbar, 4), 4.0, loop_order);
     }
 
     double
@@ -332,7 +320,7 @@ namespace eos
     {
         double m_b_MSbar = _m_b_MSbar__qcd();
 
-        return QCD::m_q_ps(m_b_MSbar, alpha_s(m_b_MSbar), mu_f, 5.0, QCD::beta_function_nf_5);
+        return QCD::m_q_ps(m_b_MSbar, alpha_s(m_b_MSbar, 4), mu_f, 4.0, QCD::beta_function_nf_4);
     }
 
     /* Charm */
@@ -340,7 +328,7 @@ namespace eos
     SMComponent<components::QCD>::m_c_kin(const double & mu_kin) const
     {
         double m_c_MSbar  = _m_c_MSbar__qcd();
-        double alpha_mu_0 = alpha_s(m_c_MSbar);
+        double alpha_mu_0 = alpha_s(m_c_MSbar, 4);
 
         return QCD::m_q_kin(m_c_MSbar, alpha_mu_0, mu_kin, QCD::beta_function_nf_4);
     }
@@ -348,23 +336,21 @@ namespace eos
     double
     SMComponent<components::QCD>::m_c_msbar(const double & mu) const
     {
-        double m_c_0       = _m_c_MSbar__qcd();
-        double alpha_s_mu0 = alpha_s(m_c_0);
+        double       m_c_0       = _m_c_MSbar__qcd();
+        const double alpha_s_mu0 = this->alpha_s(m_c_0, 4);
 
         if (mu >= _mu_c__qcd)
         {
             if (mu <= _mu_b__qcd)
             {
-                return QCD::m_q_msbar(m_c_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_c_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_b = alpha_s(_mu_b__qcd);
-            m_c_0            = QCD::m_q_msbar(m_c_0, alpha_s_mu0, alpha_s_b, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_b;
+            m_c_0 = QCD::m_q_msbar(m_c_0, alpha_s_mu0, this->alpha_s(_mu_b__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu <= _mu_t__qcd)
             {
-                return QCD::m_q_msbar(m_c_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+                return QCD::m_q_msbar(m_c_0, this->alpha_s(_mu_b__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_c_msbar: Running of m_c_MSbar to mu > mu_t not yet implemented");
@@ -378,51 +364,30 @@ namespace eos
     double
     SMComponent<components::QCD>::m_c_pole() const
     {
-        // The true (central) pole mass of the charm is very close to the values
-        // that can be calculated by the following quadratic polynomial.
-        // This holds vor 1.16 <= m_c_MSbar <= 1.34, which corresponds to the values from [PDG:2010A].
-        static const double m0 = 1.27, a = 1.59564, b = 1.13191, c = -0.737165;
+        const double m_c_MSbar = _m_c_MSbar__qcd();
 
-        double m_c_MSbar = _m_c_MSbar__qcd();
-        double m_c_pole  = a + (m_c_MSbar - m0) * b + power_of<2>(m_c_MSbar - m0) * c;
-
-        for (int i = 0; i < 10; ++i)
-        {
-            m_c_MSbar   = m_c_msbar(m_c_pole);
-            double next = QCD::m_q_pole(m_c_MSbar, alpha_s(m_c_pole), 4.0);
-
-            double delta = (m_c_pole - next) / m_c_pole;
-            m_c_pole     = next;
-
-            if (std::abs(delta) < 1e-3)
-            {
-                break;
-            }
-        }
-
-        return m_c_pole;
+        // cf. [CERN:2003A], with n_l = 3 light flavors
+        return QCD::m_q_pole(m_c_MSbar, this->alpha_s(m_c_MSbar, 3), 3.0);
     }
 
     double
     SMComponent<components::QCD>::m_s_msbar(const double & mu) const
     {
-        double m_s_0       = _m_s_MSbar__qcd();
-        double alpha_s_mu0 = alpha_s(2.0);
+        double       m_s_0       = _m_s_MSbar__qcd();
+        const double alpha_s_mu0 = this->alpha_s(2.0, 4);
 
         if (mu >= 2.0)
         {
             if (mu <= _mu_b__qcd)
             {
-                return QCD::m_q_msbar(m_s_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_s_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_b = alpha_s(_mu_b__qcd);
-            m_s_0            = QCD::m_q_msbar(m_s_0, alpha_s_mu0, alpha_s_b, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_b;
+            m_s_0 = QCD::m_q_msbar(m_s_0, alpha_s_mu0, this->alpha_s(_mu_b__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu <= _mu_t__qcd)
             {
-                return QCD::m_q_msbar(m_s_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+                return QCD::m_q_msbar(m_s_0, this->alpha_s(_mu_b__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_s_msbar: Running of m_s_MSbar to mu > mu_t not yet implemented");
@@ -431,15 +396,14 @@ namespace eos
         {
             if (mu >= _mu_c__qcd)
             {
-                return QCD::m_q_msbar(m_s_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_s_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_c = alpha_s(_mu_c__qcd);
-            double m_s_c     = QCD::m_q_msbar(m_s_0, alpha_s_mu0, alpha_s_c, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+            const double m_s_c = QCD::m_q_msbar(m_s_0, alpha_s_mu0, this->alpha_s(_mu_c__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu >= 0.5)
             {
-                return QCD::m_q_msbar(m_s_c, alpha_s_c, alpha_s(mu), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
+                return QCD::m_q_msbar(m_s_c, this->alpha_s(_mu_c__qcd, 3), this->alpha_s(mu, 3), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_s_msbar: Running of m_s_MSbar to mu < 0.5 GeV not yet implemented");
@@ -449,23 +413,21 @@ namespace eos
     double
     SMComponent<components::QCD>::m_ud_msbar(const double & mu) const
     {
-        double m_ud_0      = _m_u_MSbar__qcd() + _m_d_MSbar__qcd();
-        double alpha_s_mu0 = alpha_s(2.0);
+        double       m_ud_0      = _m_u_MSbar__qcd() + _m_d_MSbar__qcd();
+        const double alpha_s_mu0 = this->alpha_s(2.0, 4);
 
         if (mu >= 2.0)
         {
             if (mu <= _mu_b__qcd)
             {
-                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_b = alpha_s(_mu_b__qcd);
-            m_ud_0           = QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s_b, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_b;
+            m_ud_0 = QCD::m_q_msbar(m_ud_0, alpha_s_mu0, this->alpha_s(_mu_b__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu <= _mu_t__qcd)
             {
-                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+                return QCD::m_q_msbar(m_ud_0, this->alpha_s(_mu_b__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_ud_msbar: Running of m_ud_MSbar to mu > mu_t not yet implemented");
@@ -474,16 +436,14 @@ namespace eos
         {
             if (mu >= _mu_c__qcd)
             {
-                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_c = alpha_s(_mu_c__qcd);
-            m_ud_0           = QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s_c, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_c;
+            const double m_ud_c = QCD::m_q_msbar(m_ud_0, alpha_s_mu0, this->alpha_s(_mu_c__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu >= 1.0)
             {
-                return QCD::m_q_msbar(m_ud_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
+                return QCD::m_q_msbar(m_ud_c, this->alpha_s(_mu_c__qcd, 3), this->alpha_s(mu, 3), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_ud_msbar: Running of m_ud_MSbar to mu < 1.0 GeV not yet implemented");
@@ -493,23 +453,21 @@ namespace eos
     double
     SMComponent<components::QCD>::m_u_msbar(const double & mu) const
     {
-        double m_u_0       = _m_u_MSbar__qcd();
-        double alpha_s_mu0 = alpha_s(2.0);
+        double       m_u_0       = _m_u_MSbar__qcd();
+        const double alpha_s_mu0 = this->alpha_s(2.0, 4);
 
         if (mu >= 2.0)
         {
             if (mu <= _mu_b__qcd)
             {
-                return QCD::m_q_msbar(m_u_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_u_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_b = alpha_s(_mu_b__qcd);
-            m_u_0            = QCD::m_q_msbar(m_u_0, alpha_s_mu0, alpha_s_b, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_b;
+            m_u_0 = QCD::m_q_msbar(m_u_0, alpha_s_mu0, this->alpha_s(_mu_b__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu <= _mu_t__qcd)
             {
-                return QCD::m_q_msbar(m_u_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+                return QCD::m_q_msbar(m_u_0, this->alpha_s(_mu_b__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_u_msbar: Running of m_u_MSbar to mu > mu_t not yet implemented");
@@ -518,16 +476,14 @@ namespace eos
         {
             if (mu >= _mu_c__qcd)
             {
-                return QCD::m_q_msbar(m_u_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_u_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_c = alpha_s(_mu_c__qcd);
-            m_u_0            = QCD::m_q_msbar(m_u_0, alpha_s_mu0, alpha_s_c, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_c;
+            const double m_u_c = QCD::m_q_msbar(m_u_0, alpha_s_mu0, this->alpha_s(_mu_c__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu >= 1.0)
             {
-                return QCD::m_q_msbar(m_u_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
+                return QCD::m_q_msbar(m_u_c, this->alpha_s(_mu_c__qcd, 3), this->alpha_s(mu, 3), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_u_msbar: Running of m_u_MSbar to mu < 1.0 GeV not yet implemented");
@@ -537,23 +493,21 @@ namespace eos
     double
     SMComponent<components::QCD>::m_d_msbar(const double & mu) const
     {
-        double m_d_0       = _m_d_MSbar__qcd();
-        double alpha_s_mu0 = alpha_s(2.0);
+        double       m_d_0       = _m_d_MSbar__qcd();
+        const double alpha_s_mu0 = this->alpha_s(2.0, 4);
 
         if (mu >= 2.0)
         {
             if (mu <= _mu_b__qcd)
             {
-                return QCD::m_q_msbar(m_d_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_d_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_b = alpha_s(_mu_b__qcd);
-            m_d_0            = QCD::m_q_msbar(m_d_0, alpha_s_mu0, alpha_s_b, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_b;
+            m_d_0 = QCD::m_q_msbar(m_d_0, alpha_s_mu0, this->alpha_s(_mu_b__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu <= _mu_t__qcd)
             {
-                return QCD::m_q_msbar(m_d_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+                return QCD::m_q_msbar(m_d_0, this->alpha_s(_mu_b__qcd, 5), this->alpha_s(mu, 5), QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_d_msbar: Running of m_d_MSbar to mu > mu_t not yet implemented");
@@ -562,16 +516,14 @@ namespace eos
         {
             if (mu >= _mu_c__qcd)
             {
-                return QCD::m_q_msbar(m_d_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
+                return QCD::m_q_msbar(m_d_0, alpha_s_mu0, this->alpha_s(mu, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
             }
 
-            double alpha_s_c = alpha_s(_mu_c__qcd);
-            m_d_0            = QCD::m_q_msbar(m_d_0, alpha_s_mu0, alpha_s_c, QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
-            alpha_s_mu0      = alpha_s_c;
+            const double m_d_c = QCD::m_q_msbar(m_d_0, alpha_s_mu0, this->alpha_s(_mu_c__qcd, 4), QCD::beta_function_nf_4, QCD::gamma_m_nf_4);
 
             if (mu >= 1.0)
             {
-                return QCD::m_q_msbar(m_d_0, alpha_s_mu0, alpha_s(mu), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
+                return QCD::m_q_msbar(m_d_c, this->alpha_s(_mu_c__qcd, 3), this->alpha_s(mu, 3), QCD::beta_function_nf_3, QCD::gamma_m_nf_3);
             }
 
             throw InternalError("SMComponent<components::QCD>::m_d_msbar: Running of m_d_MSbar to mu < 1.0 GeV not yet implemented");
@@ -705,22 +657,14 @@ namespace eos
 
         const double alpha_s_mu_0 = QCD::alpha_s(_mu_0__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
 
-        double alpha_s_m_t_pole = 0.0;
-        if (_mu_t__sbnunu <= _m_t_pole__sbnunu)
-        {
-            alpha_s_m_t_pole = QCD::alpha_s(_mu_t__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__sbnunu, alpha_s_m_t_pole, _mu_t__sbnunu, beta6);
-        }
-        else
-        {
-            Log::instance()->message("sm_component<sbnunu>.wc", ll_error) << "mu_t > m_t_pole!";
-
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
-        }
+        // 6 active flavors in the pole-to-MSbar conversion, 5 active flavors in the running
+        const double alpha_s_mu_t       = QCD::alpha_s(_mu_t__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
+        const double alpha_s_6_m_t_pole = QCD::alpha_s(_m_t_pole__sbnunu, QCD::alpha_s_recouple_os(alpha_s_mu_t, _mu_t__sbnunu, _m_t_pole__sbnunu, nf), _mu_t__sbnunu, beta6);
+        const double alpha_s_5_m_t_pole = QCD::alpha_s(_m_t_pole__sbnunu, _alpha_s_Z__sbnunu, _m_Z__sbnunu, beta5);
 
         // calculate m_t at the matching scale in the MSbar scheme
-        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__sbnunu, alpha_s_m_t_pole, nf);
-        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__sbnunu, alpha_s_6_m_t_pole, nf);
+        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
         const double x_t                = power_of<2>(m_t_mu_0 / _m_W__sbnunu);
         const double x_t2 = power_of<2>(x_t), x_t3 = power_of<3>(x_t), x_t4 = power_of<4>(x_t);
 
@@ -941,7 +885,6 @@ namespace eos
         _G_Fermi__deltabs2(p["WET::G_Fermi"], u),
         _alpha_s_Z__deltabs2(p["QCD::alpha_s(MZ)"], u),
         _mu_t__deltabs2(p["QCD::mu_t"], u),
-        _mu_b__deltabs2(p["QCD::mu_b"], u),
         _mu_c__deltabs2(p["QCD::mu_c"], u),
         _sw2__deltabs2(p["GSW::sin^2(theta)"], u),
         _m_t_pole__deltabs2(p["mass::t(pole)"], u),
@@ -967,40 +910,22 @@ namespace eos
 
         // only evolve the wilson coefficients for 5 active flavors
         static const double nf    = 5.0;
-        static const auto & beta4 = QCD::beta_function_nf_4;
         static const auto & beta5 = QCD::beta_function_nf_5;
         static const auto & beta6 = QCD::beta_function_nf_6;
 
         // calculate all alpha_s values
         const double alpha_s_mu_0 = QCD::alpha_s(_mu_0__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
+        const double alpha_s      = QCD::alpha_s(_mu__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
 
-        double alpha_s = 0.0;
-        if (_mu__deltabs2 < _mu_b__deltabs2)
-        {
-            alpha_s = QCD::alpha_s(_mu_b__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
-            alpha_s = QCD::alpha_s(_mu__deltabs2, alpha_s, _mu_b__deltabs2, beta4);
-        }
-        else
-        {
-            alpha_s = QCD::alpha_s(_mu__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
-        }
-
-        double alpha_s_m_t_pole = 0.0;
-        if (_mu_t__deltabs2 <= _m_t_pole__deltabs2)
-        {
-            alpha_s_m_t_pole = QCD::alpha_s(_mu_t__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs2, alpha_s_m_t_pole, _mu_t__deltabs2, beta6);
-        }
-        else
-        {
-            Log::instance()->message("sm_component<deltabs2>.wc", ll_error) << "mu_t > m_t_pole!";
-
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
-        }
+        // 6 active flavors in the pole-to-MSbar conversion, 5 active flavors in the running
+        const double alpha_s_mu_t = QCD::alpha_s(_mu_t__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
+        const double alpha_s_6_m_t_pole =
+                QCD::alpha_s(_m_t_pole__deltabs2, QCD::alpha_s_recouple_os(alpha_s_mu_t, _mu_t__deltabs2, _m_t_pole__deltabs2, nf), _mu_t__deltabs2, beta6);
+        const double alpha_s_5_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs2, _alpha_s_Z__deltabs2, _m_Z__deltabs2, beta5);
 
         // calculate m_t at the matching scale in the MSbar scheme
-        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__deltabs2, alpha_s_m_t_pole, nf);
-        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__deltabs2, alpha_s_6_m_t_pole, nf);
+        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
 
         // calculate dependent inputs
         const double log_t = std::log(_mu_0__deltabs2 / _m_W__deltabs2);
@@ -1062,7 +987,6 @@ namespace eos
     SMComponent<components::WET::UC>::SMComponent(const Parameters & p, ParameterUser & u) :
         _alpha_s_Z__uc(p["QCD::alpha_s(MZ)"], u),
         _mu_t__uc(p["QCD::mu_t"], u),
-        _mu_b__uc(p["QCD::mu_b"], u),
         _mu_c__uc(p["QCD::mu_c"], u),
         _sw2__uc(p["GSW::sin^2(theta)"], u),
         _m_t_pole__uc(p["mass::t(pole)"], u),
@@ -1164,9 +1088,12 @@ namespace eos
 
         // next-to-next-to-leading order in alpha_s
         // calculate m_t at the matching scales in the MSbar scheme
-        const double alpha_s_m_t_pole   = QCD::alpha_s(_m_t_pole__uc, _alpha_s_Z__uc, _m_Z__uc, beta5);
-        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__uc, alpha_s_m_t_pole, 5.0);
-        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
+        // 6 active flavors in the pole-to-MSbar conversion, 5 active flavors in the running
+        const double alpha_s_mu_t       = QCD::alpha_s(_mu_t__uc, _alpha_s_Z__uc, _m_Z__uc, beta5);
+        const double alpha_s_6_m_t_pole = QCD::alpha_s(_m_t_pole__uc, QCD::alpha_s_recouple_os(alpha_s_mu_t, _mu_t__uc, _m_t_pole__uc, 5.0), _mu_t__uc, QCD::beta_function_nf_6);
+        const double alpha_s_5_m_t_pole = QCD::alpha_s(_m_t_pole__uc, _alpha_s_Z__uc, _m_Z__uc, beta5);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__uc, alpha_s_6_m_t_pole, 5.0);
+        const double m_t_mu_0           = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0, beta5, QCD::gamma_m_nf_5);
         const double x                  = m_t_mu_0 * m_t_mu_0 / (_m_W__uc * _m_W__uc);
         const double T = -(16.0 * x + 8.0) * std::sqrt(4.0 * x - 1.0) * gsl_sf_clausen(2.0 * std::asin(1.0 / (2.0 * std::sqrt(x)))) + (16.0 * x + 20.0 / 3.0) * std::log(x)
                          + 32.0 * x + 112.0 / 9.0;
@@ -1177,8 +1104,8 @@ namespace eos
         if (_mu__uc <= _mu_0b__uc)
         {
             const double alpha_s_mu_b  = QCD::alpha_s(_mu_0b__uc, _alpha_s_Z__uc, _m_Z__uc, beta5);
-            const double alpha_s_mu_b4 = QCD::alpha_s(_mu_0b__uc, alpha_s_mu_b, _mu_0b__uc, beta4);
-            const double alpha_s_mu    = QCD::alpha_s(_mu__uc, alpha_s_mu_b, _mu_0b__uc, beta4);
+            const double alpha_s_mu_b4 = QCD::alpha_s_decouple_si(alpha_s_mu_b, _mu_0b__uc, _m_b_MSbar__uc, 4.0);
+            const double alpha_s_mu    = QCD::alpha_s(_mu__uc, alpha_s_mu_b4, _mu_0b__uc, beta4);
             wc._alpha_s                = alpha_s_mu;
             const double as            = alpha_s_mu / (4.0 * M_PI);
 
@@ -1247,7 +1174,6 @@ namespace eos
     SMComponent<components::DeltaBS1>::SMComponent(const Parameters & p, ParameterUser & u) :
         _alpha_s_Z__deltabs1(p["QCD::alpha_s(MZ)"], u),
         _mu_t__deltabs1(p["QCD::mu_t"], u),
-        _mu_b__deltabs1(p["QCD::mu_b"], u),
         _mu_c__deltabs1(p["QCD::mu_c"], u),
         _sw2__deltabs1(p["GSW::sin^2(theta)"], u),
         _m_t_pole__deltabs1(p["mass::t(pole)"], u),
@@ -1385,34 +1311,18 @@ namespace eos
         const double alpha_s_mu_0c = QCD::alpha_s(_mu_0c__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
         const double alpha_s_mu_0t = QCD::alpha_s(_mu_0t__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
 
-        double alpha_s = 0.0;
-        if (mu < _mu_b__deltabs1)
-        {
-            alpha_s = QCD::alpha_s(_mu_b__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-            alpha_s = QCD::alpha_s(mu, alpha_s, _mu_b__deltabs1, QCD::beta_function_nf_4);
-        }
-        else
-        {
-            alpha_s = QCD::alpha_s(mu, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-        }
+        const double alpha_s = QCD::alpha_s(mu, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
 
-        double alpha_s_m_t_pole = 0.0;
-        if (_mu_t__deltabs1 <= _m_t_pole__deltabs1)
-        {
-            alpha_s_m_t_pole = QCD::alpha_s(_mu_t__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs1, alpha_s_m_t_pole, _mu_t__deltabs1, QCD::beta_function_nf_6);
-        }
-        else
-        {
-            Log::instance()->message("sm_component<deltab1>.wc", ll_error) << "mu_t > m_t_pole!";
-
-            alpha_s_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
-        }
+        // 6 active flavors in the pole-to-MSbar conversion, 5 active flavors in the running
+        const double alpha_s_mu_t = QCD::alpha_s(_mu_t__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
+        const double alpha_s_6_m_t_pole =
+                QCD::alpha_s(_m_t_pole__deltabs1, QCD::alpha_s_recouple_os(alpha_s_mu_t, _mu_t__deltabs1, _m_t_pole__deltabs1, 5.0), _mu_t__deltabs1, QCD::beta_function_nf_6);
+        const double alpha_s_5_m_t_pole = QCD::alpha_s(_m_t_pole__deltabs1, _alpha_s_Z__deltabs1, _m_Z__deltabs1, QCD::beta_function_nf_5);
 
         // calculate m_t at the matching scales in the MSbar scheme
-        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__deltabs1, alpha_s_m_t_pole, 5.0);
-        const double m_t_mu_0c          = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0c, QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
-        const double m_t_mu_0t          = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_m_t_pole, alpha_s_mu_0t, QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+        const double m_t_msbar_m_t_pole = QCD::m_q_msbar(_m_t_pole__deltabs1, alpha_s_6_m_t_pole, 5.0);
+        const double m_t_mu_0c          = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0c, QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
+        const double m_t_mu_0t          = QCD::m_q_msbar(m_t_msbar_m_t_pole, alpha_s_5_m_t_pole, alpha_s_mu_0t, QCD::beta_function_nf_5, QCD::gamma_m_nf_5);
 
         // calculate dependent inputs
         const double log_c = 2.0 * std::log(_mu_0c__deltabs1 / _m_W__deltabs1), log_t = std::log(_mu_0t__deltabs1 / m_t_mu_0t);

@@ -130,24 +130,24 @@ class BToKDileptonBFS2004BobethCompatibilityTest : public TestCase
             TEST_CHECK_RELATIVE_ERROR_C(amps.F_P, complex<double>(4.010492477, 6.467135768), eps);
 
             /* difference comes from cal_T, F_V affects everything below */
-            TEST_CHECK_RELATIVE_ERROR(std::real(amps.F_V), 7.756362368, eps);
+            TEST_CHECK_RELATIVE_ERROR(std::real(amps.F_V), 7.699191388, eps);
             TEST_CHECK_RELATIVE_ERROR(std::imag(amps.F_V), 3.191642172, 6 * eps);
 
             eps *= 2.5;
-            TEST_CHECK_RELATIVE_ERROR(a[0], 3.92053702e-20, eps);
+            TEST_CHECK_RELATIVE_ERROR(a[0], 3.89493957e-20, eps);
             TEST_CHECK_RELATIVE_ERROR(a[1], 9.694697008e-21, eps);
-            TEST_CHECK_RELATIVE_ERROR(a[2], -2.756810607e-20, eps);
+            TEST_CHECK_RELATIVE_ERROR(a[2], -2.731749909e-20, eps);
 
             const double tau_over_hbar = p["life_time::B_u"] / p["QM::hbar"];
-            TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(1, 6), 2.898727023e-19 * tau_over_hbar, eps);
-            TEST_CHECK_RELATIVE_ERROR(d.integrated_forward_backward_asymmetry(1, 6), 0.1097985735, eps);
-            TEST_CHECK_RELATIVE_ERROR(d.integrated_flat_term(1, 6), 0.2788261376, eps);
+            TEST_CHECK_RELATIVE_ERROR(d.integrated_branching_ratio(1, 6), 2.883929983e-19 * tau_over_hbar, eps);
+            TEST_CHECK_RELATIVE_ERROR(d.integrated_forward_backward_asymmetry(1, 6), 0.1103385538, eps);
+            TEST_CHECK_RELATIVE_ERROR(d.integrated_flat_term(1, 6), 0.2800080315, eps);
 
             Kinematics k_mu = Kinematics({
                 { "q2_min", 1.0 },
                 { "q2_max", 6.0 }
             });
-            TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::BR", p, k_mu, oo)->evaluate(), 2.8855929e-19 * tau_over_hbar, eps);
-            TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::A_CP", p, k_mu, oo)->evaluate(), 0.00455162022, 8 * eps);
+            TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::BR", p, k_mu, oo)->evaluate(), 2.869895847e-19 * tau_over_hbar, eps);
+            TEST_CHECK_RELATIVE_ERROR(Observable::make("B->Kll::A_CP", p, k_mu, oo)->evaluate(), 0.0048901203008581, 8 * eps);
         }
 } b_to_k_dilepton_BFS2004_bobeth_compatibility_test;

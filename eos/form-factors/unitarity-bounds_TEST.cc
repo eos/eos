@@ -362,10 +362,10 @@ class OPEUnitarityBoundsTest : public TestCase
 
                 OPEUnitarityBounds bounds(p, Options{});
 
-                TEST_CHECK_RELATIVE_ERROR(bounds.bound_1m(), 5.693e-04, eps);
-                TEST_CHECK_RELATIVE_ERROR(bounds.bound_1p(), 3.3094e-04, eps);
-                TEST_CHECK_RELATIVE_ERROR(bounds.bound_0m(), 24.928e-03, eps);
-                TEST_CHECK_RELATIVE_ERROR(bounds.bound_0p(), 4.6391e-03, eps);
+                TEST_CHECK_RELATIVE_ERROR(bounds.bound_1m(), 5.01452e-04, eps);
+                TEST_CHECK_RELATIVE_ERROR(bounds.bound_1p(), 2.791146e-04, eps);
+                TEST_CHECK_RELATIVE_ERROR(bounds.bound_0m(), 2.601007e-02, eps);
+                TEST_CHECK_RELATIVE_ERROR(bounds.bound_0p(), 3.541035e-03, eps);
             }
         }
 } ope_unitarity_bounds_test;

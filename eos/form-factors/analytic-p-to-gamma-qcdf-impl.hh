@@ -286,9 +286,9 @@ namespace eos
         // input. Both alpha_s and <qbar q> are evaluated there, cf. [BBJW:2018A], Sec. 5.
         static const double mu_0_higher_twist = 1.0;
         const double        cond_qq           = -f_pi * f_pi * m_pi * m_pi / (2.0 * model->m_ud_msbar(mu_0_higher_twist));
-        // EOS defaults give <qbar q>(1 GeV) = -0.015458 GeV^3 = -(249.1 MeV)^3, compared with
-        // -(240 +- 15 MeV)^3 at 1 GeV in [BBJW:2018A], Table 1. EOS gives -0.018761 GeV^3 at
-        // 1.5 GeV. EOS also gives alpha_s(1 GeV) = 0.48530, while [BBJW:2018A] tabulate 0.348929:
+        // EOS defaults give <qbar q>(1 GeV) = -0.015735 GeV^3 = -(250.6 MeV)^3, compared with
+        // -(240 +- 15 MeV)^3 at 1 GeV in [BBJW:2018A], Table 1. EOS gives -0.018830 GeV^3 at
+        // 1.5 GeV. EOS also gives alpha_s(1 GeV) = 0.46878, while [BBJW:2018A] tabulate 0.348929:
         // they keep n_f = 4 fixed, whereas EOS crosses the charm threshold.
         const double        g_s2              = 4.0 * pi * model->alpha_s(mu_0_higher_twist);
 

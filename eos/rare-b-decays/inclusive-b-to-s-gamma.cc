@@ -1,7 +1,7 @@
 /* vim: set sw=4 sts=4 et foldmethod=syntax : */
 
 /*
- * Copyright (c) 2010-2025 Danny van Dyk
+ * Copyright (c) 2010-2026 Danny van Dyk
  *
  * This file is part of the EOS project. EOS is free software;
  * you can redistribute it and/or modify it under the terms of the GNU General
@@ -82,13 +82,13 @@ namespace eos
                 static const double sm_delta = 0.23e-4;
                 static const double c7sm     = -0.3;
 
-                double m_c_hat = m_c_pole() / model->m_b_pole();
+                double m_c_hat = m_c_pole() / model->m_b_pole(2);
                 double z       = power_of<2>(m_c_hat);
                 double z2 = power_of<2>(z), z3 = z * z2, z4 = z3 * z, lnz = log(z);
 
                 // cf. [BMU:1999A], Eq. (46), p. 16
                 double g     = 1.0 - 8.0 * z + 8.0 * z3 - z4 - 12.0 * z2 * lnz;
-                double kappa = 1.0 - 2.0 / 3.0 * model->alpha_s(model->m_b_pole()) / M_PI * (1.5 + (M_PI * M_PI - 31.0 / 4.0) * power_of<2>(1.0 - m_c_hat));
+                double kappa = 1.0 - 2.0 / 3.0 * model->alpha_s(model->m_b_pole(2)) / M_PI * (1.5 + (M_PI * M_PI - 31.0 / 4.0) * power_of<2>(1.0 - m_c_hat));
 
                 double                   ckm  = norm(model->ckm_tb() * conj(model->ckm_ts()) / model->ckm_cb());
                 WilsonCoefficients<BToS> wc   = model->wilson_coefficients_b_to_s(mu(), LeptonFlavor::muon /* fake lepton flavor */);
@@ -485,7 +485,7 @@ namespace eos
             // masses
             double m_b_msbar = model->m_b_msbar(mu());
             double m_b_kin = model->m_b_kin(1.0); // for the HQE correction we use the kinetic mass at mu_kin = 1GeV
-            double m_b_pole = model->m_b_pole();
+            double m_b_pole = model->m_b_pole(2);
             double m_c = model->m_c_msbar(mu());
             double lnmu = std::log(m_b_MSbar() / mu());
 
